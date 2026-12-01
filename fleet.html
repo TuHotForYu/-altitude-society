@@ -4,11 +4,22 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>The Fleet | ALTITUDE SOCIETY</title>
 
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
 
+<script src="navigation.js" defer></script>
+
 <style>
+
+:root {
+    --dark: #10110f;
+    --ivory: #e7e1d7;
+    --gold: #c4ae85;
+    --muted: #aaa79e;
+}
+
 * {
     margin: 0;
     padding: 0;
@@ -20,9 +31,10 @@ html {
 }
 
 body {
-    background: #10110f;
-    color: #eee9df;
+    background: var(--dark);
+    color: var(--ivory);
     font-family: 'Manrope', sans-serif;
+    overflow-x: hidden;
 }
 
 a {
@@ -30,35 +42,57 @@ a {
     text-decoration: none;
 }
 
+/* NAVIGATION */
+
 header {
     position: absolute;
     top: 0;
     left: 0;
     width: 100%;
-    padding: 32px 6%;
+    padding: 32px 4%;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    z-index: 10;
+    gap: 20px;
+    z-index: 20;
 }
 
 .logo {
-    font-size: 15px;
-    letter-spacing: 6px;
-    line-height: 1.7;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 34px;
+    letter-spacing: 10px;
+    text-align: center;
 }
 
 .logo span {
     display: block;
+    font-family: 'Manrope', sans-serif;
     font-size: 9px;
     letter-spacing: 8px;
+    margin-top: 5px;
 }
 
-.back {
-    font-size: 10px;
-    letter-spacing: 3px;
-    text-transform: uppercase;
+nav {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
 }
+
+nav a {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    white-space: nowrap;
+    transition: color .3s;
+}
+
+nav a:hover {
+    color: var(--gold);
+}
+
+/* AIRCRAFT PRESENTATION */
 
 .hero {
     position: relative;
@@ -66,6 +100,7 @@ header {
     display: flex;
     align-items: flex-end;
     overflow: hidden;
+    isolation: isolate;
 }
 
 .aircraft {
@@ -74,33 +109,32 @@ header {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: center;
-    animation: reveal 2s ease;
+    z-index: -3;
+    animation: reveal 2s ease both;
 }
 
 .hero::after {
     content: "";
     position: absolute;
     inset: 0;
+    z-index: -2;
     background: linear-gradient(
         0deg,
         rgba(10,11,10,.98),
         rgba(10,11,10,.3) 38%,
         transparent 70%,
-        rgba(10,11,10,.45)
+        rgba(10,11,10,.5)
     );
 }
 
 .hero-content {
-    position: relative;
-    z-index: 2;
     width: 100%;
-    padding: 70px 7%;
-    animation: rise 1.4s ease;
+    padding: 130px 7% 65px;
+    animation: rise 1.4s ease both;
 }
 
 .eyebrow {
-    color: #c4ae85;
+    color: var(--gold);
     font-size: 10px;
     letter-spacing: 5px;
     text-transform: uppercase;
@@ -109,14 +143,14 @@ header {
 h1 {
     font-family: 'Cormorant Garamond', serif;
     font-weight: 300;
-    font-size: clamp(65px, 10vw, 150px);
-    line-height: 1;
-    margin: 15px 0;
+    font-size: clamp(60px, 10vw, 150px);
+    line-height: .95;
+    margin: 20px 0;
 }
 
 .subtitle {
     font-size: 13px;
-    color: #bdbab1;
+    color: var(--muted);
     letter-spacing: 2px;
 }
 
@@ -127,32 +161,41 @@ h1 {
     gap: 25px;
 }
 
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px 35px;
+    margin-top: 25px;
+}
+
 .explore {
     display: inline-flex;
     align-items: center;
     gap: 20px;
     font-size: 10px;
-    letter-spacing: 3px;
-    padding: 18px 0;
-    border-bottom: 1px solid #b5a17e;
-    transition: .3s;
+    letter-spacing: 2px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--gold);
+    transition: color .3s;
 }
 
 .explore:hover {
-    color: #c4ae85;
-    gap: 30px;
+    color: var(--gold);
 }
 
 .number {
     font-family: 'Cormorant Garamond', serif;
     font-size: 36px;
-    color: #c4ae85;
+    color: var(--gold);
+    white-space: nowrap;
 }
 
 .number small {
     font-size: 15px;
     color: #888;
 }
+
+/* AIRCRAFT INFORMATION */
 
 .introduction {
     background: #e8e3d8;
@@ -199,7 +242,7 @@ h2 {
 .spec strong {
     display: block;
     font-family: 'Cormorant Garamond', serif;
-    font-size: clamp(32px, 4vw, 55px);
+    font-size: clamp(30px, 4vw, 55px);
     font-weight: 400;
 }
 
@@ -209,6 +252,8 @@ h2 {
     text-transform: uppercase;
     color: #777468;
 }
+
+/* INTERIOR PREVIEW */
 
 .interior {
     padding: 100px 8%;
@@ -220,8 +265,68 @@ h2 {
     line-height: 1.8;
 }
 
-.rooms {
+.interior-preview {
+    position: relative;
+    display: block;
+    min-height: 480px;
     margin-top: 45px;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.interior-preview img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -3;
+    transition: transform 1s ease;
+}
+
+.interior-preview::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    background: linear-gradient(
+        0deg,
+        rgba(0,0,0,.9),
+        transparent 80%
+    );
+}
+
+.interior-preview:hover img {
+    transform: scale(1.035);
+}
+
+.preview-content {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 40px;
+}
+
+.preview-content h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(40px, 6vw, 75px);
+    font-weight: 300;
+    margin: 12px 0;
+}
+
+.preview-link {
+    display: inline-block;
+    font-size: 10px;
+    letter-spacing: 3px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--gold);
+}
+
+/* ROOM DIRECTORY */
+
+.rooms {
+    margin-top: 50px;
     border-top: 1px solid #383a34;
 }
 
@@ -230,7 +335,7 @@ h2 {
     background: transparent;
     border: none;
     border-bottom: 1px solid #383a34;
-    color: #eee9df;
+    color: var(--ivory);
     text-align: left;
     padding: 26px 0;
     display: flex;
@@ -241,7 +346,7 @@ h2 {
 
 .room-number {
     font-size: 11px;
-    color: #b5a17e;
+    color: var(--gold);
 }
 
 .room-name {
@@ -250,79 +355,160 @@ h2 {
     flex: 1;
 }
 
+.room-status {
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: var(--muted);
+}
+
 .room-arrow {
     font-size: 24px;
-    color: #b5a17e;
-    transition: .3s;
+    color: var(--gold);
 }
 
-.room.active .room-arrow {
-    transform: rotate(45deg);
+.room.unavailable {
+    opacity: .45;
+    cursor: default;
 }
 
-.room-detail {
-    display: none;
-    padding: 25px 35px 35px;
+/* FUTURE FLEET */
+
+.fleet-directory {
+    padding: 80px 8%;
+    border-top: 1px solid #30322c;
+}
+
+.fleet-list {
+    margin-top: 40px;
+}
+
+.fleet-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 25px 0;
+    border-top: 1px solid #383a34;
+}
+
+.fleet-item:last-child {
     border-bottom: 1px solid #383a34;
 }
 
-.room-detail.open {
-    display: block;
-    animation: rise .5s ease;
-}
-
-.room-detail h3 {
+.fleet-item h3 {
     font-family: 'Cormorant Garamond', serif;
-    font-size: 30px;
+    font-size: 34px;
     font-weight: 400;
-    margin-bottom: 15px;
 }
 
-.preview-label {
-    display: inline-block;
-    margin-top: 20px;
+.fleet-item span {
     font-size: 9px;
     letter-spacing: 2px;
-    color: #b5a17e;
+    color: var(--gold);
 }
 
+/* FOOTER */
+
 footer {
-    padding: 50px 8%;
+    padding: 45px 8%;
     border-top: 1px solid #30322c;
     display: flex;
     justify-content: space-between;
+    flex-wrap: wrap;
     gap: 20px;
     font-size: 9px;
     letter-spacing: 3px;
     color: #898b82;
 }
 
+/* ANIMATIONS */
+
 @keyframes reveal {
-    from { opacity: 0; transform: scale(1.05); }
-    to { opacity: 1; transform: scale(1); }
+    from {
+        opacity: 0;
+        transform: scale(1.05);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
 }
 
 @keyframes rise {
-    from { opacity: 0; transform: translateY(20px); }
-    to { opacity: 1; transform: translateY(0); }
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
-@media(max-width: 650px) {
-    header {
-        padding: 25px 6%;
-    }
+/* IPAD PORTRAIT */
+
+@media (orientation: portrait) {
 
     .aircraft {
         object-fit: contain;
         object-position: center 38%;
     }
 
-    .hero {
-        background: #10110f;
+    .hero::after {
+        background: linear-gradient(
+            0deg,
+            #10110f 10%,
+            rgba(16,17,15,.9) 22%,
+            transparent 60%
+        );
+    }
+
+    .interior-preview {
+        min-height: 400px;
+    }
+}
+
+/* SMARTPHONE */
+
+@media (max-width: 650px) {
+
+    header {
+        padding: 25px 6%;
+        align-items: flex-start;
+    }
+
+    .logo {
+        font-size: 23px;
+        letter-spacing: 5px;
+    }
+
+    .logo span {
+        font-size: 7px;
+        letter-spacing: 5px;
+    }
+
+    nav {
+        gap: 12px;
+        max-width: 55%;
+    }
+
+    nav a {
+        font-size: 8px;
+        letter-spacing: 1px;
     }
 
     .hero-content {
-        padding: 50px 7%;
+        padding-bottom: 45px;
+    }
+
+    .hero-bottom {
+        align-items: flex-start;
+    }
+
+    .actions {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 5px;
     }
 
     .specifications {
@@ -337,66 +523,103 @@ footer {
         border-bottom: 1px solid #bcb7aa;
     }
 
-    .introduction, .interior {
+    .introduction,
+    .interior,
+    .fleet-directory {
         padding: 70px 7%;
     }
 
-    .room-name {
-        font-size: 29px;
+    .interior-preview {
+        min-height: 330px;
     }
 
-    footer {
-        flex-direction: column;
+    .preview-content {
+        padding: 25px;
+    }
+
+    .room {
+        gap: 12px;
+    }
+
+    .room-name {
+        font-size: 27px;
+    }
+
+    .room-status {
+        font-size: 7px;
+        letter-spacing: 1px;
     }
 }
 
-@media(prefers-reduced-motion: reduce) {
+@media (prefers-reduced-motion: reduce) {
     * {
         animation: none !important;
+        transition: none !important;
         scroll-behavior: auto !important;
     }
 }
+
 </style>
 </head>
 
 <body>
 
 <header>
+
     <a class="logo" href="index.html">
         ALTITUDE
         <span>SOCIETY</span>
     </a>
 
-    <a class="back" href="index.html">Return to Society</a>
+    <nav data-navigation></nav>
+
 </header>
 
-<section class="hero">
+<main>
 
-    <img class="aircraft"
-    src="7A33A4C0-B294-45D7-8DF8-BC9B632F621E.png"
-    alt="ALTITUDE SOCIETY flagship aircraft">
+<section class="hero" id="g700">
+
+    <img
+        class="aircraft"
+        src="7A33A4C0-B294-45D7-8DF8-BC9B632F621E.png"
+        alt="ALTITUDE SOCIETY flagship aircraft concept"
+        fetchpriority="high"
+    >
 
     <div class="hero-content">
 
-        <div class="eyebrow">The Fleet / The Flagship</div>
+        <div class="eyebrow">
+            The Fleet / The Flagship
+        </div>
 
         <h1>Gulfstream G700.</h1>
 
         <div class="hero-bottom">
+
             <div>
+
                 <div class="subtitle">
                     Distance without compromise.
                 </div>
 
-                <a class="explore" href="#discover">
-                    DISCOVER THE AIRCRAFT
-                    <span>↓</span>
-                </a>
+                <div class="actions">
+
+                    <a class="explore" href="#discover">
+                        DISCOVER THE AIRCRAFT ↓
+                    </a>
+
+                    <a class="explore" href="interior.html">
+                        EXPLORE THE INTERIOR ↗
+                    </a>
+
+                </div>
+
             </div>
 
             <div class="number">
-                01 <small>/ 01</small>
+                01 <small id="fleet-count">/ 01</small>
             </div>
+
         </div>
 
     </div>
@@ -405,9 +628,14 @@ footer {
 
 <section class="introduction" id="discover">
 
-    <div class="eyebrow">The Art of Aviation</div>
+    <div class="eyebrow">
+        The Art of Aviation
+    </div>
 
-    <h2>Above expectation.<br>Beyond convention.</h2>
+    <h2>
+        Above expectation.<br>
+        Beyond convention.
+    </h2>
 
     <p>
         Introducing the flagship of ALTITUDE SOCIETY.
@@ -443,119 +671,159 @@ footer {
 
 </section>
 
-<section class="interior">
+<section class="interior" id="interior">
 
-    <div class="eyebrow">Inside ALTITUDE</div>
+    <div class="eyebrow">
+        Inside ALTITUDE
+    </div>
 
     <h2>A world of your own.</h2>
 
     <p>
-        Discover the spaces that redefine the private
-        aviation experience.
+        Discover the spaces that redefine
+        the private aviation experience.
     </p>
 
-    <div class="rooms">
+    <a class="interior-preview" href="interior.html">
 
-        <button class="room" aria-expanded="false">
-            <span class="room-number">01</span>
-            <span class="room-name">The Flight Deck</span>
-            <span class="room-arrow">+</span>
-        </button>
+        <img
+            src="29D0B577-4B5E-4EDE-BA07-6E5F0B70641A.png"
+            alt="Grand Lounge interior concept"
+            loading="lazy"
+        >
 
-        <div class="room-detail">
-            <h3>Precision in every detail.</h3>
-            <p>
-                Advanced flight technology and a cockpit
-                designed around precision, visibility
-                and operational excellence.
-            </p>
-            <span class="preview-label">
-                VISUAL EXPERIENCE COMING SOON
+        <div class="preview-content">
+
+            <div class="eyebrow">
+                The Interior Collection / 02
+            </div>
+
+            <h3>The Grand Lounge.</h3>
+
+            <span class="preview-link">
+                ENTER THE CABIN ↗
             </span>
+
         </div>
 
-        <button class="room" aria-expanded="false">
-            <span class="room-number">02</span>
-            <span class="room-name">The Grand Lounge</span>
-            <span class="room-arrow">+</span>
-        </button>
+    </a>
 
-        <div class="room-detail">
-            <h3>Comfort without compromise.</h3>
-            <p>
-                Refined materials, generous seating and
-                an atmosphere of understated elegance.
-            </p>
-            <span class="preview-label">
-                VISUAL EXPERIENCE COMING SOON
-            </span>
-        </div>
-
-        <button class="room" aria-expanded="false">
-            <span class="room-number">03</span>
-            <span class="room-name">The Private Suite</span>
-            <span class="room-arrow">+</span>
-        </button>
-
-        <div class="room-detail">
-            <h3>Your private sanctuary.</h3>
-            <p>
-                A secluded space conceived for rest,
-                tranquility and uninterrupted privacy.
-            </p>
-            <span class="preview-label">
-                VISUAL EXPERIENCE COMING SOON
-            </span>
-        </div>
-
-        <button class="room" aria-expanded="false">
-            <span class="room-number">04</span>
-            <span class="room-name">The Lavatory</span>
-            <span class="room-arrow">+</span>
-        </button>
-
-        <div class="room-detail">
-            <h3>Quiet sophistication.</h3>
-            <p>
-                An elegant private space with carefully
-                selected finishes and refined details.
-            </p>
-            <span class="preview-label">
-                VISUAL EXPERIENCE COMING SOON
-            </span>
-        </div>
-
-    </div>
+    <div class="rooms" id="room-directory"></div>
 
 </section>
 
+<section class="fleet-directory">
+
+    <div class="eyebrow">
+        The Aircraft Collection
+    </div>
+
+    <h2>Our fleet.</h2>
+
+    <div class="fleet-list" id="fleet-list"></div>
+
+</section>
+
+</main>
+
 <footer>
-    <span>ALTITUDE SOCIETY</span>
-    <span>PRIVATE AVIATION CONCEPT © 2026</span>
+    <span>ALTITUDE SOCIETY © 2026</span>
+    <span>PRIVATE AVIATION CONCEPT</span>
 </footer>
 
 <script>
-const rooms = document.querySelectorAll('.room');
 
-rooms.forEach(room => {
-    room.addEventListener('click', () => {
+/* CENTRAL ROOM DIRECTORY */
 
-        const detail = room.nextElementSibling;
-        const wasOpen = room.classList.contains('active');
+const cabinRooms = [
+    {
+        name: "The Flight Deck",
+        url: null
+    },
+    {
+        name: "The Grand Lounge",
+        url: "interior.html"
+    },
+    {
+        name: "The Private Suite",
+        url: null
+    },
+    {
+        name: "The Lavatory",
+        url: null
+    }
+];
 
-        rooms.forEach(other => {
-            other.classList.remove('active');
-            other.setAttribute('aria-expanded', 'false');
-            other.nextElementSibling.classList.remove('open');
-        });
+const roomDirectory =
+    document.getElementById("room-directory");
 
-        if (!wasOpen) {
-            room.classList.add('active');
-            room.setAttribute('aria-expanded', 'true');
-            detail.classList.add('open');
-        }
-    });
+cabinRooms.forEach((room, index) => {
+
+    const element = document.createElement(
+        room.url ? "a" : "div"
+    );
+
+    element.className = room.url
+        ? "room"
+        : "room unavailable";
+
+    if (room.url) {
+        element.href = room.url;
+    }
+
+    element.innerHTML = `
+        <span class="room-number">
+            ${String(index + 1).padStart(2, "0")}
+        </span>
+
+        <span class="room-name">
+            ${room.name}
+        </span>
+
+        <span class="room-status">
+            ${room.url ? "DISCOVER" : "COMING SOON"}
+        </span>
+
+        <span class="room-arrow">
+            ${room.url ? "↗" : "·"}
+        </span>
+    `;
+
+    roomDirectory.appendChild(element);
+
 });
+
+/* EXTENDABLE AIRCRAFT DIRECTORY */
+
+const fleet = [
+    {
+        name: "Gulfstream G700",
+        status: "THE FLAGSHIP",
+        url: "#g700"
+    }
+];
+
+const fleetList = document.getElementById("fleet-list");
+
+fleet.forEach(aircraft => {
+
+    const link = document.createElement("a");
+
+    link.className = "fleet-item";
+    link.href = aircraft.url;
+
+    link.innerHTML = `
+        <h3>${aircraft.name}</h3>
+        <span>${aircraft.status} ↗</span>
+    `;
+
+    fleetList.appendChild(link);
+
+});
+
+document.getElementById("fleet-count").textContent =
+    "/ " + String(fleet.length).padStart(2, "0");
+
 </script>
 
 </body>
