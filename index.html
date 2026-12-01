@@ -1,36 +1,284 @@
-<!DOCTYPE html>
-<html lang="de">
+ <!DOCTYPE html>
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ALTITUDE SOCIETY</title>
+<title>ALTITUDE — Private Society</title>
+
 <style>
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&family=Cormorant+Garamond:wght@400;500&display=swap');
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
 body {
-    margin: 0;
     background: #101210;
-    color: #e7e2d8;
-    font-family: Georgia, serif;
-    display: grid;
-    place-items: center;
-    min-height: 100vh;
-    text-align: center;
+    color: #eeeae2;
+    font-family: 'Manrope', sans-serif;
 }
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+header {
+    position: absolute;
+    top: 0;
+    width: 100%;
+    padding: 32px 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 10;
+}
+
+.logo {
+    font-size: 21px;
+    letter-spacing: 7px;
+    font-weight: 500;
+}
+
+.logo span {
+    display: block;
+    font-size: 8px;
+    letter-spacing: 8px;
+    margin-top: 6px;
+}
+
+nav {
+    display: flex;
+    gap: 35px;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+}
+
+nav a {
+    opacity: .8;
+    transition: opacity .3s;
+}
+
+nav a:hover {
+    opacity: 1;
+}
+
+.hero {
+    position: relative;
+    min-height: 100svh;
+    display: flex;
+    align-items: flex-end;
+    overflow: hidden;
+    background: #171a18;
+}
+
+.hero-image {
+    position: absolute;
+    inset: 0;
+    background: url('hero.jpg') center/cover no-repeat;
+    animation: reveal 2s ease both;
+}
+
+.hero::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        0deg,
+        rgba(8,10,9,.95),
+        rgba(8,10,9,.05) 70%,
+        rgba(8,10,9,.45)
+    );
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    padding: 150px 7% 90px;
+    animation: entrance 1.5s ease both;
+}
+
+.eyebrow {
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: #bcb5a5;
+    margin-bottom: 25px;
+}
+
 h1 {
-    font-size: clamp(32px, 7vw, 90px);
-    font-weight: normal;
-    letter-spacing: 0.18em;
-    margin: 0;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: clamp(65px, 10vw, 150px);
+    font-weight: 400;
+    line-height: .87;
+    letter-spacing: -3px;
 }
-p {
-    letter-spacing: 0.5em;
-    font-size: 12px;
+
+.description {
+    margin-top: 30px;
+    font-size: 14px;
+    color: #c1c0b9;
+    line-height: 1.8;
+}
+
+.discover {
+    display: inline-flex;
+    align-items: center;
+    gap: 40px;
+    padding: 17px 0;
+    margin-top: 35px;
+    border-bottom: 1px solid #a29a89;
+    font-size: 11px;
+    letter-spacing: 2px;
+    transition: gap .4s;
+}
+
+.discover:hover {
+    gap: 60px;
+}
+
+.philosophy {
+    padding: 130px 8%;
+    text-align: center;
+    background: #eeebe3;
+    color: #222820;
+}
+
+.philosophy .eyebrow {
+    color: #77796f;
+}
+
+.philosophy h2 {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: clamp(40px, 6vw, 85px);
+    font-weight: 400;
+    max-width: 900px;
+    margin: auto;
+}
+
+.philosophy p {
+    max-width: 480px;
+    margin: 30px auto 0;
+    font-size: 14px;
+    line-height: 2;
+    color: #666b60;
+}
+
+footer {
+    padding: 45px 7%;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #999c93;
+}
+
+@keyframes reveal {
+    from { opacity: 0; transform: scale(1.05); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes entrance {
+    from { opacity: 0; transform: translateY(25px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 700px) {
+    header {
+        padding: 25px 6%;
+    }
+
+    .logo {
+        font-size: 17px;
+        letter-spacing: 4px;
+    }
+
+    .logo span {
+        letter-spacing: 5px;
+    }
+
+    nav {
+        gap: 15px;
+        font-size: 9px;
+    }
+
+    .hero-content {
+        padding-bottom: 65px;
+    }
+
+    h1 {
+        letter-spacing: -2px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation: none !important;
+        scroll-behavior: auto !important;
+    }
 }
 </style>
 </head>
+
 <body>
-    <main>
-        <h1>ALTITUDE</h1>
-        <p>PRIVATE SOCIETY</p>
-    </main>
+
+<header>
+    <a class="logo" href="#">
+        ALTITUDE
+        <span>SOCIETY</span>
+    </a>
+
+    <nav>
+        <a href="#philosophy">The Society</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <div class="hero-image"></div>
+
+    <div class="hero-content">
+        <div class="eyebrow">
+            PRIVATE AVIATION · EST. 2026
+        </div>
+
+        <h1>Beyond<br>the ordinary.</h1>
+
+        <p class="description">
+            An exceptional world.<br>
+            Reserved for the few.
+        </p>
+
+        <a class="discover" href="#philosophy">
+            DISCOVER THE SOCIETY
+            <span>↗</span>
+        </a>
+    </div>
+</section>
+
+<section class="philosophy" id="philosophy">
+    <div class="eyebrow">OUR PHILOSOPHY</div>
+
+    <h2>Access is not a purchase.<br>It is a privilege.</h2>
+
+    <p>
+        ALTITUDE is an independent private society
+        built around exceptional aviation,
+        discretion and a shared appreciation
+        for the extraordinary.
+    </p>
+</section>
+
+<footer>
+    <span>ALTITUDE SOCIETY © 2026</span>
+    <span>INDEPENDENT PRIVATE AVIATION</span>
+</footer>
+
 </body>
 </html>
