@@ -1,0 +1,562 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Fleet | ALTITUDE SOCIETY</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #10110f;
+    color: #eee9df;
+    font-family: 'Manrope', sans-serif;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+header {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 32px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 10;
+}
+
+.logo {
+    font-size: 15px;
+    letter-spacing: 6px;
+    line-height: 1.7;
+}
+
+.logo span {
+    display: block;
+    font-size: 9px;
+    letter-spacing: 8px;
+}
+
+.back {
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+.hero {
+    position: relative;
+    min-height: 100svh;
+    display: flex;
+    align-items: flex-end;
+    overflow: hidden;
+}
+
+.aircraft {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    animation: reveal 2s ease;
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        0deg,
+        rgba(10,11,10,.98),
+        rgba(10,11,10,.3) 38%,
+        transparent 70%,
+        rgba(10,11,10,.45)
+    );
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    padding: 70px 7%;
+    animation: rise 1.4s ease;
+}
+
+.eyebrow {
+    color: #c4ae85;
+    font-size: 10px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+}
+
+h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-size: clamp(65px, 10vw, 150px);
+    line-height: 1;
+    margin: 15px 0;
+}
+
+.subtitle {
+    font-size: 13px;
+    color: #bdbab1;
+    letter-spacing: 2px;
+}
+
+.hero-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 25px;
+}
+
+.explore {
+    display: inline-flex;
+    align-items: center;
+    gap: 20px;
+    font-size: 10px;
+    letter-spacing: 3px;
+    padding: 18px 0;
+    border-bottom: 1px solid #b5a17e;
+    transition: .3s;
+}
+
+.explore:hover {
+    color: #c4ae85;
+    gap: 30px;
+}
+
+.number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 36px;
+    color: #c4ae85;
+}
+
+.number small {
+    font-size: 15px;
+    color: #888;
+}
+
+.introduction {
+    background: #e8e3d8;
+    color: #242620;
+    padding: 100px 8%;
+}
+
+.introduction .eyebrow {
+    color: #89744e;
+}
+
+h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(44px, 6vw, 85px);
+    font-weight: 400;
+    line-height: 1.05;
+    margin: 25px 0;
+}
+
+.introduction p {
+    max-width: 580px;
+    line-height: 1.9;
+    font-size: 14px;
+    color: #64645d;
+}
+
+.specifications {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    margin-top: 65px;
+    border-top: 1px solid #bcb7aa;
+    border-bottom: 1px solid #bcb7aa;
+}
+
+.spec {
+    padding: 35px 20px;
+    border-right: 1px solid #bcb7aa;
+}
+
+.spec:last-child {
+    border-right: none;
+}
+
+.spec strong {
+    display: block;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(32px, 4vw, 55px);
+    font-weight: 400;
+}
+
+.spec span {
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #777468;
+}
+
+.interior {
+    padding: 100px 8%;
+}
+
+.interior p {
+    color: #999b92;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.rooms {
+    margin-top: 45px;
+    border-top: 1px solid #383a34;
+}
+
+.room {
+    width: 100%;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid #383a34;
+    color: #eee9df;
+    text-align: left;
+    padding: 26px 0;
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    cursor: pointer;
+}
+
+.room-number {
+    font-size: 11px;
+    color: #b5a17e;
+}
+
+.room-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 36px;
+    flex: 1;
+}
+
+.room-arrow {
+    font-size: 24px;
+    color: #b5a17e;
+    transition: .3s;
+}
+
+.room.active .room-arrow {
+    transform: rotate(45deg);
+}
+
+.room-detail {
+    display: none;
+    padding: 25px 35px 35px;
+    border-bottom: 1px solid #383a34;
+}
+
+.room-detail.open {
+    display: block;
+    animation: rise .5s ease;
+}
+
+.room-detail h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 30px;
+    font-weight: 400;
+    margin-bottom: 15px;
+}
+
+.preview-label {
+    display: inline-block;
+    margin-top: 20px;
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: #b5a17e;
+}
+
+footer {
+    padding: 50px 8%;
+    border-top: 1px solid #30322c;
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    font-size: 9px;
+    letter-spacing: 3px;
+    color: #898b82;
+}
+
+@keyframes reveal {
+    from { opacity: 0; transform: scale(1.05); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes rise {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@media(max-width: 650px) {
+    header {
+        padding: 25px 6%;
+    }
+
+    .aircraft {
+        object-fit: contain;
+        object-position: center 38%;
+    }
+
+    .hero {
+        background: #10110f;
+    }
+
+    .hero-content {
+        padding: 50px 7%;
+    }
+
+    .specifications {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .spec:nth-child(2) {
+        border-right: none;
+    }
+
+    .spec:nth-child(-n+2) {
+        border-bottom: 1px solid #bcb7aa;
+    }
+
+    .introduction, .interior {
+        padding: 70px 7%;
+    }
+
+    .room-name {
+        font-size: 29px;
+    }
+
+    footer {
+        flex-direction: column;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    * {
+        animation: none !important;
+        scroll-behavior: auto !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <a class="logo" href="index.html">
+        ALTITUDE
+        <span>SOCIETY</span>
+    </a>
+
+    <a class="back" href="index.html">Return to Society</a>
+</header>
+
+<section class="hero">
+
+    <img class="aircraft"
+    src="7A33A4C0-B294-45D7-8DF8-BC9B632F621E.png"
+    alt="ALTITUDE SOCIETY flagship aircraft">
+
+    <div class="hero-content">
+
+        <div class="eyebrow">The Fleet / The Flagship</div>
+
+        <h1>Gulfstream G700.</h1>
+
+        <div class="hero-bottom">
+            <div>
+                <div class="subtitle">
+                    Distance without compromise.
+                </div>
+
+                <a class="explore" href="#discover">
+                    DISCOVER THE AIRCRAFT
+                    <span>↓</span>
+                </a>
+            </div>
+
+            <div class="number">
+                01 <small>/ 01</small>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+<section class="introduction" id="discover">
+
+    <div class="eyebrow">The Art of Aviation</div>
+
+    <h2>Above expectation.<br>Beyond convention.</h2>
+
+    <p>
+        Introducing the flagship of ALTITUDE SOCIETY.
+        A remarkable expression of long-range aviation,
+        exceptional comfort and absolute privacy.
+        Every journey becomes an experience reserved
+        for the extraordinary.
+    </p>
+
+    <div class="specifications">
+
+        <div class="spec">
+            <strong>7,750</strong>
+            <span>Range / NM</span>
+        </div>
+
+        <div class="spec">
+            <strong>Mach .935</strong>
+            <span>Maximum speed</span>
+        </div>
+
+        <div class="spec">
+            <strong>19</strong>
+            <span>Maximum passengers</span>
+        </div>
+
+        <div class="spec">
+            <strong>51,000</strong>
+            <span>Maximum altitude / FT</span>
+        </div>
+
+    </div>
+
+</section>
+
+<section class="interior">
+
+    <div class="eyebrow">Inside ALTITUDE</div>
+
+    <h2>A world of your own.</h2>
+
+    <p>
+        Discover the spaces that redefine the private
+        aviation experience.
+    </p>
+
+    <div class="rooms">
+
+        <button class="room" aria-expanded="false">
+            <span class="room-number">01</span>
+            <span class="room-name">The Flight Deck</span>
+            <span class="room-arrow">+</span>
+        </button>
+
+        <div class="room-detail">
+            <h3>Precision in every detail.</h3>
+            <p>
+                Advanced flight technology and a cockpit
+                designed around precision, visibility
+                and operational excellence.
+            </p>
+            <span class="preview-label">
+                VISUAL EXPERIENCE COMING SOON
+            </span>
+        </div>
+
+        <button class="room" aria-expanded="false">
+            <span class="room-number">02</span>
+            <span class="room-name">The Grand Lounge</span>
+            <span class="room-arrow">+</span>
+        </button>
+
+        <div class="room-detail">
+            <h3>Comfort without compromise.</h3>
+            <p>
+                Refined materials, generous seating and
+                an atmosphere of understated elegance.
+            </p>
+            <span class="preview-label">
+                VISUAL EXPERIENCE COMING SOON
+            </span>
+        </div>
+
+        <button class="room" aria-expanded="false">
+            <span class="room-number">03</span>
+            <span class="room-name">The Private Suite</span>
+            <span class="room-arrow">+</span>
+        </button>
+
+        <div class="room-detail">
+            <h3>Your private sanctuary.</h3>
+            <p>
+                A secluded space conceived for rest,
+                tranquility and uninterrupted privacy.
+            </p>
+            <span class="preview-label">
+                VISUAL EXPERIENCE COMING SOON
+            </span>
+        </div>
+
+        <button class="room" aria-expanded="false">
+            <span class="room-number">04</span>
+            <span class="room-name">The Lavatory</span>
+            <span class="room-arrow">+</span>
+        </button>
+
+        <div class="room-detail">
+            <h3>Quiet sophistication.</h3>
+            <p>
+                An elegant private space with carefully
+                selected finishes and refined details.
+            </p>
+            <span class="preview-label">
+                VISUAL EXPERIENCE COMING SOON
+            </span>
+        </div>
+
+    </div>
+
+</section>
+
+<footer>
+    <span>ALTITUDE SOCIETY</span>
+    <span>PRIVATE AVIATION CONCEPT © 2026</span>
+</footer>
+
+<script>
+const rooms = document.querySelectorAll('.room');
+
+rooms.forEach(room => {
+    room.addEventListener('click', () => {
+
+        const detail = room.nextElementSibling;
+        const wasOpen = room.classList.contains('active');
+
+        rooms.forEach(other => {
+            other.classList.remove('active');
+            other.setAttribute('aria-expanded', 'false');
+            other.nextElementSibling.classList.remove('open');
+        });
+
+        if (!wasOpen) {
+            room.classList.add('active');
+            room.setAttribute('aria-expanded', 'true');
+            detail.classList.add('open');
+        }
+    });
+});
+</script>
+
+</body>
+</html>
