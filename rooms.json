@@ -2,38 +2,98 @@
 [
     {
         "id": "cockpit",
-        "name": "Flight Deck",
-        "title": "The Flight Deck.",
         "image": "IMG_0749.png",
-        "description": "Where precision meets distinction. An exceptional flight deck, crafted for the extraordinary.",
-        "detailTitle": "The art of precision.",
-        "detailDescription": "Advanced avionics meet refined materials, hand-finished leather, dark walnut and subtle champagne accents. A distinctive expression of the ALTITUDE philosophy."
+        "name": {
+            "de": "Cockpit",
+            "en": "Flight Deck"
+        },
+        "title": {
+            "de": "Das Cockpit.",
+            "en": "The Flight Deck."
+        },
+        "description": {
+            "de": "Wo Präzision auf Exklusivität trifft. Ein außergewöhnliches Cockpit, geschaffen für höchste Ansprüche.",
+            "en": "Where precision meets distinction. An exceptional flight deck, crafted for the extraordinary."
+        },
+        "detailTitle": {
+            "de": "Die Kunst der Präzision.",
+            "en": "The art of precision."
+        },
+        "detailDescription": {
+            "de": "Modernste Avionik trifft auf erlesene Materialien, handverarbeitetes Leder, dunkles Walnussholz und dezente Akzente in Champagnergold. Ein unverwechselbarer Ausdruck der ALTITUDE Philosophie.",
+            "en": "Advanced avionics meet refined materials, hand-finished leather, dark walnut and subtle champagne accents. A distinctive expression of the ALTITUDE philosophy."
+        }
     },
     {
         "id": "lounge",
-        "name": "Grand Lounge",
-        "title": "The Grand Lounge.",
         "image": "29D0B577-4B5E-4EDE-BA07-6E5F0B70641A.png",
-        "description": "A private world above the clouds. Defined by exceptional materials, timeless elegance and absolute discretion.",
-        "detailTitle": "Above the clouds. Beyond the expected.",
-        "detailDescription": "Hand-selected materials, refined walnut finishes, soft ivory leather and warm champagne accents. An atmosphere created for those who value privacy as much as extraordinary comfort."
+        "name": {
+            "de": "Grand Lounge",
+            "en": "Grand Lounge"
+        },
+        "title": {
+            "de": "Die Grand Lounge.",
+            "en": "The Grand Lounge."
+        },
+        "description": {
+            "de": "Eine private Welt über den Wolken. Geprägt von erlesenen Materialien, zeitloser Eleganz und absoluter Diskretion.",
+            "en": "A private world above the clouds. Defined by exceptional materials, timeless elegance and absolute discretion."
+        },
+        "detailTitle": {
+            "de": "Über den Wolken. Jenseits des Erwarteten.",
+            "en": "Above the clouds. Beyond the expected."
+        },
+        "detailDescription": {
+            "de": "Handverlesene Materialien, edles Walnussholz, weiches elfenbeinfarbenes Leder und warme Champagnerakzente. Eine Atmosphäre für Menschen, die Privatsphäre ebenso schätzen wie außergewöhnlichen Komfort.",
+            "en": "Hand-selected materials, refined walnut finishes, soft ivory leather and warm champagne accents. An atmosphere created for those who value privacy as much as extraordinary comfort."
+        }
     },
     {
         "id": "suite",
-        "name": "Private Suite",
-        "title": "The Private Suite.",
         "image": null,
-        "description": "A secluded sanctuary, reserved entirely for you.",
-        "detailTitle": "The luxury of solitude.",
-        "detailDescription": "A private retreat with refined fabrics, ambient lighting and an atmosphere of uninterrupted tranquility."
+        "name": {
+            "de": "Privatsuite",
+            "en": "Private Suite"
+        },
+        "title": {
+            "de": "Die Privatsuite.",
+            "en": "The Private Suite."
+        },
+        "description": {
+            "de": "Ein abgeschiedener Rückzugsort, der allein Ihnen vorbehalten ist.",
+            "en": "A secluded sanctuary, reserved entirely for you."
+        },
+        "detailTitle": {
+            "de": "Der Luxus der Ungestörtheit.",
+            "en": "The luxury of solitude."
+        },
+        "detailDescription": {
+            "de": "Ein privater Rückzugsort mit erlesenen Stoffen, sanfter Beleuchtung und einer Atmosphäre vollkommener Ruhe.",
+            "en": "A private retreat with refined fabrics, ambient lighting and an atmosphere of uninterrupted tranquility."
+        }
     },
     {
         "id": "lavatory",
-        "name": "Lavatory",
-        "title": "The Lavatory.",
         "image": null,
-        "description": "Quiet sophistication in every detail.",
-        "detailTitle": "Elegance without exception.",
-        "detailDescription": "Natural stone, carefully selected finishes and soft lighting create an intimate space of exceptional refinement."
+        "name": {
+            "de": "Badezimmer",
+            "en": "Lavatory"
+        },
+        "title": {
+            "de": "Das private Badezimmer.",
+            "en": "The Lavatory."
+        },
+        "description": {
+            "de": "Stille Eleganz bis ins kleinste Detail.",
+            "en": "Quiet sophistication in every detail."
+        },
+        "detailTitle": {
+            "de": "Eleganz ohne Ausnahme.",
+            "en": "Elegance without exception."
+        },
+        "detailDescription": {
+            "de": "Naturstein, sorgfältig ausgewählte Oberflächen und sanftes Licht schaffen einen privaten Raum von außergewöhnlicher Raffinesse.",
+            "en": "Natural stone, carefully selected finishes and soft lighting create an intimate space of exceptional refinement."
+        }
     }
 ]
