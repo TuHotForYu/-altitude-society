@@ -1,6 +1,8 @@
 
 (() => {
 
+    "use strict";
+
     const SESSION_KEY = "altitude-session";
 
     const levels = {
@@ -111,7 +113,16 @@
 
     };
 
+    function normalizeNumber(number) {
+
+        return String(number ?? "")
+            .replace(/[\s-]/g, "");
+
+    }
+
     function getLevel(number) {
+
+        number = normalizeNumber(number);
 
         if (!/^\d{10}$/.test(number)) {
             return null;
@@ -139,6 +150,8 @@
 
     function createMember(number) {
 
+        number = normalizeNumber(number);
+
         const tier = getLevel(number);
 
         if (!tier) return null;
@@ -153,7 +166,7 @@
 
     function login(number, password) {
 
-        number = String(number).trim();
+        number = normalizeNumber(number);
 
         if (!/^\d{10}$/.test(number)) {
 
@@ -173,7 +186,7 @@
 
         }
 
-        if (!String(password).trim()) {
+        if (!String(password ?? "").trim()) {
 
             return {
                 success: false,
@@ -267,6 +280,10 @@
 
             sessionStorage.removeItem(SESSION_KEY);
 
+            sessionStorage.removeItem(
+                "altitude-price-quote"
+            );
+
         } catch (error) {}
 
         window.location.replace("access.html");
@@ -326,6 +343,7 @@
         isLoggedIn,
         hasPermission,
         requireAccess,
+        getLanguage,
         getGreeting,
         calculatePrice
 
