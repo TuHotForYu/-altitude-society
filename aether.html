@@ -1,0 +1,1204 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#030806">
+
+<title>AETHER | Confidential</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Manrope:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+
+:root {
+    --green: #83bca3;
+    --silver: #d3ded7;
+    --muted: #788e82;
+    --dark: #030806;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--dark);
+    color: var(--silver);
+    font-family: 'Manrope', sans-serif;
+    overflow-x: hidden;
+}
+
+body.locked {
+    overflow: hidden;
+}
+
+button, a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+button {
+    font: inherit;
+    cursor: pointer;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* GEHEIME ENTHÜLLUNG */
+
+.intro {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: #000;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 1.8s, visibility 1.8s;
+}
+
+.intro.finished {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.intro-symbol {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 85px;
+    color: var(--green);
+    opacity: 0;
+    animation: symbolReveal 5s forwards;
+    text-shadow: 0 0 45px #83bca355;
+}
+
+.intro-text {
+    margin-top: 35px;
+    text-align: center;
+    font-size: 10px;
+    letter-spacing: 5px;
+    line-height: 2.5;
+    color: #a4b9ad;
+    opacity: 0;
+    animation: textReveal 4s 1.5s forwards;
+}
+
+.intro-line {
+    width: 1px;
+    height: 0;
+    margin-top: 35px;
+    background: linear-gradient(
+        transparent,
+        var(--green)
+    );
+    animation: lineReveal 3s 1s forwards;
+}
+
+.skip {
+    position: absolute;
+    bottom: 40px;
+    background: transparent;
+    border: none;
+    color: #718078;
+    font-size: 9px;
+    letter-spacing: 3px;
+    padding: 15px;
+}
+
+@keyframes symbolReveal {
+    0% { opacity: 0; filter: blur(20px); }
+    45% { opacity: 1; filter: blur(0); }
+    100% { opacity: .8; }
+}
+
+@keyframes textReveal {
+    0% { opacity: 0; }
+    45%, 100% { opacity: 1; }
+}
+
+@keyframes lineReveal {
+    to { height: 90px; }
+}
+
+/* ATMOSPHÄRE */
+
+.ambient {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+    background:
+        radial-gradient(
+            ellipse at 70% 40%,
+            #123c2a55,
+            transparent 55%
+        ),
+        radial-gradient(
+            ellipse at 20% 80%,
+            #10271d,
+            transparent 50%
+        );
+}
+
+.orbit {
+    position: absolute;
+    width: 75vw;
+    height: 75vw;
+    max-width: 1000px;
+    max-height: 1000px;
+    border: 1px solid #83bca30b;
+    border-radius: 50%;
+    top: 50%;
+    left: 65%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+}
+
+.orbit::before,
+.orbit::after {
+    content: "";
+    position: absolute;
+    border: 1px solid #83bca30b;
+    border-radius: 50%;
+}
+
+.orbit::before {
+    inset: 12%;
+}
+
+.orbit::after {
+    inset: 25%;
+}
+
+/* HEADER */
+
+header {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 35px 5%;
+    gap: 20px;
+}
+
+.logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 30px;
+    letter-spacing: 8px;
+    text-align: center;
+}
+
+.logo span {
+    display: block;
+    font-family: 'Manrope', sans-serif;
+    font-size: 8px;
+    letter-spacing: 7px;
+    margin-top: 5px;
+}
+
+.classified {
+    font-size: 9px;
+    letter-spacing: 4px;
+    color: var(--muted);
+}
+
+.languages {
+    display: flex;
+    gap: 12px;
+}
+
+.languages button {
+    background: none;
+    border: none;
+    color: var(--muted);
+    font-size: 10px;
+    padding: 5px;
+}
+
+.languages button.active {
+    color: var(--green);
+    border-bottom: 1px solid var(--green);
+}
+
+/* HAUPTBEREICH */
+
+.hero {
+    position: relative;
+    min-height: calc(100svh - 110px);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 6%;
+    padding: 35px 9% 80px;
+    overflow: hidden;
+}
+
+.eyebrow {
+    color: var(--green);
+    font-size: 10px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+}
+
+.line {
+    width: 50px;
+    height: 1px;
+    background: var(--green);
+    opacity: .5;
+    margin: 28px 0;
+}
+
+h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(70px, 10vw, 155px);
+    font-weight: 300;
+    letter-spacing: .12em;
+    line-height: 1;
+    color: #c9ded1;
+}
+
+.latin {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(25px, 3vw, 38px);
+    font-style: italic;
+    color: var(--green);
+    margin: 20px 0;
+}
+
+.description {
+    max-width: 420px;
+    color: #a0b2a7;
+    font-size: 13px;
+    line-height: 2;
+}
+
+.seal {
+    margin-top: 40px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    color: var(--muted);
+    font-size: 9px;
+    letter-spacing: 3px;
+}
+
+.seal-symbol {
+    font-size: 30px;
+    color: var(--green);
+}
+
+/* INTERAKTIVE KARTE */
+
+.card-gallery {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.scene {
+    position: relative;
+    width: min(100%, 340px);
+    aspect-ratio: 3 / 4;
+    perspective: 1300px;
+    touch-action: none;
+    cursor: grab;
+}
+
+.scene:active {
+    cursor: grabbing;
+}
+
+.floating {
+    position: absolute;
+    inset: 0;
+    transform-style: preserve-3d;
+    animation: float 6s ease-in-out infinite;
+}
+
+.card {
+    position: absolute;
+    inset: 0;
+    transform-style: preserve-3d;
+    transform: rotateX(-5deg) rotateY(-12deg);
+}
+
+.face {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    border-radius: 6%;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+}
+
+.face img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    pointer-events: none;
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+.front {
+    transform: translateZ(3px);
+}
+
+.back {
+    transform: rotateY(180deg) translateZ(3px);
+}
+
+.reflection {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+        ellipse at var(--light-x, 30%) var(--light-y, 20%),
+        #d1ffdc25,
+        transparent 55%
+    );
+    mix-blend-mode: screen;
+    pointer-events: none;
+}
+
+.shadow {
+    width: 65%;
+    height: 25px;
+    margin-top: 30px;
+    border-radius: 50%;
+    background: #4aa77a;
+    opacity: .15;
+    filter: blur(22px);
+}
+
+.card-controls {
+    display: flex;
+    gap: 25px;
+    margin-top: 20px;
+}
+
+.card-controls button {
+    background: none;
+    border: none;
+    color: var(--muted);
+    padding: 12px 0;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.card-controls button:hover {
+    color: var(--green);
+}
+
+.hint {
+    margin-top: 10px;
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: #60766a;
+    text-align: center;
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-13px);
+    }
+}
+
+/* VERTRAULICHE INFORMATIONEN */
+
+.confidential {
+    padding: 100px 9%;
+    border-top: 1px solid #83bca320;
+    background: #070e0b;
+}
+
+.section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(45px, 6vw, 85px);
+    font-weight: 300;
+    line-height: 1;
+    margin: 25px 0 50px;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    border-bottom: 1px solid #83bca320;
+    padding-bottom: 45px;
+}
+
+.stat-label {
+    font-size: 9px;
+    letter-spacing: 3px;
+    color: var(--muted);
+    text-transform: uppercase;
+}
+
+.stat-value {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(28px, 4vw, 65px);
+    color: var(--green);
+    margin-top: 15px;
+}
+
+.privileges {
+    margin-top: 55px;
+}
+
+.privilege {
+    display: grid;
+    grid-template-columns: 45px 1fr 1fr;
+    gap: 25px;
+    align-items: center;
+    padding: 32px 0;
+    border-bottom: 1px solid #83bca320;
+}
+
+.number {
+    color: var(--green);
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+.privilege h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 30px;
+    font-weight: 400;
+}
+
+.privilege p {
+    color: #91a499;
+    font-size: 12px;
+    line-height: 1.9;
+}
+
+/* ABSCHLUSS */
+
+.final {
+    padding: 140px 8%;
+    text-align: center;
+    background: radial-gradient(
+        ellipse at center,
+        #10291d,
+        #030806 65%
+    );
+}
+
+.final-symbol {
+    color: var(--green);
+    font-size: 65px;
+    font-family: 'Cormorant Garamond', serif;
+}
+
+.final h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(38px, 6vw, 85px);
+    font-weight: 300;
+    line-height: 1.15;
+    margin: 35px auto;
+    max-width: 850px;
+}
+
+.final p {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 2;
+}
+
+.return {
+    display: inline-block;
+    margin-top: 55px;
+    padding: 15px 0;
+    border-bottom: 1px solid #83bca355;
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: var(--green);
+}
+
+footer {
+    padding: 30px 5%;
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    flex-wrap: wrap;
+    border-top: 1px solid #83bca315;
+    color: #52665a;
+    font-size: 8px;
+    letter-spacing: 3px;
+}
+
+@media (orientation: portrait), (max-width: 800px) {
+
+    .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding: 60px 7%;
+        gap: 45px;
+    }
+
+    .description {
+        margin: auto;
+    }
+
+    .line {
+        margin: 25px auto;
+    }
+
+    .seal {
+        justify-content: center;
+    }
+
+    .scene {
+        width: min(75%, 330px);
+    }
+
+    .orbit {
+        left: 50%;
+        top: 70%;
+    }
+
+    .privilege {
+        grid-template-columns: 30px 1fr;
+        gap: 15px;
+    }
+
+    .privilege p {
+        grid-column: 2;
+    }
+}
+
+@media (max-width: 550px) {
+
+    header {
+        padding: 25px 6%;
+    }
+
+    .logo {
+        font-size: 21px;
+        letter-spacing: 5px;
+    }
+
+    .logo span {
+        font-size: 7px;
+        letter-spacing: 4px;
+    }
+
+    .classified {
+        display: none;
+    }
+
+    h1 {
+        font-size: 65px;
+        letter-spacing: .09em;
+    }
+
+    .stats {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .stats > div:last-child {
+        grid-column: 1 / -1;
+    }
+
+    .confidential {
+        padding: 75px 7%;
+    }
+
+    .final {
+        padding: 90px 7%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+
+    .intro-symbol,
+    .intro-text {
+        opacity: 1;
+    }
+}
+
+</style>
+</head>
+
+<body class="locked">
+
+<div class="intro" id="intro">
+
+    <div class="intro-symbol">∞</div>
+
+    <div class="intro-text">
+        YOU WERE NOT MEANT<br>
+        TO FIND THIS.
+    </div>
+
+    <div class="intro-line"></div>
+
+    <button class="skip" id="skip"
+            data-copy="skip">
+        ÜBERSPRINGEN
+    </button>
+
+</div>
+
+<div class="ambient"></div>
+
+<header>
+
+    <a class="logo" href="index.html">
+        ALTITUDE
+        <span>SOCIETY</span>
+    </a>
+
+    <div class="classified">
+        CLASSIFIED / LEVEL V
+    </div>
+
+    <div class="languages">
+        <button data-lang="de">DE</button>
+        <button data-lang="en">EN</button>
+    </div>
+
+</header>
+
+<main>
+
+<section class="hero">
+
+    <div class="orbit"></div>
+
+    <div class="information">
+
+        <div class="eyebrow">
+            THE HIDDEN CIRCLE
+        </div>
+
+        <div class="line"></div>
+
+        <h1>AETHER</h1>
+
+        <p class="latin">
+            Non omnibus patet.
+        </p>
+
+        <p class="description" data-copy="description">
+            Es gibt eine Welt jenseits der Gesellschaft.
+            Einen Kreis, dessen Existenz niemals
+            öffentlich bestätigt wurde.
+            Fünf Plätze. Keine Bewerbungen.
+            Keine gewöhnlichen Grenzen.
+        </p>
+
+        <div class="seal">
+            <span class="seal-symbol">∞</span>
+            <span data-copy="seal">
+                AUSSCHLIESSLICH AUF EINLADUNG
+            </span>
+        </div>
+
+    </div>
+
+    <div class="card-gallery">
+
+        <div class="scene" id="scene"
+             tabindex="0"
+             role="group"
+             aria-label="AETHER Mitgliedskarte">
+
+            <div class="floating" id="floating">
+
+                <div class="card" id="card">
+
+                    <div class="face front">
+                        <img src="IMG_0764.png"
+                             alt="AETHER Vorderseite"
+                             draggable="false">
+                        <div class="reflection"></div>
+                    </div>
+
+                    <div class="face back">
+                        <img src="IMG_0765.png"
+                             alt="AETHER Rückseite"
+                             draggable="false">
+                        <div class="reflection"></div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="shadow"></div>
+
+        <div class="card-controls">
+            <button id="flip" data-copy="flip">
+                KARTE WENDEN
+            </button>
+
+            <button id="reset" data-copy="reset">
+                ZURÜCKSETZEN
+            </button>
+        </div>
+
+        <p class="hint" data-copy="hint">
+            BERÜHREN UND DREHEN
+        </p>
+
+    </div>
+
+</section>
+
+<section class="confidential">
+
+    <div class="eyebrow">
+        CLASSIFIED INFORMATION
+    </div>
+
+    <h2 class="section-title" data-copy="title">
+        Jenseits aller Privilegien.
+    </h2>
+
+    <div class="stats">
+
+        <div>
+            <div class="stat-label" data-copy="members">
+                Mitgliederlimit weltweit
+            </div>
+            <div class="stat-value">05</div>
+        </div>
+
+        <div>
+            <div class="stat-label" data-copy="discount">
+                Flugrabatt
+            </div>
+            <div class="stat-value">25 %</div>
+        </div>
+
+        <div>
+            <div class="stat-label" data-copy="price">
+                Jahresmitgliedschaft
+            </div>
+            <div class="stat-value" data-copy="secret">
+                Vertraulich
+            </div>
+        </div>
+
+    </div>
+
+    <div class="privileges" id="privileges"></div>
+
+</section>
+
+<section class="final">
+
+    <div class="final-symbol">∞</div>
+
+    <h2 data-copy="finalTitle">
+        Sie wählen AETHER nicht.<br>
+        AETHER wählt Sie.
+    </h2>
+
+    <p data-copy="finalText">
+        Es existiert kein Bewerbungsverfahren.
+        Der Zugang erfolgt ausschließlich durch
+        persönliche Einladung der Gesellschaft.
+    </p>
+
+    <a class="return"
+       href="membership.html"
+       data-copy="return">
+        ZURÜCK ZUR GESELLSCHAFT
+    </a>
+
+</section>
+
+</main>
+
+<footer>
+    <span>ALTITUDE SOCIETY © 2026</span>
+    <span>AETHER / CLASS V / CONFIDENTIAL</span>
+</footer>
+
+<script>
+
+const translations = {
+
+    de: {
+        skip: "ÜBERSPRINGEN",
+        description: "Es gibt eine Welt jenseits der Gesellschaft. Einen Kreis, dessen Existenz niemals öffentlich bestätigt wurde. Fünf Plätze. Keine Bewerbungen. Keine gewöhnlichen Grenzen.",
+        seal: "AUSSCHLIESSLICH AUF EINLADUNG",
+        flip: "KARTE WENDEN",
+        reset: "ZURÜCKSETZEN",
+        hint: "BERÜHREN UND DREHEN",
+        title: "Jenseits aller Privilegien.",
+        members: "Mitgliederlimit weltweit",
+        discount: "Flugrabatt",
+        price: "Jahresmitgliedschaft",
+        secret: "Vertraulich",
+        finalTitle: "Sie wählen AETHER nicht. AETHER wählt Sie.",
+        finalText: "Es existiert kein Bewerbungsverfahren. Der Zugang erfolgt ausschließlich durch persönliche Einladung der Gesellschaft.",
+        return: "ZURÜCK ZUR GESELLSCHAFT"
+    },
+
+    en: {
+        skip: "SKIP",
+        description: "There is a world beyond the Society. A circle whose existence has never been publicly confirmed. Five places. No applications. No ordinary boundaries.",
+        seal: "BY INVITATION ONLY",
+        flip: "TURN CARD",
+        reset: "RESET VIEW",
+        hint: "TOUCH AND ROTATE",
+        title: "Beyond every privilege.",
+        members: "Worldwide Membership Limit",
+        discount: "Flight Discount",
+        price: "Annual Membership",
+        secret: "Confidential",
+        finalTitle: "You do not choose AETHER. AETHER chooses you.",
+        finalText: "There is no application process. Access is granted exclusively through a personal invitation from the Society.",
+        return: "RETURN TO THE SOCIETY"
+    }
+
+};
+
+const privileges = [
+
+    {
+        name: "Mystery Journey",
+        de: "Eine außergewöhnliche Reise, deren Ziel erst an Bord bekannt gegeben wird. Jedes Detail wird individuell vorbereitet.",
+        en: "An extraordinary journey whose destination is revealed only after boarding. Every detail is individually prepared."
+    },
+
+    {
+        name: "Signature Aircraft",
+        de: "Eine individuell auf Ihre Wünsche abgestimmte Kabinengestaltung für ein unverwechselbares Reiseerlebnis.",
+        en: "A personalized cabin design tailored to your preferences for a truly distinctive travel experience."
+    },
+
+    {
+        name: "The Invisible Collection",
+        de: "Zugang zu ausgewählten privaten Rückzugsorten und außergewöhnlichen Erlebnissen außerhalb des öffentlichen Angebots.",
+        en: "Access to selected private retreats and extraordinary experiences beyond the public collection."
+    },
+
+    {
+        name: "The Secret Gathering",
+        de: "Eine jährliche Zusammenkunft des innersten Kreises an einem vertraulichen Ort.",
+        en: "An annual gathering of the innermost circle at a confidential location."
+    },
+
+    {
+        name: "Legacy Membership",
+        de: "Die Möglichkeit, Ihre Mitgliedschaft mit Zustimmung der Gesellschaft innerhalb Ihrer Familie weiterzugeben.",
+        en: "The opportunity to transfer your membership within your family, subject to approval by the Society."
+    },
+
+    {
+        name: "Direct Access",
+        de: "Ein persönlicher und direkter Kommunikationsweg zur Geschäftsführung von ALTITUDE SOCIETY.",
+        en: "A personal and direct line of communication with the leadership of ALTITUDE SOCIETY."
+    },
+
+    {
+        name: "Beyond OBSIDIAN",
+        de: "Sämtliche weiteren Privilegien der OBSIDIAN-Mitgliedschaft. Der AETHER-Flugrabatt ersetzt den bisherigen Rabatt.",
+        en: "All additional OBSIDIAN membership privileges. The AETHER flight discount replaces the previous discount."
+    }
+
+];
+
+/* SPRACHSYSTEM */
+
+let language = "de";
+
+try {
+    const saved = localStorage.getItem("altitude-language");
+
+    if (saved === "en" || saved === "de") {
+        language = saved;
+    }
+} catch (error) {}
+
+function renderLanguage() {
+
+    document.documentElement.lang = language;
+
+    document.querySelectorAll("[data-copy]")
+        .forEach(element => {
+
+            const key = element.dataset.copy;
+
+            element.textContent =
+                translations[language][key];
+
+        });
+
+    document.querySelectorAll("[data-lang]")
+        .forEach(button => {
+
+            const active =
+                button.dataset.lang === language;
+
+            button.classList.toggle("active", active);
+            button.setAttribute("aria-pressed", active);
+
+        });
+
+    const container =
+        document.getElementById("privileges");
+
+    container.innerHTML = "";
+
+    privileges.forEach((privilege, index) => {
+
+        const row = document.createElement("article");
+        row.className = "privilege";
+
+        const number = document.createElement("span");
+        number.className = "number";
+        number.textContent =
+            String(index + 1).padStart(2, "0");
+
+        const title = document.createElement("h3");
+        title.textContent = privilege.name;
+
+        const description = document.createElement("p");
+        description.textContent = privilege[language];
+
+        row.append(number, title, description);
+
+        container.appendChild(row);
+
+    });
+
+}
+
+document.querySelectorAll("[data-lang]")
+    .forEach(button => {
+
+        button.addEventListener("click", () => {
+
+            language = button.dataset.lang;
+
+            try {
+                localStorage.setItem(
+                    "altitude-language",
+                    language
+                );
+            } catch (error) {}
+
+            renderLanguage();
+
+        });
+
+    });
+
+renderLanguage();
+
+/* ENTHÜLLUNG */
+
+const reducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+).matches;
+
+function finishIntro() {
+
+    document.getElementById("intro")
+        .classList.add("finished");
+
+    document.body.classList.remove("locked");
+
+}
+
+const introTimer = setTimeout(
+    finishIntro,
+    reducedMotion ? 500 : 6500
+);
+
+document.getElementById("skip")
+    .addEventListener("click", () => {
+
+        clearTimeout(introTimer);
+        finishIntro();
+
+    });
+
+/* 3D-KARTENSTEUERUNG */
+
+const scene = document.getElementById("scene");
+const card = document.getElementById("card");
+const floating = document.getElementById("floating");
+
+let x = -5;
+let y = -12;
+
+let dragging = false;
+let moved = false;
+let pointer = null;
+let lastX = 0;
+let lastY = 0;
+
+function render(animate = false) {
+
+    card.style.transition =
+        animate && !reducedMotion
+            ? "transform .9s cubic-bezier(.2,.8,.2,1)"
+            : "none";
+
+    card.style.transform =
+        `rotateX(${x}deg) rotateY(${y}deg)`;
+
+    card.style.setProperty(
+        "--light-x",
+        `${50 + Math.sin(y * Math.PI / 180) * 45}%`
+    );
+
+    card.style.setProperty(
+        "--light-y",
+        `${50 + Math.sin(x * Math.PI / 180) * 45}%`
+    );
+
+}
+
+function flip() {
+    y += 180;
+    render(true);
+}
+
+function reset() {
+    x = -5;
+    y = -12;
+    render(true);
+}
+
+scene.addEventListener("pointerdown", event => {
+
+    if (event.button !== 0 || dragging) return;
+
+    dragging = true;
+    moved = false;
+
+    pointer = event.pointerId;
+
+    lastX = event.clientX;
+    lastY = event.clientY;
+
+    scene.setPointerCapture(pointer);
+
+    floating.style.animationPlayState = "paused";
+
+});
+
+scene.addEventListener("pointermove", event => {
+
+    if (!dragging || event.pointerId !== pointer) return;
+
+    const dx = event.clientX - lastX;
+    const dy = event.clientY - lastY;
+
+    if (Math.abs(dx) + Math.abs(dy) > 2) {
+        moved = true;
+    }
+
+    y += dx * .7;
+    x -= dy * .7;
+
+    lastX = event.clientX;
+    lastY = event.clientY;
+
+    render();
+
+});
+
+function stop(event) {
+
+    if (!dragging || event.pointerId !== pointer) return;
+
+    dragging = false;
+
+    if (scene.hasPointerCapture(pointer)) {
+        scene.releasePointerCapture(pointer);
+    }
+
+    pointer = null;
+
+    floating.style.animationPlayState = "running";
+
+    if (!moved && event.type === "pointerup") {
+        flip();
+    }
+
+}
+
+scene.addEventListener("pointerup", stop);
+scene.addEventListener("pointercancel", stop);
+scene.addEventListener("lostpointercapture", stop);
+
+scene.addEventListener("keydown", event => {
+
+    switch (event.key) {
+
+        case "ArrowLeft":
+            y -= 25;
+            break;
+
+        case "ArrowRight":
+            y += 25;
+            break;
+
+        case "ArrowUp":
+            x -= 25;
+            break;
+
+        case "ArrowDown":
+            x += 25;
+            break;
+
+        case "Enter":
+        case " ":
+            event.preventDefault();
+            flip();
+            return;
+
+        default:
+            return;
+
+    }
+
+    event.preventDefault();
+    render(true);
+
+});
+
+document.getElementById("flip")
+    .addEventListener("click", flip);
+
+document.getElementById("reset")
+    .addEventListener("click", reset);
+
+render();
+
+</script>
+
+</body>
+</html>
