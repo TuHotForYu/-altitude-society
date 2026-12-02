@@ -1,0 +1,136 @@
+
+{
+    "de": {
+        "nav.society": "Die Gesellschaft",
+        "nav.fleet": "Unsere Flotte",
+        "nav.interior": "Einblicke",
+        "nav.membership": "Mitgliedschaft",
+        "nav.concierge": "Privater Concierge",
+        "nav.login": "Mitgliederbereich",
+
+        "home.eyebrow": "Privataviation · Seit 2026",
+        "home.title1": "Jenseits des",
+        "home.title2": "Gewöhnlichen.",
+        "home.description1": "Eine außergewöhnliche Welt.",
+        "home.description2": "Nur wenigen vorbehalten.",
+        "home.discover": "Die Gesellschaft entdecken",
+
+        "philosophy.eyebrow": "Unsere Philosophie",
+        "philosophy.title1": "Zugang ist nicht käuflich.",
+        "philosophy.title2": "Er ist ein Privileg.",
+        "philosophy.description": "ALTITUDE ist eine unabhängige private Gesellschaft, geprägt von außergewöhnlicher Luftfahrt, absoluter Diskretion und einem gemeinsamen Sinn für das Besondere.",
+
+        "fleet.eyebrow": "Die Flottenkollektion",
+        "fleet.flagship": "Unser Flaggschiff",
+        "fleet.discover": "Flugzeug entdecken",
+        "fleet.interior": "Innenraum erkunden",
+        "fleet.specifications": "Technische Daten",
+        "fleet.range": "Reichweite",
+        "fleet.speed": "Höchstgeschwindigkeit",
+        "fleet.passengers": "Passagiere",
+        "fleet.altitude": "Maximale Flughöhe",
+        "fleet.collection": "Unsere Flotte",
+        "fleet.interiorTitle": "Eine Welt für sich.",
+        "fleet.interiorDescription": "Entdecken Sie eine außergewöhnliche Verbindung aus Komfort, Privatsphäre und zeitloser Eleganz.",
+        "fleet.explore": "An Bord gehen",
+
+        "interior.eyebrow": "Einblicke in ALTITUDE",
+        "interior.return": "Zurück zum Flugzeug",
+        "interior.collection": "Die Innenraumkollektion",
+        "interior.current": "Aktuelle Ansicht",
+        "interior.discover": "Entdecken",
+        "interior.soon": "Demnächst",
+
+        "room.cockpit": "Cockpit",
+        "room.lounge": "Grand Lounge",
+        "room.suite": "Privatsuite",
+        "room.lavatory": "Badezimmer",
+
+        "membership.eyebrow": "Der private Kreis",
+        "membership.title": "Mehr als eine Mitgliedschaft.",
+        "membership.discover": "Mitgliedschaft entdecken",
+        "membership.request": "Zugang anfragen",
+        "membership.benefits": "Ihre Privilegien",
+
+        "concierge.title": "Ihr privater Concierge.",
+        "concierge.request": "Reise anfragen",
+
+        "common.discover": "Entdecken",
+        "common.back": "Zurück",
+        "common.close": "Schließen",
+        "common.next": "Weiter",
+        "common.loading": "Wird geladen",
+        "common.soon": "Demnächst verfügbar",
+
+        "footer.brand": "ALTITUDE SOCIETY © 2026",
+        "footer.aviation": "Unabhängige Privataviation",
+        "footer.interior": "Innenraumkonzept"
+    },
+
+    "en": {
+        "nav.society": "The Society",
+        "nav.fleet": "The Fleet",
+        "nav.interior": "Inside ALTITUDE",
+        "nav.membership": "Membership",
+        "nav.concierge": "Private Concierge",
+        "nav.login": "Members Area",
+
+        "home.eyebrow": "Private Aviation · Est. 2026",
+        "home.title1": "Beyond",
+        "home.title2": "the ordinary.",
+        "home.description1": "An exceptional world.",
+        "home.description2": "Reserved for the few.",
+        "home.discover": "Discover the Society",
+
+        "philosophy.eyebrow": "The Philosophy",
+        "philosophy.title1": "Access is not a purchase.",
+        "philosophy.title2": "It is a privilege.",
+        "philosophy.description": "ALTITUDE is an independent private society built around exceptional aviation, absolute discretion and a shared appreciation for the extraordinary.",
+
+        "fleet.eyebrow": "The Fleet Collection",
+        "fleet.flagship": "The Flagship",
+        "fleet.discover": "Discover the Aircraft",
+        "fleet.interior": "Explore the Interior",
+        "fleet.specifications": "Specifications",
+        "fleet.range": "Range",
+        "fleet.speed": "Maximum Speed",
+        "fleet.passengers": "Passengers",
+        "fleet.altitude": "Maximum Altitude",
+        "fleet.collection": "The Fleet",
+        "fleet.interiorTitle": "A world of its own.",
+        "fleet.interiorDescription": "Discover an exceptional combination of comfort, privacy and timeless elegance.",
+        "fleet.explore": "Step Aboard",
+
+        "interior.eyebrow": "Inside ALTITUDE",
+        "interior.return": "Return to Aircraft",
+        "interior.collection": "The Interior Collection",
+        "interior.current": "Current View",
+        "interior.discover": "Discover",
+        "interior.soon": "Coming Soon",
+
+        "room.cockpit": "Flight Deck",
+        "room.lounge": "Grand Lounge",
+        "room.suite": "Private Suite",
+        "room.lavatory": "Lavatory",
+
+        "membership.eyebrow": "The Private Circle",
+        "membership.title": "Beyond membership.",
+        "membership.discover": "Discover Membership",
+        "membership.request": "Request Access",
+        "membership.benefits": "Your Privileges",
+
+        "concierge.title": "Your Private Concierge.",
+        "concierge.request": "Request a Journey",
+
+        "common.discover": "Discover",
+        "common.back": "Back",
+        "common.close": "Close",
+        "common.next": "Next",
+        "common.loading": "Loading",
+        "common.soon": "Coming Soon",
+
+        "footer.brand": "ALTITUDE SOCIETY © 2026",
+        "footer.aviation": "Independent Private Aviation",
+        "footer.interior": "Interior Concept"
+    }
+}
