@@ -1,0 +1,1445 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10110f">
+<title>The Private Circle | ALTITUDE SOCIETY</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<script src="navigation.js" defer></script>
+
+<style>
+:root {
+    --accent: #b9c1c9;
+    --atmosphere: #11151a;
+    --ivory: #e7e1d7;
+    --muted: #a7a49d;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #0c0d0c;
+    color: var(--ivory);
+    font-family: 'Manrope', sans-serif;
+    overflow-x: hidden;
+}
+
+button, a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+button {
+    font: inherit;
+    cursor: pointer;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+header {
+    position: absolute;
+    top: 0;
+    width: 100%;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 32px 4%;
+    gap: 20px;
+}
+
+.logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 34px;
+    letter-spacing: 10px;
+    text-align: center;
+    line-height: 1;
+}
+
+.logo span {
+    display: block;
+    font-family: 'Manrope', sans-serif;
+    font-size: 9px;
+    letter-spacing: 8px;
+    margin-top: 5px;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 25px;
+}
+
+nav a {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    white-space: nowrap;
+    transition: color .3s;
+}
+
+nav a:hover {
+    color: var(--accent);
+}
+
+.gallery {
+    position: relative;
+    min-height: 100svh;
+    padding: 145px 6% 45px;
+    isolation: isolate;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background: #0b0c0b;
+}
+
+.atmosphere {
+    position: absolute;
+    inset: 0;
+    z-index: -3;
+    background: radial-gradient(
+        ellipse at 68% 48%,
+        var(--atmosphere),
+        #0b0c0b 72%
+    );
+    transition: background .8s;
+}
+
+.gallery::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    opacity: .14;
+    background: repeating-linear-gradient(
+        115deg,
+        transparent 0px,
+        transparent 140px,
+        #ffffff0a 141px,
+        transparent 142px
+    );
+    pointer-events: none;
+}
+
+.gallery::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(
+        transparent 65%,
+        #0b0c0b
+    );
+    pointer-events: none;
+}
+
+.eyebrow {
+    color: var(--accent);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+}
+
+.introduction {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 30px;
+}
+
+.introduction h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(55px, 7vw, 110px);
+    font-weight: 300;
+    line-height: .95;
+    margin-top: 18px;
+}
+
+.collection-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 40px;
+    color: var(--accent);
+    white-space: nowrap;
+}
+
+.collection-number small {
+    font-size: 19px;
+    color: #77776f;
+}
+
+.exhibition {
+    display: grid;
+    grid-template-columns: .8fr 1.4fr;
+    align-items: center;
+    gap: 6%;
+    min-height: 440px;
+    padding: 45px 0;
+}
+
+.information {
+    position: relative;
+    z-index: 2;
+}
+
+.edition {
+    color: var(--accent);
+    font-size: 10px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+}
+
+.membership-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(55px, 7vw, 110px);
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: 2px;
+    margin: 20px 0;
+    color: var(--accent);
+}
+
+.subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(23px, 3vw, 34px);
+    font-weight: 400;
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.description {
+    max-width: 390px;
+    font-size: 13px;
+    line-height: 1.9;
+    color: var(--muted);
+}
+
+.material {
+    margin-top: 35px;
+    font-size: 10px;
+    color: var(--accent);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+.card-display {
+    position: relative;
+    width: 100%;
+    padding: 35px 0 15px;
+}
+
+.halo {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+        ellipse,
+        var(--accent),
+        transparent 65%
+    );
+    opacity: .08;
+    filter: blur(35px);
+    pointer-events: none;
+}
+
+.scene {
+    position: relative;
+    width: 100%;
+    max-width: 680px;
+    margin: auto;
+    aspect-ratio: 16 / 9;
+    perspective: 1300px;
+    touch-action: none;
+    cursor: grab;
+    outline-offset: 10px;
+}
+
+.scene:active {
+    cursor: grabbing;
+}
+
+.floating {
+    position: absolute;
+    inset: 0;
+    transform-style: preserve-3d;
+    animation: floating 6s ease-in-out infinite;
+}
+
+.card-object {
+    position: absolute;
+    inset: 0;
+    transform-style: preserve-3d;
+    transform: rotateX(-7deg) rotateY(-12deg);
+    will-change: transform;
+}
+
+.card-face {
+    position: absolute;
+    inset: 0;
+    border-radius: 3%;
+    overflow: hidden;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    box-shadow: 0 0 1px var(--accent);
+}
+
+.card-face img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: fill;
+    pointer-events: none;
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+.card-front {
+    transform: translateZ(4px);
+}
+
+.card-back {
+    transform: rotateY(180deg) translateZ(4px);
+}
+
+.card-layer {
+    position: absolute;
+    inset: 0;
+    border-radius: 3%;
+    background: #282724;
+    border: 1px solid var(--accent);
+}
+
+.reflection {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(
+        ellipse at var(--light-x, 30%) var(--light-y, 20%),
+        #ffffff55,
+        transparent 55%
+    );
+    mix-blend-mode: screen;
+    opacity: .45;
+}
+
+.card-shadow {
+    height: 35px;
+    width: 75%;
+    margin: 35px auto 0;
+    background: var(--accent);
+    border-radius: 50%;
+    opacity: .1;
+    filter: blur(25px);
+}
+
+.card-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 25px;
+    margin-top: 20px;
+}
+
+.card-controls button {
+    background: none;
+    color: var(--muted);
+    border: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 10px;
+    letter-spacing: 1px;
+    padding: 10px;
+}
+
+.card-controls button:hover {
+    color: var(--accent);
+}
+
+.card-controls svg {
+    width: 17px;
+    height: 17px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.2;
+}
+
+.drag-hint {
+    text-align: center;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #85857e;
+    margin-top: 12px;
+}
+
+.collection-navigation {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+    margin-top: 20px;
+}
+
+.collection-button {
+    background: transparent;
+    border: none;
+    border-top: 1px solid #ffffff25;
+    color: #8c8c85;
+    text-align: left;
+    padding: 18px 0;
+    transition: color .4s, border-color .4s;
+}
+
+.collection-button span {
+    display: block;
+    font-size: 9px;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.collection-button strong {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(19px, 2.5vw, 32px);
+    font-weight: 400;
+    letter-spacing: 2px;
+}
+
+.collection-button.active {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+.collection-button:hover {
+    color: var(--ivory);
+}
+
+.privileges {
+    background: #e8e4dc;
+    color: #252722;
+    padding: 110px 8%;
+}
+
+.privileges .eyebrow {
+    color: #77786f;
+}
+
+.privileges h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(45px, 6vw, 85px);
+    font-weight: 400;
+    line-height: 1;
+    margin: 25px 0 55px;
+}
+
+.membership-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    padding-bottom: 45px;
+    border-bottom: 1px solid #25272225;
+}
+
+.stat-label {
+    color: #77786f;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.stat-value {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(30px, 4vw, 62px);
+    margin-top: 10px;
+    font-weight: 400;
+}
+
+.benefits {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    column-gap: 55px;
+    margin-top: 40px;
+}
+
+.benefit {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 22px 0;
+    border-bottom: 1px solid #25272220;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.benefit-number {
+    font-size: 10px;
+    color: #858477;
+}
+
+.access-section {
+    margin-top: 65px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.access-note {
+    max-width: 450px;
+    color: #77786f;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.access-button {
+    background: none;
+    color: #252722;
+    border: none;
+    border-bottom: 1px solid #252722;
+    padding: 15px 0;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    display: inline-flex;
+    align-items: center;
+    gap: 35px;
+}
+
+.access-button svg {
+    width: 17px;
+    height: 17px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.2;
+}
+
+.access-button:disabled {
+    cursor: default;
+    opacity: .6;
+}
+
+footer {
+    padding: 45px 6%;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+    color: #8e9088;
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+.error {
+    text-align: center;
+    padding: 35px;
+    color: #c4ae85;
+    line-height: 1.8;
+}
+
+dialog {
+    background: #141512;
+    color: var(--ivory);
+    border: 1px solid #c4ae8560;
+    padding: 45px;
+    max-width: 500px;
+    width: 90%;
+    margin: auto;
+}
+
+dialog::backdrop {
+    background: #000000b0;
+    backdrop-filter: blur(8px);
+}
+
+dialog h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 42px;
+    font-weight: 400;
+    margin-bottom: 20px;
+}
+
+dialog p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+dialog button {
+    background: none;
+    color: var(--ivory);
+    border: none;
+    border-bottom: 1px solid #c4ae85;
+    margin-top: 25px;
+    padding: 10px 0;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+@keyframes floating {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+@keyframes entrance {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.reveal {
+    animation: entrance .65s ease both;
+}
+
+@media (orientation: portrait), (max-width: 850px) {
+    .gallery {
+        padding-top: 145px;
+    }
+
+    .exhibition {
+        grid-template-columns: 1fr;
+        gap: 25px;
+        padding: 35px 0;
+    }
+
+    .card-display {
+        grid-row: 1;
+        padding-top: 20px;
+    }
+
+    .information {
+        text-align: center;
+    }
+
+    .description {
+        margin: auto;
+    }
+
+    .material {
+        margin-top: 20px;
+    }
+
+    .scene {
+        max-width: 580px;
+        width: 90%;
+    }
+}
+
+@media (max-width: 650px) {
+    header {
+        padding: 25px 6%;
+        gap: 12px;
+        align-items: flex-start;
+    }
+
+    .logo {
+        font-size: 23px;
+        letter-spacing: 5px;
+    }
+
+    .logo span {
+        font-size: 7px;
+        letter-spacing: 5px;
+    }
+
+    nav {
+        max-width: 58%;
+        gap: 12px;
+    }
+
+    nav a {
+        font-size: 8px;
+        letter-spacing: 1px;
+    }
+
+    .eyebrow {
+        font-size: 9px;
+        letter-spacing: 3px;
+    }
+
+    .introduction h1 {
+        font-size: 50px;
+    }
+
+    .collection-number {
+        font-size: 28px;
+    }
+
+    .membership-name {
+        font-size: 55px;
+    }
+
+    .collection-navigation {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+    }
+
+    .privileges {
+        padding: 75px 7%;
+    }
+
+    .membership-stats {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .membership-stats > div:first-child {
+        grid-column: 1 / -1;
+    }
+
+    .benefits {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <a class="logo" href="index.html">
+        ALTITUDE
+        <span>SOCIETY</span>
+    </a>
+
+    <nav data-navigation></nav>
+</header>
+
+<main>
+
+<section class="gallery">
+
+    <div class="atmosphere"></div>
+
+    <div class="introduction">
+        <div>
+            <div class="eyebrow" data-copy="collection">
+                Die Mitgliedschaftskollektion
+            </div>
+
+            <h1>The Private Circle.</h1>
+        </div>
+
+        <div class="collection-number">
+            <span id="currentNumber">01</span>
+            <small>/ 04</small>
+        </div>
+    </div>
+
+    <div id="errorMessage" class="error" hidden></div>
+
+    <div class="exhibition" id="exhibition">
+
+        <div class="information" id="information">
+
+            <div class="edition" id="edition">
+                COLLECTION 01
+            </div>
+
+            <h2 class="membership-name" id="membershipName">
+                NOIR
+            </h2>
+
+            <p class="subtitle" id="subtitle"></p>
+
+            <p class="description" id="description"></p>
+
+            <div class="material" id="material"></div>
+
+        </div>
+
+        <div class="card-display">
+
+            <div class="halo"></div>
+
+            <div class="scene"
+                 id="scene"
+                 tabindex="0"
+                 role="group"
+                 aria-label="Interaktive Mitgliedskarte">
+
+                <div class="floating">
+
+                    <div class="card-object" id="cardObject">
+
+                        <div id="cardLayers"></div>
+
+                        <div class="card-face card-front">
+                            <img id="frontImage"
+                                 src="IMG_0754.png"
+                                 alt="NOIR Vorderseite"
+                                 draggable="false">
+                            <div class="reflection"></div>
+                        </div>
+
+                        <div class="card-face card-back">
+                            <img id="backImage"
+                                 src="IMG_0755.png"
+                                 alt="NOIR Rückseite"
+                                 draggable="false">
+                            <div class="reflection"></div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="card-shadow"></div>
+
+            <div class="card-controls">
+
+                <button id="flipButton" type="button">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M20 8A9 9 0 1 0 21 15"/>
+                        <path d="M20 3V8H15"/>
+                    </svg>
+                    <span data-copy="flip">Karte wenden</span>
+                </button>
+
+                <button id="resetButton" type="button">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M8 3H3V8 M16 3H21V8
+                                 M3 16V21H8 M21 16V21H16"/>
+                        <circle cx="12" cy="12" r="3"/>
+                    </svg>
+                    <span data-copy="reset">Zurücksetzen</span>
+                </button>
+
+            </div>
+
+            <p class="drag-hint" data-copy="drag">
+                Berühren und ziehen, um die Karte zu drehen
+            </p>
+
+        </div>
+
+    </div>
+
+    <div class="collection-navigation"
+         id="collectionNavigation"></div>
+
+</section>
+
+<section class="privileges" id="privileges">
+
+    <div class="eyebrow" data-copy="privileges">
+        Ihre Privilegien
+    </div>
+
+    <h2 id="privilegeTitle">NOIR.</h2>
+
+    <div class="membership-stats">
+
+        <div>
+            <div class="stat-label" data-copy="annual">
+                Jahresmitgliedschaft
+            </div>
+            <div class="stat-value" id="price"></div>
+        </div>
+
+        <div>
+            <div class="stat-label" data-copy="discount">
+                Flugrabatt
+            </div>
+            <div class="stat-value" id="discount"></div>
+        </div>
+
+        <div>
+            <div class="stat-label" data-copy="limit">
+                Mitgliederlimit
+            </div>
+            <div class="stat-value" id="limit"></div>
+        </div>
+
+    </div>
+
+    <div class="benefits" id="benefits"></div>
+
+    <div class="access-section">
+
+        <p class="access-note" id="accessNote"></p>
+
+        <button class="access-button" id="accessButton">
+            <span id="accessLabel">Zugang anfragen</span>
+            <svg viewBox="0 0 24 24">
+                <path d="M5 19L19 5 M8 5H19V16"/>
+            </svg>
+        </button>
+
+    </div>
+
+</section>
+
+</main>
+
+<footer>
+    <span data-i18n="footer.brand">
+        ALTITUDE SOCIETY © 2026
+    </span>
+
+    <span>THE PRIVATE CIRCLE</span>
+</footer>
+
+<dialog id="accessDialog">
+    <h2 id="dialogTitle"></h2>
+    <p id="dialogText"></p>
+    <button id="closeDialog" data-copy="close">
+        Schließen
+    </button>
+</dialog>
+
+<script>
+
+const copy = {
+    de: {
+        collection: "Die Mitgliedschaftskollektion",
+        privileges: "Ihre Privilegien",
+        annual: "Jahresmitgliedschaft",
+        discount: "Flugrabatt",
+        limit: "Mitgliederlimit",
+        flip: "Karte wenden",
+        reset: "Zurücksetzen",
+        drag: "Berühren und ziehen, um die Karte zu drehen",
+        request: "Zugang anfragen",
+        invitation: "Nur auf Einladung",
+        note: "Der Zugang zur Gesellschaft setzt eine individuelle Prüfung und persönliche Bestätigung voraus.",
+        invitationNote: "Diese Mitgliedschaft ist ausschließlich auf persönliche Einladung der Gesellschaft zugänglich.",
+        close: "Schließen",
+        dialogTitle: "Ihr Zugang zur Gesellschaft.",
+        dialogText: "Der private Bewerbungsbereich befindet sich derzeit in Entwicklung. Eine Anfrage kann noch nicht übermittelt werden.",
+        error: "Die Mitgliedschaftskollektion konnte nicht geladen werden. Bitte prüfen Sie die Datei memberships.json.",
+        imageError: "Ein Kartenbild konnte nicht geladen werden.",
+        front: "Vorderseite",
+        back: "Rückseite"
+    },
+
+    en: {
+        collection: "The Membership Collection",
+        privileges: "Your Privileges",
+        annual: "Annual Membership",
+        discount: "Flight Discount",
+        limit: "Membership Limit",
+        flip: "Turn Card",
+        reset: "Reset View",
+        drag: "Touch and drag to rotate the card",
+        request: "Request Access",
+        invitation: "By Invitation Only",
+        note: "Access to the Society is subject to individual review and personal confirmation.",
+        invitationNote: "This membership is accessible exclusively through a personal invitation from the Society.",
+        close: "Close",
+        dialogTitle: "Your access to the Society.",
+        dialogText: "The private application area is currently under development. Applications cannot yet be submitted.",
+        error: "The membership collection could not be loaded. Please check memberships.json.",
+        imageError: "A membership card image could not be loaded.",
+        front: "Front",
+        back: "Back"
+    }
+};
+
+let memberships = [];
+let activeIndex = 0;
+
+let rotationX = -7;
+let rotationY = -12;
+
+let dragging = false;
+let moved = false;
+let lastX = 0;
+let lastY = 0;
+
+const scene = document.getElementById("scene");
+const cardObject = document.getElementById("cardObject");
+
+const frontImage = document.getElementById("frontImage");
+const backImage = document.getElementById("backImage");
+
+const collectionNavigation =
+    document.getElementById("collectionNavigation");
+
+const reducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+).matches;
+
+function language() {
+    return window.AltitudeLanguage?.getLanguage()
+        || document.documentElement.lang
+        || "de";
+}
+
+function t(key) {
+    return copy[language()]?.[key]
+        || copy.de[key]
+        || key;
+}
+
+function localized(value) {
+    if (typeof value === "string") {
+        return value;
+    }
+
+    return value?.[language()]
+        || value?.de
+        || value?.en
+        || "";
+}
+
+function setText(id, value) {
+    document.getElementById(id).textContent = value;
+}
+
+function updateCopy() {
+    document.querySelectorAll("[data-copy]")
+        .forEach(element => {
+            element.textContent = t(element.dataset.copy);
+        });
+
+    setText("dialogTitle", t("dialogTitle"));
+    setText("dialogText", t("dialogText"));
+}
+
+function renderRotation(animate = false) {
+
+    cardObject.style.transition =
+        animate && !reducedMotion
+            ? "transform .8s cubic-bezier(.2,.8,.2,1)"
+            : "none";
+
+    cardObject.style.transform =
+        `rotateX(${rotationX}deg) rotateY(${rotationY}deg)`;
+
+    const radians = rotationY * Math.PI / 180;
+
+    cardObject.style.setProperty(
+        "--light-x",
+        `${50 + Math.sin(radians) * 45}%`
+    );
+
+    cardObject.style.setProperty(
+        "--light-y",
+        `${50 + Math.sin(rotationX * Math.PI / 180) * 45}%`
+    );
+}
+
+function resetRotation(animate = true) {
+    rotationX = -7;
+    rotationY = -12;
+    renderRotation(animate);
+}
+
+function flipCard() {
+    rotationY += 180;
+    renderRotation(true);
+}
+
+for (let depth = -3; depth <= 3; depth++) {
+
+    const layer = document.createElement("div");
+
+    layer.className = "card-layer";
+    layer.style.transform = `translateZ(${depth}px)`;
+
+    document.getElementById("cardLayers")
+        .appendChild(layer);
+}
+
+scene.addEventListener("pointerdown", event => {
+
+    if (event.button !== 0) return;
+
+    dragging = true;
+    moved = false;
+
+    lastX = event.clientX;
+    lastY = event.clientY;
+
+    scene.setPointerCapture(event.pointerId);
+
+    document.querySelector(".floating")
+        .style.animationPlayState = "paused";
+
+});
+
+scene.addEventListener("pointermove", event => {
+
+    if (!dragging) return;
+
+    const dx = event.clientX - lastX;
+    const dy = event.clientY - lastY;
+
+    if (Math.abs(dx) + Math.abs(dy) > 2) {
+        moved = true;
+    }
+
+    rotationY += dx * .65;
+    rotationX -= dy * .65;
+
+    lastX = event.clientX;
+    lastY = event.clientY;
+
+    renderRotation();
+
+});
+
+function stopDragging(event) {
+
+    if (!dragging) return;
+
+    dragging = false;
+
+    if (scene.hasPointerCapture(event.pointerId)) {
+        scene.releasePointerCapture(event.pointerId);
+    }
+
+    document.querySelector(".floating")
+        .style.animationPlayState = "running";
+
+    if (!moved && event.type === "pointerup") {
+        flipCard();
+    }
+}
+
+scene.addEventListener("pointerup", stopDragging);
+scene.addEventListener("pointercancel", stopDragging);
+
+scene.addEventListener("keydown", event => {
+
+    if (event.key === "ArrowLeft") {
+        rotationY -= 25;
+    } else if (event.key === "ArrowRight") {
+        rotationY += 25;
+    } else if (event.key === "ArrowUp") {
+        rotationX -= 25;
+    } else if (event.key === "ArrowDown") {
+        rotationX += 25;
+    } else if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        flipCard();
+        return;
+    } else {
+        return;
+    }
+
+    event.preventDefault();
+    renderRotation(true);
+
+});
+
+document.getElementById("flipButton")
+    .addEventListener("click", flipCard);
+
+document.getElementById("resetButton")
+    .addEventListener("click", () => resetRotation());
+
+function renderNavigation() {
+
+    collectionNavigation.innerHTML = "";
+
+    memberships.forEach((membership, index) => {
+
+        const button = document.createElement("button");
+
+        button.className = "collection-button";
+        button.type = "button";
+
+        button.classList.toggle(
+            "active",
+            index === activeIndex
+        );
+
+        button.setAttribute(
+            "aria-pressed",
+            index === activeIndex
+        );
+
+        const number = document.createElement("span");
+        number.textContent =
+            String(index + 1).padStart(2, "0");
+
+        const name = document.createElement("strong");
+        name.textContent = membership.name;
+
+        button.append(number, name);
+
+        button.addEventListener("click", () => {
+            selectMembership(index);
+        });
+
+        collectionNavigation.appendChild(button);
+
+    });
+
+}
+
+function renderMembership(updateImages = true) {
+
+    const membership = memberships[activeIndex];
+
+    if (!membership) return;
+
+    const root = document.documentElement;
+
+    root.style.setProperty(
+        "--accent",
+        membership.color
+    );
+
+    root.style.setProperty(
+        "--atmosphere",
+        membership.background
+    );
+
+    const number =
+        String(activeIndex + 1).padStart(2, "0");
+
+    setText("currentNumber", number);
+    setText("edition", "COLLECTION " + number);
+    setText("membershipName", membership.name);
+
+    setText("subtitle", localized(membership.subtitle));
+    setText("description", localized(membership.description));
+    setText("material", membership.material);
+
+    setText("privilegeTitle", membership.name + ".");
+
+    if (updateImages) {
+        frontImage.src = membership.front;
+        backImage.src = membership.back;
+    }
+
+    frontImage.alt = membership.name + " " + t("front");
+    backImage.alt = membership.name + " " + t("back");
+
+    const locale = language() === "en"
+        ? "en-GB"
+        : "de-DE";
+
+    setText(
+        "price",
+        new Intl.NumberFormat(locale, {
+            style: "currency",
+            currency: membership.currency,
+            maximumFractionDigits: 0
+        }).format(membership.price)
+    );
+
+    setText("discount", membership.discount + " %");
+
+    setText(
+        "limit",
+        new Intl.NumberFormat(locale)
+            .format(membership.limit)
+    );
+
+    const benefits = document.getElementById("benefits");
+
+    benefits.innerHTML = "";
+
+    const items = localized(membership.benefits);
+
+    if (Array.isArray(items)) {
+
+        items.forEach((benefit, index) => {
+
+            const row = document.createElement("div");
+            row.className = "benefit";
+
+            const number = document.createElement("span");
+            number.className = "benefit-number";
+
+            number.textContent =
+                String(index + 1).padStart(2, "0");
+
+            const text = document.createElement("span");
+            text.textContent = benefit;
+
+            row.append(number, text);
+            benefits.appendChild(row);
+
+        });
+
+    }
+
+    const accessButton =
+        document.getElementById("accessButton");
+
+    accessButton.disabled = membership.invitationOnly;
+
+    setText(
+        "accessLabel",
+        membership.invitationOnly
+            ? t("invitation")
+            : t("request")
+    );
+
+    setText(
+        "accessNote",
+        membership.invitationOnly
+            ? t("invitationNote")
+            : t("note")
+    );
+
+    renderNavigation();
+}
+
+function selectMembership(index) {
+
+    if (!memberships[index]) return;
+
+    activeIndex = index;
+
+    document.getElementById("errorMessage").hidden = true;
+
+    renderMembership();
+    resetRotation();
+
+    const information =
+        document.getElementById("information");
+
+    information.classList.remove("reveal");
+
+    void information.offsetWidth;
+
+    information.classList.add("reveal");
+
+    history.replaceState(
+        null,
+        "",
+        "#" + memberships[index].id
+    );
+}
+
+function showError(message) {
+
+    const error = document.getElementById("errorMessage");
+
+    error.textContent = message;
+    error.hidden = false;
+}
+
+[frontImage, backImage].forEach(img => {
+
+    img.addEventListener("error", () => {
+        showError(t("imageError") + " " + img.getAttribute("src"));
+    });
+
+});
+
+const dialog = document.getElementById("accessDialog");
+
+document.getElementById("accessButton")
+    .addEventListener("click", () => {
+        if (!memberships[activeIndex]?.invitationOnly) {
+            dialog.showModal();
+        }
+    });
+
+document.getElementById("closeDialog")
+    .addEventListener("click", () => {
+        dialog.close();
+    });
+
+document.addEventListener(
+    "altitude:languagechange",
+    () => {
+        updateCopy();
+        renderMembership(false);
+    }
+);
+
+async function initialize() {
+
+    updateCopy();
+
+    try {
+
+        const response = await fetch(
+            "memberships.json",
+            { cache: "no-cache" }
+        );
+
+        if (!response.ok) {
+            throw new Error("Database unavailable");
+        }
+
+        memberships = await response.json();
+
+        if (!Array.isArray(memberships)
+            || memberships.length === 0) {
+            throw new Error("Invalid membership database");
+        }
+
+        const requestedId =
+            location.hash.substring(1);
+
+        const requestedIndex =
+            memberships.findIndex(
+                membership => membership.id === requestedId
+            );
+
+        activeIndex =
+            requestedIndex >= 0 ? requestedIndex : 0;
+
+        renderMembership();
+        resetRotation(false);
+
+        memberships.forEach(membership => {
+            [membership.front, membership.back]
+                .forEach(src => {
+                    const image = new Image();
+                    image.src = src;
+                });
+        });
+
+    } catch (error) {
+
+        console.error(error);
+
+        showError(t("error"));
+
+        document.getElementById("exhibition")
+            .style.display = "none";
+
+        document.getElementById("privileges")
+            .style.display = "none";
+    }
+
+}
+
+initialize();
+
+</script>
+
+</body>
+</html>
