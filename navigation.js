@@ -1,24 +1,26 @@
 
-/* ALTITUDE SOCIETY
-   Central Navigation System */
-
 (function () {
 
     const navigation = [
         {
             key: "nav.society",
-            name: "The Society",
+            name: "Die Gesellschaft",
             url: "index.html#society"
         },
         {
             key: "nav.fleet",
-            name: "The Fleet",
+            name: "Unsere Flotte",
             url: "fleet.html"
         },
         {
             key: "nav.interior",
-            name: "Inside ALTITUDE",
+            name: "Einblicke",
             url: "interior.html"
+        },
+        {
+            key: "nav.membership",
+            name: "Mitgliedschaft",
+            url: "membership.html"
         }
     ];
 
