@@ -1,0 +1,453 @@
+
+[
+    {
+        "iata": "DUS",
+        "icao": "EDDL",
+        "city": "Düsseldorf",
+        "name": "Düsseldorf Airport",
+        "country": "DE",
+        "lat": 51.2895,
+        "lon": 6.7668
+    },
+    {
+        "iata": "CGN",
+        "icao": "EDDK",
+        "city": "Köln",
+        "name": "Cologne Bonn Airport",
+        "country": "DE",
+        "lat": 50.8659,
+        "lon": 7.1427
+    },
+    {
+        "iata": "FRA",
+        "icao": "EDDF",
+        "city": "Frankfurt",
+        "name": "Frankfurt Airport",
+        "country": "DE",
+        "lat": 50.0379,
+        "lon": 8.5622
+    },
+    {
+        "iata": "MUC",
+        "icao": "EDDM",
+        "city": "München",
+        "name": "Munich Airport",
+        "country": "DE",
+        "lat": 48.3538,
+        "lon": 11.7861
+    },
+    {
+        "iata": "BER",
+        "icao": "EDDB",
+        "city": "Berlin",
+        "name": "Berlin Brandenburg Airport",
+        "country": "DE",
+        "lat": 52.3667,
+        "lon": 13.5033
+    },
+    {
+        "iata": "HAM",
+        "icao": "EDDH",
+        "city": "Hamburg",
+        "name": "Hamburg Airport",
+        "country": "DE",
+        "lat": 53.6304,
+        "lon": 9.9882
+    },
+    {
+        "iata": "STR",
+        "icao": "EDDS",
+        "city": "Stuttgart",
+        "name": "Stuttgart Airport",
+        "country": "DE",
+        "lat": 48.6899,
+        "lon": 9.2220
+    },
+    {
+        "iata": "ZRH",
+        "icao": "LSZH",
+        "city": "Zürich",
+        "name": "Zurich Airport",
+        "country": "CH",
+        "lat": 47.4581,
+        "lon": 8.5555
+    },
+    {
+        "iata": "GVA",
+        "icao": "LSGG",
+        "city": "Genf",
+        "name": "Geneva Airport",
+        "country": "CH",
+        "lat": 46.2381,
+        "lon": 6.1090
+    },
+    {
+        "iata": "SMV",
+        "icao": "LSZS",
+        "city": "St. Moritz",
+        "name": "Engadin Airport",
+        "country": "CH",
+        "lat": 46.5341,
+        "lon": 9.8841
+    },
+    {
+        "iata": "VIE",
+        "icao": "LOWW",
+        "city": "Wien",
+        "name": "Vienna International Airport",
+        "country": "AT",
+        "lat": 48.1103,
+        "lon": 16.5697
+    },
+    {
+        "iata": "SZG",
+        "icao": "LOWS",
+        "city": "Salzburg",
+        "name": "Salzburg Airport",
+        "country": "AT",
+        "lat": 47.7933,
+        "lon": 13.0043
+    },
+    {
+        "iata": "LBG",
+        "icao": "LFPB",
+        "city": "Paris",
+        "name": "Paris Le Bourget",
+        "country": "FR",
+        "lat": 48.9694,
+        "lon": 2.4414
+    },
+    {
+        "iata": "NCE",
+        "icao": "LFMN",
+        "city": "Nizza / Monaco",
+        "name": "Nice Côte d'Azur Airport",
+        "country": "FR",
+        "lat": 43.6584,
+        "lon": 7.2159
+    },
+    {
+        "iata": "CEQ",
+        "icao": "LFMD",
+        "city": "Cannes",
+        "name": "Cannes Mandelieu Airport",
+        "country": "FR",
+        "lat": 43.5420,
+        "lon": 6.9535
+    },
+    {
+        "iata": "FAB",
+        "icao": "EGLF",
+        "city": "London",
+        "name": "Farnborough Airport",
+        "country": "GB",
+        "lat": 51.2758,
+        "lon": -0.7763
+    },
+    {
+        "iata": "LTN",
+        "icao": "EGGW",
+        "city": "London",
+        "name": "London Luton Airport",
+        "country": "GB",
+        "lat": 51.8747,
+        "lon": -0.3683
+    },
+    {
+        "iata": "LHR",
+        "icao": "EGLL",
+        "city": "London",
+        "name": "London Heathrow Airport",
+        "country": "GB",
+        "lat": 51.4700,
+        "lon": -0.4543
+    },
+    {
+        "iata": "AMS",
+        "icao": "EHAM",
+        "city": "Amsterdam",
+        "name": "Schiphol Airport",
+        "country": "NL",
+        "lat": 52.3086,
+        "lon": 4.7639
+    },
+    {
+        "iata": "BRU",
+        "icao": "EBBR",
+        "city": "Brüssel",
+        "name": "Brussels Airport",
+        "country": "BE",
+        "lat": 50.9014,
+        "lon": 4.4844
+    },
+    {
+        "iata": "PMI",
+        "icao": "LEPA",
+        "city": "Mallorca",
+        "name": "Palma de Mallorca Airport",
+        "country": "ES",
+        "lat": 39.5517,
+        "lon": 2.7388
+    },
+    {
+        "iata": "IBZ",
+        "icao": "LEIB",
+        "city": "Ibiza",
+        "name": "Ibiza Airport",
+        "country": "ES",
+        "lat": 38.8729,
+        "lon": 1.3731
+    },
+    {
+        "iata": "AGP",
+        "icao": "LEMG",
+        "city": "Málaga / Marbella",
+        "name": "Málaga Costa del Sol Airport",
+        "country": "ES",
+        "lat": 36.6749,
+        "lon": -4.4991
+    },
+    {
+        "iata": "BCN",
+        "icao": "LEBL",
+        "city": "Barcelona",
+        "name": "Barcelona El Prat Airport",
+        "country": "ES",
+        "lat": 41.2974,
+        "lon": 2.0833
+    },
+    {
+        "iata": "MAD",
+        "icao": "LEMD",
+        "city": "Madrid",
+        "name": "Madrid Barajas Airport",
+        "country": "ES",
+        "lat": 40.4983,
+        "lon": -3.5676
+    },
+    {
+        "iata": "LIS",
+        "icao": "LPPT",
+        "city": "Lissabon",
+        "name": "Lisbon Airport",
+        "country": "PT",
+        "lat": 38.7742,
+        "lon": -9.1342
+    },
+    {
+        "iata": "LIN",
+        "icao": "LIML",
+        "city": "Mailand",
+        "name": "Milan Linate Airport",
+        "country": "IT",
+        "lat": 45.4451,
+        "lon": 9.2767
+    },
+    {
+        "iata": "CIA",
+        "icao": "LIRA",
+        "city": "Rom",
+        "name": "Rome Ciampino Airport",
+        "country": "IT",
+        "lat": 41.7994,
+        "lon": 12.5949
+    },
+    {
+        "iata": "OLB",
+        "icao": "LIEO",
+        "city": "Sardinien",
+        "name": "Olbia Costa Smeralda Airport",
+        "country": "IT",
+        "lat": 40.8987,
+        "lon": 9.5176
+    },
+    {
+        "iata": "ATH",
+        "icao": "LGAV",
+        "city": "Athen",
+        "name": "Athens International Airport",
+        "country": "GR",
+        "lat": 37.9364,
+        "lon": 23.9445
+    },
+    {
+        "iata": "JMK",
+        "icao": "LGMK",
+        "city": "Mykonos",
+        "name": "Mykonos Airport",
+        "country": "GR",
+        "lat": 37.4351,
+        "lon": 25.3481
+    },
+    {
+        "iata": "JTR",
+        "icao": "LGSR",
+        "city": "Santorini",
+        "name": "Santorini Airport",
+        "country": "GR",
+        "lat": 36.3992,
+        "lon": 25.4793
+    },
+    {
+        "iata": "IST",
+        "icao": "LTFM",
+        "city": "Istanbul",
+        "name": "Istanbul Airport",
+        "country": "TR",
+        "lat": 41.2753,
+        "lon": 28.7519
+    },
+    {
+        "iata": "DXB",
+        "icao": "OMDB",
+        "city": "Dubai",
+        "name": "Dubai International Airport",
+        "country": "AE",
+        "lat": 25.2532,
+        "lon": 55.3657
+    },
+    {
+        "iata": "DWC",
+        "icao": "OMDW",
+        "city": "Dubai",
+        "name": "Al Maktoum International Airport",
+        "country": "AE",
+        "lat": 24.8964,
+        "lon": 55.1614
+    },
+    {
+        "iata": "AUH",
+        "icao": "OMAA",
+        "city": "Abu Dhabi",
+        "name": "Zayed International Airport",
+        "country": "AE",
+        "lat": 24.4330,
+        "lon": 54.6511
+    },
+    {
+        "iata": "DOH",
+        "icao": "OTHH",
+        "city": "Doha",
+        "name": "Hamad International Airport",
+        "country": "QA",
+        "lat": 25.2731,
+        "lon": 51.6081
+    },
+    {
+        "iata": "TEB",
+        "icao": "KTEB",
+        "city": "New York",
+        "name": "Teterboro Airport",
+        "country": "US",
+        "lat": 40.8501,
+        "lon": -74.0608
+    },
+    {
+        "iata": "JFK",
+        "icao": "KJFK",
+        "city": "New York",
+        "name": "John F. Kennedy International",
+        "country": "US",
+        "lat": 40.6413,
+        "lon": -73.7781
+    },
+    {
+        "iata": "OPF",
+        "icao": "KOPF",
+        "city": "Miami",
+        "name": "Miami Opa-locka Executive Airport",
+        "country": "US",
+        "lat": 25.9070,
+        "lon": -80.2784
+    },
+    {
+        "iata": "MIA",
+        "icao": "KMIA",
+        "city": "Miami",
+        "name": "Miami International Airport",
+        "country": "US",
+        "lat": 25.7959,
+        "lon": -80.2870
+    },
+    {
+        "iata": "VNY",
+        "icao": "KVNY",
+        "city": "Los Angeles",
+        "name": "Van Nuys Airport",
+        "country": "US",
+        "lat": 34.2098,
+        "lon": -118.4899
+    },
+    {
+        "iata": "LAS",
+        "icao": "KLAS",
+        "city": "Las Vegas",
+        "name": "Harry Reid International Airport",
+        "country": "US",
+        "lat": 36.0840,
+        "lon": -115.1537
+    },
+    {
+        "iata": "NAS",
+        "icao": "MYNN",
+        "city": "Nassau",
+        "name": "Lynden Pindling International Airport",
+        "country": "BS",
+        "lat": 25.0390,
+        "lon": -77.4662
+    },
+    {
+        "iata": "MLE",
+        "icao": "VRMM",
+        "city": "Malediven",
+        "name": "Velana International Airport",
+        "country": "MV",
+        "lat": 4.1918,
+        "lon": 73.5291
+    },
+    {
+        "iata": "SEZ",
+        "icao": "FSIA",
+        "city": "Seychellen",
+        "name": "Seychelles International Airport",
+        "country": "SC",
+        "lat": -4.6743,
+        "lon": 55.5218
+    },
+    {
+        "iata": "MRU",
+        "icao": "FIMP",
+        "city": "Mauritius",
+        "name": "Sir Seewoosagur Ramgoolam Airport",
+        "country": "MU",
+        "lat": -20.4302,
+        "lon": 57.6836
+    },
+    {
+        "iata": "SIN",
+        "icao": "WSSS",
+        "city": "Singapur",
+        "name": "Singapore Changi Airport",
+        "country": "SG",
+        "lat": 1.3644,
+        "lon": 103.9915
+    },
+    {
+        "iata": "HND",
+        "icao": "RJTT",
+        "city": "Tokio",
+        "name": "Tokyo Haneda Airport",
+        "country": "JP",
+        "lat": 35.5494,
+        "lon": 139.7798
+    },
+    {
+        "iata": "HKG",
+        "icao": "VHHH",
+        "city": "Hongkong",
+        "name": "Hong Kong International Airport",
+        "country": "HK",
+        "lat": 22.3080,
+        "lon": 113.9185
+    }
+]
