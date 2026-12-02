@@ -1,6 +1,6 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="de">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -111,8 +111,7 @@ nav a:hover {
 
 .hero-image {
     position: absolute;
-    top: 0;
-    left: 0;
+    inset: 0;
     width: 100%;
     height: 100%;
     object-fit: cover;
@@ -176,6 +175,12 @@ h1 {
     letter-spacing: -3px;
 }
 
+/* German headlines need slightly more space */
+
+html[lang="de"] h1 {
+    font-size: clamp(55px, 6.7vw, 125px);
+}
+
 .description {
     margin-top: 35px;
     font-family: 'Cormorant Garamond', Georgia, serif;
@@ -197,6 +202,7 @@ h1 {
     border-bottom: 1px solid #aaa297;
     font-size: 10px;
     letter-spacing: 4px;
+    text-transform: uppercase;
     transition: gap .4s ease;
 }
 
@@ -254,6 +260,7 @@ footer {
     color: #8e9088;
     font-size: 9px;
     letter-spacing: 2px;
+    text-transform: uppercase;
 }
 
 /* ANIMATION */
@@ -297,6 +304,10 @@ footer {
     h1 {
         font-size: clamp(65px, 10vw, 115px);
     }
+
+    html[lang="de"] h1 {
+        font-size: clamp(55px, 9vw, 100px);
+    }
 }
 
 /* SMARTPHONE */
@@ -338,6 +349,11 @@ footer {
         letter-spacing: -2px;
     }
 
+    html[lang="de"] h1 {
+        font-size: clamp(40px, 10.5vw, 72px);
+        letter-spacing: -2px;
+    }
+
     .eyebrow {
         font-size: 9px;
         letter-spacing: 3px;
@@ -346,6 +362,7 @@ footer {
     .discover {
         font-size: 9px;
         letter-spacing: 2px;
+        gap: 18px;
     }
 
     .philosophy {
@@ -357,11 +374,6 @@ footer {
 
     nav {
         gap: 10px;
-    }
-
-    nav a {
-        font-size: 8px;
-        letter-spacing: 1px;
     }
 
     .logo {
@@ -400,35 +412,51 @@ footer {
 
         <img
             class="hero-image"
-            src="https://tuhotforyu.github.io/-altitude-society/660E175B-26EB-4614-BEFD-96A3A00F3847.png"
-            alt="ALTITUDE private jet inside an exclusive aircraft hangar"
+            src="660E175B-26EB-4614-BEFD-96A3A00F3847.png"
+            alt="ALTITUDE SOCIETY Private Jet"
             fetchpriority="high"
         >
 
         <div class="hero-content">
 
-            <div class="eyebrow">
-                Private Aviation · Est. 2026
+            <div class="eyebrow" data-i18n="home.eyebrow">
+                Privataviation · Seit 2026
             </div>
 
             <div class="small-line"></div>
 
             <h1>
-                Beyond<br>
-                the ordinary.
+                <span data-i18n="home.title1">Jenseits des</span>
+                <br>
+                <span data-i18n="home.title2">Gewöhnlichen.</span>
             </h1>
 
             <p class="description">
-                An exceptional world.<br>
-                Reserved for the few.
+
+                <span data-i18n="home.description1">
+                    Eine außergewöhnliche Welt.
+                </span>
+
+                <br>
+
+                <span data-i18n="home.description2">
+                    Nur wenigen vorbehalten.
+                </span>
+
             </p>
 
             <a class="discover" href="#society">
 
-                DISCOVER THE SOCIETY
+                <span data-i18n="home.discover">
+                    Die Gesellschaft entdecken
+                </span>
 
-                <svg class="arrow" viewBox="0 0 20 20" aria-hidden="true">
+                <svg class="arrow"
+                     viewBox="0 0 20 20"
+                     aria-hidden="true">
+
                     <path d="M4 16 L16 4 M6 4 H16 V14"/>
+
                 </svg>
 
             </a>
@@ -439,20 +467,34 @@ footer {
 
     <section class="philosophy" id="society">
 
-        <div class="eyebrow">
-            The Philosophy
+        <div class="eyebrow"
+             data-i18n="philosophy.eyebrow">
+
+            Unsere Philosophie
+
         </div>
 
         <h2>
-            Access is not a purchase.<br>
-            It is a privilege.
+
+            <span data-i18n="philosophy.title1">
+                Zugang ist nicht käuflich.
+            </span>
+
+            <br>
+
+            <span data-i18n="philosophy.title2">
+                Er ist ein Privileg.
+            </span>
+
         </h2>
 
-        <p>
-            ALTITUDE is an independent private society
-            built around exceptional aviation,
-            absolute discretion and a shared
-            appreciation for the extraordinary.
+        <p data-i18n="philosophy.description">
+
+            ALTITUDE ist eine unabhängige private
+            Gesellschaft, geprägt von außergewöhnlicher
+            Luftfahrt, absoluter Diskretion und einem
+            gemeinsamen Sinn für das Besondere.
+
         </p>
 
     </section>
@@ -460,8 +502,15 @@ footer {
 </main>
 
 <footer>
-    <span>ALTITUDE SOCIETY © 2026</span>
-    <span>INDEPENDENT PRIVATE AVIATION</span>
+
+    <span data-i18n="footer.brand">
+        ALTITUDE SOCIETY © 2026
+    </span>
+
+    <span data-i18n="footer.aviation">
+        Unabhängige Privataviation
+    </span>
+
 </footer>
 
 </body>
