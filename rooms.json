@@ -1,0 +1,39 @@
+
+[
+    {
+        "id": "cockpit",
+        "name": "Flight Deck",
+        "title": "The Flight Deck.",
+        "image": null,
+        "description": "Precision, innovation and exceptional visibility.",
+        "detailTitle": "The art of precision.",
+        "detailDescription": "An advanced flight deck designed around clarity, control and operational excellence."
+    },
+    {
+        "id": "lounge",
+        "name": "Grand Lounge",
+        "title": "The Grand Lounge.",
+        "image": "29D0B577-4B5E-4EDE-BA07-6E5F0B70641A.png",
+        "description": "A private world above the clouds. Defined by exceptional materials, timeless elegance and absolute discretion.",
+        "detailTitle": "Above the clouds. Beyond the expected.",
+        "detailDescription": "Hand-selected materials, refined walnut finishes, soft ivory leather and warm champagne accents. An atmosphere created for those who value privacy as much as extraordinary comfort."
+    },
+    {
+        "id": "suite",
+        "name": "Private Suite",
+        "title": "The Private Suite.",
+        "image": null,
+        "description": "A secluded sanctuary, reserved entirely for you.",
+        "detailTitle": "The luxury of solitude.",
+        "detailDescription": "A private retreat with refined fabrics, ambient lighting and an atmosphere of uninterrupted tranquility."
+    },
+    {
+        "id": "lavatory",
+        "name": "Lavatory",
+        "title": "The Lavatory.",
+        "image": null,
+        "description": "Quiet sophistication in every detail.",
+        "detailTitle": "Elegance without exception.",
+        "detailDescription": "Natural stone, carefully selected finishes and soft lighting create an intimate space of exceptional refinement."
+    }
+]
