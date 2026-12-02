@@ -1,0 +1,1736 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+
+<title>Private Concierge | ALTITUDE SOCIETY</title>
+
+<script src="auth.js"></script>
+
+<script>
+if (!window.AltitudeAuth || !AltitudeAuth.isLoggedIn()) {
+    location.replace("access.html");
+}
+</script>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+
+:root {
+    --accent: #c4ae85;
+    --atmosphere: #171913;
+    --background: #10110f;
+    --ivory: #e7e1d7;
+    --muted: #a4a398;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--background);
+    color: var(--ivory);
+    font-family: Manrope, sans-serif;
+    overflow-x: hidden;
+}
+
+body[hidden] {
+    display: none;
+}
+
+button, input, select, textarea {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+header {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 32px 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 20;
+    gap: 20px;
+}
+
+.logo {
+    font-family: "Cormorant Garamond", serif;
+    font-size: 30px;
+    letter-spacing: 8px;
+    text-align: center;
+}
+
+.logo span {
+    display: block;
+    font-family: Manrope, sans-serif;
+    font-size: 8px;
+    letter-spacing: 7px;
+    margin-top: 5px;
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.member-status {
+    color: var(--accent);
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+.languages {
+    display: flex;
+    gap: 10px;
+}
+
+.languages button,
+.logout {
+    background: none;
+    border: none;
+    color: var(--muted);
+    font-size: 9px;
+    letter-spacing: 1px;
+    padding: 10px 0;
+}
+
+.languages button.active {
+    color: var(--accent);
+    border-bottom: 1px solid var(--accent);
+}
+
+/* PERSÖNLICHER EMPFANG */
+
+.hero {
+    position: relative;
+    min-height: 92svh;
+    display: flex;
+    align-items: flex-end;
+    isolation: isolate;
+    overflow: hidden;
+}
+
+.hero-image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 70% center;
+    z-index: -3;
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    background: linear-gradient(
+        90deg,
+        #080907ed,
+        #08090755 65%,
+        #08090715
+    );
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(
+        0deg,
+        var(--background),
+        transparent 45%,
+        #0005
+    );
+}
+
+.hero-content {
+    width: 100%;
+    padding: 160px 7% 85px;
+    animation: entrance 1.8s both;
+}
+
+@keyframes entrance {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.eyebrow {
+    color: var(--accent);
+    font-size: 10px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+}
+
+.line {
+    width: 50px;
+    height: 1px;
+    background: var(--accent);
+    margin: 28px 0;
+}
+
+h1 {
+    font-family: "Cormorant Garamond", serif;
+    font-size: clamp(52px, 7vw, 115px);
+    font-weight: 300;
+    line-height: .98;
+    max-width: 900px;
+}
+
+.hero-description {
+    max-width: 480px;
+    color: #bdb9ae;
+    font-size: 13px;
+    line-height: 2;
+    margin-top: 30px;
+}
+
+.primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+    background: transparent;
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    padding: 18px 24px;
+    font-size: 10px;
+    letter-spacing: 2px;
+    margin-top: 35px;
+    transition: background .3s, color .3s;
+}
+
+.primary:hover {
+    background: var(--accent);
+    color: #10110f;
+}
+
+.arrow {
+    width: 17px;
+    height: 17px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.3;
+}
+
+/* PERSÖNLICHE MITGLIEDSÜBERSICHT */
+
+.member-overview {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    padding: 45px 7%;
+    border-top: 1px solid #ffffff15;
+    border-bottom: 1px solid #ffffff15;
+    background: var(--atmosphere);
+}
+
+.stat-label {
+    color: var(--muted);
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.stat-value {
+    font-family: "Cormorant Garamond", serif;
+    font-size: clamp(27px, 4vw, 48px);
+    color: var(--accent);
+    margin-top: 12px;
+}
+
+/* PRIVATE SERVICES */
+
+.collection {
+    padding: 100px 7%;
+    background: radial-gradient(
+        ellipse at 80% 10%,
+        var(--atmosphere),
+        var(--background) 65%
+    );
+}
+
+.section-title {
+    font-family: "Cormorant Garamond", serif;
+    font-size: clamp(43px, 6vw, 80px);
+    font-weight: 300;
+    line-height: 1;
+    margin: 25px 0 45px;
+}
+
+.services {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+}
+
+.service {
+    position: relative;
+    min-height: 290px;
+    padding: 35px;
+    text-align: left;
+    color: var(--ivory);
+    background: var(--atmosphere);
+    border: 1px solid #ffffff20;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-end;
+    isolation: isolate;
+    transition: border-color .4s;
+}
+
+.service:hover {
+    border-color: var(--accent);
+}
+
+.service-image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -2;
+    transition: transform 1s;
+}
+
+.service:hover .service-image {
+    transform: scale(1.05);
+}
+
+.service::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(
+        0deg,
+        #080907f5,
+        #08090744 75%
+    );
+}
+
+.service-number {
+    color: var(--accent);
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+.service h3 {
+    font-family: "Cormorant Garamond", serif;
+    font-size: clamp(30px, 3vw, 45px);
+    font-weight: 400;
+    line-height: 1;
+    margin: 15px 0;
+}
+
+.service p {
+    color: #c0bdb4;
+    font-size: 12px;
+    line-height: 1.8;
+    max-width: 420px;
+}
+
+.service-link {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    color: var(--accent);
+    font-size: 9px;
+    letter-spacing: 2px;
+    margin-top: 25px;
+}
+
+/* EXKLUSIVE LAYOUTS */
+
+body[data-level="2"] .service:first-child {
+    grid-column: 1 / -1;
+    min-height: 370px;
+}
+
+body[data-level="3"] .service {
+    min-height: 350px;
+}
+
+body[data-level="3"] .service:first-child {
+    grid-column: 1 / -1;
+    min-height: 420px;
+}
+
+body[data-level="4"] .hero {
+    min-height: 100svh;
+}
+
+body[data-level="4"] .service {
+    min-height: 390px;
+}
+
+body[data-level="4"] .service:first-child {
+    grid-column: 1 / -1;
+    min-height: 460px;
+}
+
+body[data-level="5"] .hero {
+    min-height: 100svh;
+}
+
+body[data-level="5"] .hero-image {
+    opacity: .35;
+}
+
+body[data-level="5"] .hero::before {
+    background: radial-gradient(
+        ellipse at 70% 40%,
+        #17463255,
+        #020604dd 75%
+    );
+}
+
+body[data-level="5"] .hero-content {
+    text-align: center;
+    align-self: center;
+    padding-bottom: 100px;
+}
+
+body[data-level="5"] .hero-content h1,
+body[data-level="5"] .hero-description,
+body[data-level="5"] .line {
+    margin-left: auto;
+    margin-right: auto;
+}
+
+body[data-level="5"] .services {
+    grid-template-columns: 1fr;
+    max-width: 950px;
+    margin: auto;
+}
+
+body[data-level="5"] .service {
+    min-height: 220px;
+    background: linear-gradient(
+        110deg,
+        #10291d,
+        #030806
+    );
+}
+
+body[data-level="5"] .service-image {
+    display: none;
+}
+
+body[data-level="5"] .service::after {
+    display: none;
+}
+
+/* PERSÖNLICHE ANFRAGEN */
+
+.request-section {
+    padding: 90px 7%;
+    background: #e7e3da;
+    color: #252722;
+}
+
+.request-section .eyebrow {
+    color: #77786f;
+}
+
+.request-layout {
+    display: grid;
+    grid-template-columns: .8fr 1.2fr;
+    gap: 8%;
+}
+
+.request-intro p {
+    color: #686b60;
+    font-size: 13px;
+    line-height: 2;
+    max-width: 400px;
+}
+
+.request-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+}
+
+.field {
+    min-width: 0;
+}
+
+.field.full {
+    grid-column: 1 / -1;
+}
+
+.field label {
+    display: block;
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: #64665c;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+}
+
+.field input,
+.field select,
+.field textarea {
+    width: 100%;
+    border: none;
+    border-bottom: 1px solid #aaa99e;
+    border-radius: 0;
+    background: transparent;
+    color: #252722;
+    padding: 14px 0;
+    font-size: 16px;
+    outline: none;
+}
+
+.field textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+    border-color: #252722;
+}
+
+.request-submit {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    background: #252722;
+    color: #e7e3da;
+    border: none;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.form-note {
+    grid-column: 1 / -1;
+    font-size: 11px;
+    line-height: 1.8;
+    color: #77786f;
+}
+
+body[data-level="5"] .request-section {
+    background: #07110c;
+    color: var(--ivory);
+}
+
+body[data-level="5"] .request-intro p,
+body[data-level="5"] .field label {
+    color: #83bca3;
+}
+
+body[data-level="5"] .field textarea {
+    color: var(--ivory);
+    border-color: #83bca344;
+}
+
+body[data-level="5"] .request-submit {
+    background: #173c2a;
+    color: #b5d8c6;
+}
+
+/* BESTÄTIGUNG */
+
+.confirmation {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: #000c;
+    backdrop-filter: blur(15px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+}
+
+.confirmation[hidden] {
+    display: none;
+}
+
+.confirmation-panel {
+    width: 100%;
+    max-width: 550px;
+    background: var(--atmosphere);
+    border: 1px solid var(--accent);
+    padding: 55px 35px;
+    text-align: center;
+}
+
+.confirmation-panel h2 {
+    font-family: "Cormorant Garamond", serif;
+    font-size: 45px;
+    font-weight: 300;
+    margin: 25px 0;
+}
+
+.confirmation-panel p {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.9;
+}
+
+.reference {
+    color: var(--accent);
+    font-size: 16px;
+    letter-spacing: 3px;
+    margin: 30px 0;
+}
+
+footer {
+    padding: 35px 7%;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+    font-size: 8px;
+    letter-spacing: 2px;
+    color: #85877c;
+}
+
+/* RESPONSIVE */
+
+@media (orientation: portrait), (max-width: 800px) {
+
+    .hero {
+        min-height: 80svh;
+    }
+
+    .hero::before {
+        background: linear-gradient(
+            0deg,
+            #080907ed,
+            #08090733 75%
+        );
+    }
+
+    .hero-content {
+        padding: 150px 7% 70px;
+    }
+
+    .request-layout {
+        grid-template-columns: 1fr;
+        gap: 45px;
+    }
+
+    .service {
+        padding: 25px;
+    }
+}
+
+@media (max-width: 550px) {
+
+    header {
+        padding: 25px 6%;
+        align-items: flex-start;
+    }
+
+    .logo {
+        font-size: 22px;
+        letter-spacing: 5px;
+    }
+
+    .logo span {
+        font-size: 7px;
+        letter-spacing: 4px;
+    }
+
+    .header-right {
+        gap: 10px;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+    }
+
+    .member-status {
+        font-size: 9px;
+    }
+
+    .member-overview {
+        grid-template-columns: 1fr 1fr;
+        gap: 25px;
+    }
+
+    .services {
+        grid-template-columns: 1fr;
+    }
+
+    .collection,
+    .request-section {
+        padding: 65px 6%;
+    }
+
+    .request-form {
+        grid-template-columns: 1fr;
+    }
+
+    .service {
+        min-height: 300px !important;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+</style>
+</head>
+
+<body hidden>
+
+<header>
+
+    <a class="logo" href="index.html">
+        ALTITUDE
+        <span>SOCIETY</span>
+    </a>
+
+    <div class="header-right">
+
+        <span class="member-status" id="headerStatus"></span>
+
+        <div class="languages">
+            <button data-lang="de">DE</button>
+            <button data-lang="en">EN</button>
+        </div>
+
+        <button class="logout" id="logout" data-copy="logout">
+            ABMELDEN
+        </button>
+
+    </div>
+
+</header>
+
+<main>
+
+<section class="hero">
+
+    <img class="hero-image"
+         src="660E175B-26EB-4614-BEFD-96A3A00F3847.png"
+         alt="ALTITUDE Private Aviation">
+
+    <div class="hero-content">
+
+        <div class="eyebrow" id="office"></div>
+
+        <div class="line"></div>
+
+        <h1 id="greeting"></h1>
+
+        <p class="hero-description" id="heroDescription"></p>
+
+        <a class="primary" href="#request">
+
+            <span id="mainAction"></span>
+
+            <svg class="arrow" viewBox="0 0 24 24">
+                <path d="M4 12h15M12 5l7 7-7 7"/>
+            </svg>
+
+        </a>
+
+    </div>
+
+</section>
+
+<section class="member-overview">
+
+    <div>
+        <div class="stat-label" data-copy="membership">
+            Mitgliedschaft
+        </div>
+        <div class="stat-value" id="membershipName"></div>
+    </div>
+
+    <div>
+        <div class="stat-label" data-copy="discount">
+            Persönlicher Flugrabatt
+        </div>
+        <div class="stat-value" id="discount"></div>
+    </div>
+
+    <div>
+        <div class="stat-label" data-copy="memberNumber">
+            Mitgliedsnummer
+        </div>
+        <div class="stat-value" id="memberNumber"></div>
+    </div>
+
+</section>
+
+<section class="collection">
+
+    <div class="eyebrow" id="collectionLabel"></div>
+
+    <h2 class="section-title" id="collectionTitle"></h2>
+
+    <div class="services" id="services"></div>
+
+</section>
+
+<section class="request-section" id="request">
+
+    <div class="request-layout">
+
+        <div class="request-intro">
+
+            <div class="eyebrow" id="requestLabel"></div>
+
+            <h2 class="section-title" id="requestTitle"></h2>
+
+            <p id="requestDescription"></p>
+
+        </div>
+
+        <form class="request-form" id="requestForm">
+
+            <div class="field full" id="serviceField">
+
+                <label for="serviceType" data-copy="service">
+                    Gewünschter Service
+                </label>
+
+                <select id="serviceType"></select>
+
+            </div>
+
+            <div class="field" data-flight>
+
+                <label for="departure" data-copy="departure">
+                    Abflugort
+                </label>
+
+                <input id="departure" type="text"
+                       placeholder="Düsseldorf">
+
+            </div>
+
+            <div class="field" data-flight>
+
+                <label for="destination" data-copy="destination">
+                    Reiseziel
+                </label>
+
+                <input id="destination" type="text"
+                       placeholder="Monaco">
+
+            </div>
+
+            <div class="field" data-flight>
+
+                <label for="date" data-copy="date">
+                    Gewünschtes Datum
+                </label>
+
+                <input id="date" type="date">
+
+            </div>
+
+            <div class="field" data-flight>
+
+                <label for="passengers" data-copy="passengers">
+                    Passagiere
+                </label>
+
+                <input id="passengers" type="number"
+                       min="1" max="19" value="1">
+
+            </div>
+
+            <div class="field full" data-flight>
+
+                <label for="aircraft" data-copy="aircraft">
+                    Bevorzugtes Flugzeug
+                </label>
+
+                <select id="aircraft">
+
+                    <option value="concierge"
+                            data-copy="recommendation">
+                        Empfehlung des Concierge
+                    </option>
+
+                    <option value="Gulfstream G700">
+                        Gulfstream G700
+                    </option>
+
+                </select>
+
+            </div>
+
+            <div class="field full">
+
+                <label for="wishes" id="wishesLabel">
+                    Persönliche Wünsche
+                </label>
+
+                <textarea id="wishes"></textarea>
+
+            </div>
+
+            <button class="request-submit" type="submit">
+
+                <span id="sendLabel"></span>
+
+                <svg class="arrow" viewBox="0 0 24 24">
+                    <path d="M4 12h15M12 5l7 7-7 7"/>
+                </svg>
+
+            </button>
+
+            <p class="form-note" data-copy="demoNotice"></p>
+
+        </form>
+
+    </div>
+
+</section>
+
+</main>
+
+<footer>
+    <span>ALTITUDE SOCIETY © 2026</span>
+    <span id="footerOffice"></span>
+    <span>STRICTLY PRIVATE</span>
+</footer>
+
+<div class="confirmation" id="confirmation" hidden>
+
+    <div class="confirmation-panel"
+         role="dialog"
+         aria-modal="true"
+         aria-labelledby="confirmationTitle">
+
+        <div class="eyebrow" data-copy="recorded">
+            REQUEST RECORDED
+        </div>
+
+        <h2 id="confirmationTitle" data-copy="success">
+            Ihre Wünsche wurden erfasst.
+        </h2>
+
+        <p data-copy="successText"></p>
+
+        <div class="reference" id="reference"></div>
+
+        <button class="primary" id="closeConfirmation"
+                data-copy="close">
+            SCHLIESSEN
+        </button>
+
+    </div>
+
+</div>
+
+<script>
+
+(() => {
+
+if (!window.AltitudeAuth) return;
+
+const member = AltitudeAuth.requireAccess();
+
+if (!member) return;
+
+const $ = id => document.getElementById(id);
+
+document.body.dataset.level = member.level;
+
+document.documentElement.style.setProperty(
+    "--accent", member.color
+);
+
+document.documentElement.style.setProperty(
+    "--atmosphere", member.background
+);
+
+let language = "de";
+
+try {
+    if (localStorage.getItem("altitude-language") === "en") {
+        language = "en";
+    }
+} catch (error) {}
+
+const images = {
+    jet: "7A33A4C0-B294-45D7-8DF8-BC9B632F621E.png",
+    lounge: "29D0B577-4B5E-4EDE-BA07-6E5F0B70641A.png",
+    suite: "IMG_0752.png",
+    hero: "660E175B-26EB-4614-BEFD-96A3A00F3847.png"
+};
+
+const arrow = `
+<svg class="arrow" viewBox="0 0 24 24">
+    <path d="M4 12h15M12 5l7 7-7 7"/>
+</svg>
+`;
+
+const text = {
+
+    de: {
+        logout: "ABMELDEN",
+        membership: "Mitgliedschaft",
+        discount: "Persönlicher Flugrabatt",
+        memberNumber: "Mitgliedsnummer",
+        service: "Gewünschter Service",
+        departure: "Abflugort",
+        destination: "Reiseziel",
+        date: "Gewünschtes Datum",
+        passengers: "Passagiere",
+        aircraft: "Bevorzugtes Flugzeug",
+        recommendation: "Empfehlung des Concierge",
+        discover: "SERVICE ANFRAGEN",
+        wishes: "Persönliche Wünsche",
+        recorded: "ANFRAGE ERFASST",
+        success: "Ihre Wünsche wurden erfasst.",
+        successText: "Ihre Anfrage wurde lokal gespeichert. Sie ist noch keine bestätigte Buchung und wurde nicht an einen echten Concierge übermittelt.",
+        demoNotice: "Vorschau des Concierge-Systems. Anfragen werden ausschließlich lokal gespeichert. Bitte keine echten vertraulichen Daten eingeben.",
+        close: "SCHLIESSEN",
+        storageError: "Die Anfrage konnte nicht gespeichert werden."
+    },
+
+    en: {
+        logout: "SIGN OUT",
+        membership: "Membership",
+        discount: "Personal Flight Discount",
+        memberNumber: "Membership Number",
+        service: "Requested Service",
+        departure: "Departure",
+        destination: "Destination",
+        date: "Preferred Date",
+        passengers: "Passengers",
+        aircraft: "Preferred Aircraft",
+        recommendation: "Concierge Recommendation",
+        discover: "REQUEST SERVICE",
+        wishes: "Personal Preferences",
+        recorded: "REQUEST RECORDED",
+        success: "Your preferences have been recorded.",
+        successText: "Your request has been saved locally. It is not a confirmed booking and has not been sent to a real concierge.",
+        demoNotice: "Concierge system preview. Requests are stored locally only. Please do not enter real confidential information.",
+        close: "CLOSE",
+        storageError: "Your request could not be saved."
+    }
+
+};
+
+/* INDIVIDUELLE MITGLIEDSWELTEN */
+
+const experiences = {
+
+    1: {
+
+        description: {
+            de: "Außergewöhnliche Luftfahrt. Nach Ihren Vorstellungen. Ihr persönlicher Concierge begleitet Sie bei jedem Schritt.",
+            en: "Extraordinary aviation, on your terms. Your personal concierge accompanies every step."
+        },
+
+        action: {
+            de: "IHRE REISE PLANEN",
+            en: "PLAN YOUR JOURNEY"
+        },
+
+        collection: "The Private Collection",
+
+        title: {
+            de: "Ihre Möglichkeiten.",
+            en: "Your possibilities."
+        },
+
+        request: {
+            de: "Wohin dürfen wir Sie begleiten?",
+            en: "Where shall we take you?"
+        },
+
+        requestDescription: {
+            de: "Teilen Sie uns Ihre Reisepläne mit. Ihr Concierge stellt ein individuelles Flugangebot zusammen.",
+            en: "Share your travel plans. Your concierge will prepare an individual flight proposal."
+        }
+
+    },
+
+    2: {
+
+        description: {
+            de: "Vom ersten Augenblick bis zur Ankunft. Ihr Signature Concierge widmet sich jedem Detail Ihrer Reise.",
+            en: "From the first moment to arrival. Your Signature Concierge attends to every detail."
+        },
+
+        action: {
+            de: "REISE GESTALTEN",
+            en: "DESIGN YOUR JOURNEY"
+        },
+
+        collection: "The Signature Collection",
+
+        title: {
+            de: "Die Kunst des Reisens.",
+            en: "The art of travel."
+        },
+
+        request: {
+            de: "Ganz nach Ihren Vorstellungen.",
+            en: "Entirely on your terms."
+        },
+
+        requestDescription: {
+            de: "Ihre Reise beginnt bereits vor dem Abflug. Überlassen Sie uns die Details.",
+            en: "Your journey begins before departure. Leave the details to us."
+        }
+
+    },
+
+    3: {
+
+        description: {
+            de: "Außergewöhnliche Orte. Unvergessliche Begegnungen. Eine private Kollektion von Erlebnissen, die nur wenigen offensteht.",
+            en: "Extraordinary places. Unforgettable encounters. A private collection available to very few."
+        },
+
+        action: {
+            de: "ERLEBNIS KREIEREN",
+            en: "CREATE AN EXPERIENCE"
+        },
+
+        collection: "The Exclusive Collection",
+
+        title: {
+            de: "Jenseits des Sichtbaren.",
+            en: "Beyond the visible."
+        },
+
+        request: {
+            de: "Erschaffen Sie etwas Einzigartiges.",
+            en: "Create something exceptional."
+        },
+
+        requestDescription: {
+            de: "Ihr persönliches Journey Office verbindet Luftfahrt, private Rückzugsorte und außergewöhnliche Erlebnisse.",
+            en: "Your personal Journey Office combines aviation, private retreats and extraordinary experiences."
+        }
+
+    },
+
+    4: {
+
+        description: {
+            de: "Ihr persönliches Private Office steht zu Ihrer Verfügung. Von der ersten Idee bis zum letzten Detail. Ihre Zeit gehört ausschließlich Ihnen.",
+            en: "Your personal Private Office is at your disposal. From the first idea to the final detail. Your time belongs entirely to you."
+        },
+
+        action: {
+            de: "PERSÖNLICHEN AUFTRAG ERTEILEN",
+            en: "ISSUE A PRIVATE REQUEST"
+        },
+
+        collection: "Office of Private Affairs",
+
+        title: {
+            de: "Nichts Gewöhnliches.",
+            en: "Nothing ordinary."
+        },
+
+        request: {
+            de: "Wir erwarten Ihre Anweisungen.",
+            en: "We await your instructions."
+        },
+
+        requestDescription: {
+            de: "Übermitteln Sie Ihrem Private Office einen persönlichen Auftrag. Sie bestimmen das Erlebnis, wir kümmern uns um die Umsetzung.",
+            en: "Send a personal request to your Private Office. You define the experience; we arrange the details."
+        }
+
+    },
+
+    5: {
+
+        description: {
+            de: "Keine öffentlichen Angebote. Keine vorgegebenen Reisen. Was Sie sich vorstellen, bleibt zwischen Ihnen und dem innersten Kreis.",
+            en: "No public offers. No predetermined journeys. What you envision remains between you and the innermost circle."
+        },
+
+        action: {
+            de: "VERTRAULICHEN WUNSCH ÜBERMITTELN",
+            en: "SUBMIT A CONFIDENTIAL REQUEST"
+        },
+
+        collection: "The Invisible Collection",
+
+        title: {
+            de: "Was anderen verborgen bleibt.",
+            en: "What remains hidden from others."
+        },
+
+        request: {
+            de: "Ein Wunsch genügt.",
+            en: "A wish is enough."
+        },
+
+        requestDescription: {
+            de: "Keine Formulare für Flugzeiten oder Reiseziele. Teilen Sie dem innersten Kreis lediglich Ihre Vorstellungen mit.",
+            en: "No forms for departure times or destinations. Simply share your vision with the innermost circle."
+        }
+
+    }
+
+};
+
+/* SERVICE-KOLLEKTION */
+
+const services = [
+
+    {
+        id: "flight",
+        level: 1,
+        name: "Private Aviation",
+        image: images.jet,
+        flight: true,
+        de: "Eine private Flugreise, abgestimmt auf Ihren persönlichen Zeitplan.",
+        en: "A private flight tailored to your personal schedule."
+    },
+
+    {
+        id: "private-lounge",
+        level: 1,
+        name: "Private Departure",
+        image: images.lounge,
+        de: "Ein diskreter Empfang und eine entspannte Abreise.",
+        en: "A discreet welcome and a relaxed departure."
+    },
+
+    {
+        id: "travel-profile",
+        level: 1,
+        name: "Personal Travel Profile",
+        image: images.suite,
+        de: "Hinterlegen Sie Ihre persönlichen Reisevorlieben.",
+        en: "Record your personal travel preferences."
+    },
+
+    {
+        id: "exclusive-offers",
+        level: 1,
+        name: "Private Opportunities",
+        image: images.hero,
+        de: "Fragen Sie nach ausgewählten spontanen Flugmöglichkeiten.",
+        en: "Enquire about selected spontaneous flight opportunities."
+    },
+
+    {
+        id: "chauffeur",
+        level: 2,
+        name: "Signature Arrival",
+        image: images.hero,
+        de: "Ein persönlicher Chauffeur für eine stilvolle Ankunft.",
+        en: "A personal chauffeur for an elegant arrival."
+    },
+
+    {
+        id: "custom-menu",
+        level: 2,
+        name: "Culinary Atelier",
+        image: images.lounge,
+        de: "Individuelle Menüs und ausgewählte kulinarische Wünsche.",
+        en: "Individual menus and carefully selected culinary preferences."
+    },
+
+    {
+        id: "pet-transport",
+        level: 2,
+        name: "Travel Together",
+        image: images.suite,
+        de: "Eine komfortable Reise für Sie und Ihr Haustier.",
+        en: "A comfortable journey for you and your pet."
+    },
+
+    {
+        id: "private-islands",
+        level: 3,
+        name: "The Private Island Collection",
+        image: images.hero,
+        de: "Anfragen für ausgewählte private Inseln und exklusive Rückzugsorte.",
+        en: "Enquiries for selected private islands and exclusive retreats."
+    },
+
+    {
+        id: "cabin-atelier",
+        level: 3,
+        name: "Cabin Atelier",
+        image: images.lounge,
+        de: "Gestalten Sie die Atmosphäre Ihrer persönlichen Kabine.",
+        en: "Design the atmosphere of your personal cabin."
+    },
+
+    {
+        id: "secret-destinations",
+        level: 3,
+        name: "Uncharted Destinations",
+        image: images.jet,
+        de: "Außergewöhnliche Reiseziele abseits gewöhnlicher Routen.",
+        en: "Extraordinary destinations beyond conventional routes."
+    },
+
+    {
+        id: "private-office",
+        level: 4,
+        name: "Your Private Office",
+        image: images.suite,
+        de: "Ihr persönlicher Ansprechpartner für individuelle Aufträge.",
+        en: "Your personal contact for individual assignments."
+    },
+
+    {
+        id: "presidential-aircraft",
+        level: 4,
+        name: "Presidential Aviation",
+        image: images.jet,
+        flight: true,
+        de: "Eine individuelle Fluganfrage mit bevorzugter Crew-Auswahl.",
+        en: "An individual flight enquiry with preferred crew selection."
+    },
+
+    {
+        id: "superyachts",
+        level: 4,
+        name: "The Maritime Collection",
+        image: images.hero,
+        de: "Persönliche Anfragen für außergewöhnliche private Yachterlebnisse.",
+        en: "Personal enquiries for extraordinary private yacht experiences."
+    },
+
+    {
+        id: "helicopter",
+        level: 4,
+        name: "Beyond the Runway",
+        image: images.jet,
+        de: "Individuell arrangierte Helikoptertransfers.",
+        en: "Individually arranged helicopter transfers."
+    },
+
+    {
+        id: "mystery-journey",
+        level: 5,
+        name: "Mystery Journey",
+        image: images.hero,
+        de: "Das Reiseziel bleibt bis zum Betreten des Flugzeugs verborgen.",
+        en: "Your destination remains unknown until boarding."
+    },
+
+    {
+        id: "invisible-collection",
+        level: 5,
+        name: "The Invisible Collection",
+        image: images.suite,
+        de: "Erlebnisse, die außerhalb jeder öffentlichen Kollektion liegen.",
+        en: "Experiences beyond every public collection."
+    },
+
+    {
+        id: "signature-aircraft",
+        level: 5,
+        name: "Signature Aircraft",
+        image: images.lounge,
+        de: "Ein Flugzeug, dessen Atmosphäre vollständig auf Sie abgestimmt wird.",
+        en: "An aircraft atmosphere entirely tailored to you."
+    },
+
+    {
+        id: "secret-gathering",
+        level: 5,
+        name: "The Secret Gathering",
+        image: images.hero,
+        de: "Eine vertrauliche Zusammenkunft des innersten Kreises.",
+        en: "A confidential gathering of the innermost circle."
+    },
+
+    {
+        id: "direct-management",
+        level: 5,
+        name: "Direct Access",
+        image: images.suite,
+        de: "Ein persönlicher Wunsch an die Geschäftsführung der Gesellschaft.",
+        en: "A personal request to the leadership of the Society."
+    }
+
+];
+
+const available = services
+    .filter(service =>
+        service.level <= member.level &&
+        AltitudeAuth.hasPermission(service.id)
+    )
+    .sort((a, b) => b.level - a.level);
+
+const experience = experiences[member.level];
+
+let selectedService = available[0]?.id || "flight";
+
+function updateFields() {
+
+    const service = available.find(
+        item => item.id === selectedService
+    );
+
+    const flight = Boolean(
+        service?.flight && member.level !== 5
+    );
+
+    document.querySelectorAll("[data-flight]").forEach(field => {
+
+        field.hidden = !flight;
+
+        field.querySelectorAll("input, select").forEach(input => {
+            input.disabled = !flight;
+        });
+
+    });
+
+    $("departure").required = flight;
+    $("destination").required = flight;
+    $("date").required = flight;
+    $("passengers").required = flight;
+    $("wishes").required = !flight;
+
+}
+
+function renderServices() {
+
+    const container = $("services");
+
+    container.innerHTML = "";
+
+    available.forEach((service, index) => {
+
+        const button = document.createElement("button");
+
+        button.className = "service";
+        button.type = "button";
+
+        button.innerHTML = `
+            <img class="service-image"
+                 src="${service.image}"
+                 alt="">
+            <span class="service-number">
+                ${String(index + 1).padStart(2, "0")}
+            </span>
+            <h3>${service.name}</h3>
+            <p>${service[language]}</p>
+            <span class="service-link">
+                ${text[language].discover}
+                ${arrow}
+            </span>
+        `;
+
+        button.querySelector("img").onerror = event => {
+            event.currentTarget.style.display = "none";
+        };
+
+        button.onclick = () => {
+
+            selectedService = service.id;
+
+            $("serviceType").value = service.id;
+
+            updateFields();
+
+            $("request").scrollIntoView({
+                behavior: "smooth"
+            });
+
+        };
+
+        container.appendChild(button);
+
+    });
+
+}
+
+function renderLanguage() {
+
+    document.documentElement.lang = language;
+
+    document.querySelectorAll("[data-copy]").forEach(element => {
+        element.textContent =
+            text[language][element.dataset.copy];
+    });
+
+    document.querySelectorAll("[data-lang]").forEach(button => {
+
+        const active = button.dataset.lang === language;
+
+        button.classList.toggle("active", active);
+
+        button.setAttribute("aria-pressed", active);
+
+    });
+
+    $("office").textContent = member.office;
+
+    $("greeting").textContent =
+        member.greeting[language];
+
+    $("heroDescription").textContent =
+        experience.description[language];
+
+    $("mainAction").textContent =
+        experience.action[language];
+
+    $("collectionLabel").textContent =
+        experience.collection;
+
+    $("collectionTitle").textContent =
+        experience.title[language];
+
+    $("requestLabel").textContent =
+        member.office;
+
+    $("requestTitle").textContent =
+        experience.request[language];
+
+    $("requestDescription").textContent =
+        experience.requestDescription[language];
+
+    $("sendLabel").textContent =
+        experience.action[language];
+
+    $("wishesLabel").textContent =
+        text[language].wishes;
+
+    $("serviceType").innerHTML = "";
+
+    available.forEach(service => {
+
+        const option = document.createElement("option");
+
+        option.value = service.id;
+        option.textContent = service.name;
+
+        $("serviceType").appendChild(option);
+
+    });
+
+    $("serviceType").value = selectedService;
+
+    renderServices();
+
+    updateFields();
+
+}
+
+/* MITGLIEDSDATEN */
+
+$("headerStatus").textContent = member.name;
+
+$("membershipName").textContent = member.name;
+
+$("discount").textContent = member.discount + " %";
+
+$("memberNumber").textContent =
+    "•••• " + member.number.slice(-4);
+
+$("footerOffice").textContent = member.office;
+
+$("logout").onclick = () => AltitudeAuth.logout();
+
+document.querySelectorAll("[data-lang]").forEach(button => {
+
+    button.onclick = () => {
+
+        language = button.dataset.lang;
+
+        try {
+            localStorage.setItem("altitude-language", language);
+        } catch (error) {}
+
+        renderLanguage();
+
+    };
+
+});
+
+$("serviceType").onchange = event => {
+
+    selectedService = event.target.value;
+
+    updateFields();
+
+};
+
+const today = new Date();
+
+$("date").min = [
+    today.getFullYear(),
+    String(today.getMonth() + 1).padStart(2, "0"),
+    String(today.getDate()).padStart(2, "0")
+].join("-");
+
+/* REISEANFRAGEN SPEICHERN */
+
+$("requestForm").onsubmit = event => {
+
+    event.preventDefault();
+
+    if (!AltitudeAuth.isLoggedIn()) {
+        location.replace("access.html");
+        return;
+    }
+
+    if (!AltitudeAuth.hasPermission(selectedService)) {
+        return;
+    }
+
+    const reference =
+        "AS-" +
+        member.level +
+        "-" +
+        Date.now().toString(36).toUpperCase();
+
+    const flight = !$("departure").disabled;
+
+    const request = {
+
+        reference,
+
+        memberNumber: member.number,
+
+        membership: member.name,
+
+        level: member.level,
+
+        discount: member.discount,
+
+        service: selectedService,
+
+        departure: flight ? $("departure").value : "",
+
+        destination: flight ? $("destination").value : "",
+
+        date: flight ? $("date").value : "",
+
+        passengers: flight
+            ? Number($("passengers").value)
+            : null,
+
+        aircraft: flight ? $("aircraft").value : "",
+
+        wishes: $("wishes").value,
+
+        createdAt: new Date().toISOString(),
+
+        status: "pending-local"
+
+    };
+
+    try {
+
+        const requests = JSON.parse(
+            localStorage.getItem("altitude-requests") || "[]"
+        );
+
+        requests.push(request);
+
+        localStorage.setItem(
+            "altitude-requests",
+            JSON.stringify(requests)
+        );
+
+    } catch (error) {
+
+        alert(text[language].storageError);
+
+        return;
+
+    }
+
+    $("reference").textContent = reference;
+
+    $("confirmation").hidden = false;
+
+    document.body.style.overflow = "hidden";
+
+    $("closeConfirmation").focus();
+
+    $("requestForm").reset();
+
+    $("serviceType").value = selectedService;
+
+    updateFields();
+
+};
+
+function closeConfirmation() {
+
+    $("confirmation").hidden = true;
+
+    document.body.style.overflow = "";
+
+    $("serviceType").focus();
+
+}
+
+$("closeConfirmation").onclick = closeConfirmation;
+
+document.addEventListener("keydown", event => {
+
+    if (
+        event.key === "Escape" &&
+        !$("confirmation").hidden
+    ) {
+        closeConfirmation();
+    }
+
+});
+
+renderLanguage();
+
+document.body.hidden = false;
+
+})();
+
+</script>
+
+</body>
+</html>
