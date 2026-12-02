@@ -188,8 +188,6 @@ html[lang="de"] h1 {
     color: #d3ccc1;
 }
 
-/* DISCOVER LINK */
-
 .discover {
     display: inline-flex;
     align-items: center;
@@ -217,34 +215,304 @@ html[lang="de"] h1 {
     flex-shrink: 0;
 }
 
-/* PHILOSOPHY */
+/* THE SOCIETY */
 
-.philosophy {
-    padding: 140px 8%;
-    background: #e8e4dc;
-    color: #252722;
+.society {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    background:
+        radial-gradient(
+            ellipse at 50% 25%,
+            #25271f 0%,
+            #111410 38%,
+            #090b09 75%
+        );
+    padding: 65px 6% 0;
+}
+
+.society::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: .15;
+    background-image:
+        repeating-linear-gradient(
+            115deg,
+            transparent 0px,
+            transparent 5px,
+            rgba(255,255,255,.025) 6px,
+            transparent 7px
+        );
+}
+
+.section-index {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    font-size: 9px;
+    letter-spacing: 3px;
+    color: #94866d;
+    text-transform: uppercase;
+    padding-bottom: 25px;
+    border-bottom: 1px solid rgba(196,174,133,.15);
+}
+
+/* METALLIC MONOGRAM */
+
+.emblem-stage {
+    position: relative;
+    width: min(440px, 90%);
+    aspect-ratio: 1.15;
+    margin: 55px auto 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.emblem-stage::before {
+    content: "";
+    position: absolute;
+    width: 95%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(
+        circle,
+        rgba(196,174,133,.09),
+        transparent 70%
+    );
+    filter: blur(20px);
+}
+
+.emblem-ring {
+    position: absolute;
+    width: 78%;
+    aspect-ratio: 1;
+    border: 1px solid rgba(196,174,133,.10);
+    border-radius: 50%;
+}
+
+.emblem-ring.second {
+    width: 90%;
+    border-color: rgba(196,174,133,.045);
+}
+
+.emblem {
+    position: relative;
+    width: 90%;
+    overflow: visible;
+    filter: drop-shadow(0 15px 25px rgba(0,0,0,.65));
+    animation: emblemFloat 9s ease-in-out infinite;
+}
+
+@keyframes emblemFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-7px);
+    }
+}
+
+/* MANIFESTO */
+
+.manifesto {
+    position: relative;
     text-align: center;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 0 100px;
 }
 
-.philosophy .eyebrow {
-    color: #77786f;
+.manifesto-label {
+    color: #b4a07c;
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 6px;
+    text-transform: uppercase;
 }
 
-.philosophy h2 {
+.manifesto h2 {
+    margin: 35px 0;
     font-family: 'Cormorant Garamond', Georgia, serif;
-    font-size: clamp(42px, 6vw, 90px);
-    font-weight: 400;
-    line-height: 1;
-    margin: 35px auto;
-    max-width: 1000px;
+    font-size: clamp(44px, 6.5vw, 105px);
+    line-height: 1.02;
+    letter-spacing: -2px;
+    font-weight: 300;
 }
 
-.philosophy p {
-    max-width: 540px;
-    margin: auto;
-    font-size: 14px;
+.manifesto h2 em {
+    display: block;
+    font-weight: 300;
+    color: #c4ae85;
+}
+
+.manifesto p {
+    max-width: 570px;
+    margin: 0 auto;
+    font-size: 13px;
+    line-height: 2.2;
+    color: #a7aaa0;
+    letter-spacing: .3px;
+}
+
+.vertical-line {
+    width: 1px;
+    height: 65px;
+    margin: 45px auto 0;
+    background: linear-gradient(
+        transparent,
+        #a58c61,
+        transparent
+    );
+}
+
+/* THE EXPERIENCE */
+
+.experience {
+    position: relative;
+    min-height: 620px;
+    min-height: 75svh;
+    display: flex;
+    align-items: flex-end;
+    overflow: hidden;
+    isolation: isolate;
+    background: #181914;
+}
+
+.experience-image {
+    position: absolute;
+    inset: -8% 0;
+    width: 100%;
+    height: 116%;
+    object-fit: cover;
+    object-position: center;
+    z-index: -3;
+    transform: translateY(var(--parallax, 0px));
+}
+
+.experience::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    background:
+        linear-gradient(
+            0deg,
+            rgba(5,7,5,.95),
+            rgba(5,7,5,.2) 60%,
+            rgba(5,7,5,.08)
+        ),
+        linear-gradient(
+            90deg,
+            rgba(0,0,0,.35),
+            transparent
+        );
+}
+
+.experience::after {
+    content: "";
+    position: absolute;
+    inset: 15px;
+    border: 1px solid rgba(231,225,215,.15);
+    pointer-events: none;
+}
+
+.experience-content {
+    width: 100%;
+    padding: 65px 7%;
+}
+
+.experience-number {
+    font-size: 9px;
+    letter-spacing: 4px;
+    color: #c4ae85;
+}
+
+.experience h3 {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: clamp(45px, 6vw, 90px);
+    font-weight: 300;
+    line-height: 1;
+    margin: 22px 0;
+}
+
+.experience p {
+    color: #c5c4ba;
+    font-size: 13px;
+    line-height: 1.9;
+    max-width: 430px;
+}
+
+.experience .discover {
+    margin-top: 25px;
+    color: #e0cba6;
+}
+
+/* THREE PRINCIPLES */
+
+.principles {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    padding: 75px 0 95px;
+}
+
+.principle {
+    position: relative;
+    padding: 30px 12%;
+    border-right: 1px solid rgba(196,174,133,.14);
+}
+
+.principle:last-child {
+    border-right: none;
+}
+
+.principle-number {
+    display: block;
+    color: #a48f6b;
+    font-size: 10px;
+    letter-spacing: 4px;
+    margin-bottom: 28px;
+}
+
+.principle h3 {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: clamp(28px, 3.2vw, 48px);
+    font-weight: 400;
+    margin-bottom: 15px;
+}
+
+.principle p {
+    font-size: 11px;
+    color: #90948a;
     line-height: 2;
-    color: #66695f;
+}
+
+/* SIGNATURE */
+
+.signature {
+    text-align: center;
+    padding: 60px 20px 85px;
+    border-top: 1px solid rgba(196,174,133,.12);
+}
+
+.signature span {
+    display: block;
+    font-size: 9px;
+    letter-spacing: 5px;
+    color: #94866d;
+    text-transform: uppercase;
+}
+
+.signature p {
+    margin-top: 25px;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: clamp(30px, 4vw, 55px);
+    font-style: italic;
+    color: #c4ae85;
 }
 
 /* FOOTER */
@@ -259,9 +527,11 @@ footer {
     font-size: 9px;
     letter-spacing: 2px;
     text-transform: uppercase;
+    background: #090b09;
+    border-top: 1px solid rgba(196,174,133,.1);
 }
 
-/* DIRECTOR ACCESS */
+/* ADMIN ACCESS */
 
 .director-entrance {
     width: 100%;
@@ -301,7 +571,6 @@ footer {
 }
 
 @supports (-webkit-background-clip: text) {
-
     .director-text {
         background: linear-gradient(
             110deg,
@@ -312,47 +581,56 @@ footer {
             #a68b59 75%,
             #c4ae85 100%
         );
-
         background-size: 300% 100%;
         -webkit-background-clip: text;
         background-clip: text;
         -webkit-text-fill-color: transparent;
-
         animation: goldShimmer 7s ease-in-out infinite;
     }
-
 }
 
 .director-link:hover {
     filter: brightness(1.35);
 }
 
-.director-link:focus-visible {
+a:focus-visible {
     outline: 1px solid var(--gold);
-    outline-offset: 4px;
-}
-
-html[lang="de"] .director-en {
-    display: none;
-}
-
-html[lang="en"] .director-de {
-    display: none;
+    outline-offset: 5px;
 }
 
 @keyframes goldShimmer {
-
     0%, 15% {
         background-position: 100% center;
     }
-
     65%, 100% {
         background-position: 0% center;
     }
-
 }
 
-/* ANIMATION */
+/* BILINGUAL CONTENT */
+
+html[lang="de"] .lang-en {
+    display: none;
+}
+
+html[lang="en"] .lang-de {
+    display: none;
+}
+
+/* SCROLL ANIMATIONS */
+
+.reveal-ready {
+    opacity: 0;
+    transform: translateY(28px);
+    transition:
+        opacity 1.2s ease,
+        transform 1.2s cubic-bezier(.2,.7,.2,1);
+}
+
+.reveal-ready.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
 
 @keyframes entrance {
     from {
@@ -396,6 +674,18 @@ html[lang="en"] .director-de {
 
     html[lang="de"] h1 {
         font-size: clamp(55px, 9vw, 100px);
+    }
+
+    .experience {
+        min-height: 60svh;
+    }
+
+    .experience-content {
+        padding: 55px 8%;
+    }
+
+    .principle {
+        padding: 25px 8%;
     }
 }
 
@@ -454,15 +744,80 @@ html[lang="en"] .director-de {
         gap: 18px;
     }
 
-    .philosophy {
-        padding: 90px 7%;
+    .society {
+        padding: 40px 6% 0;
+    }
+
+    .section-index {
+        font-size: 8px;
+        letter-spacing: 1.5px;
+    }
+
+    .emblem-stage {
+        margin-top: 35px;
+    }
+
+    .manifesto-label {
+        font-size: 8px;
+        letter-spacing: 3px;
+    }
+
+    .manifesto h2 {
+        font-size: clamp(36px, 9vw, 60px);
+        letter-spacing: -1px;
+    }
+
+    .manifesto {
+        padding-bottom: 55px;
+    }
+
+    .manifesto p {
+        font-size: 12px;
+    }
+
+    .experience {
+        min-height: 520px;
+    }
+
+    .experience::after {
+        inset: 10px;
+    }
+
+    .experience-content {
+        padding: 40px 7%;
+    }
+
+    .principles {
+        grid-template-columns: 1fr;
+        padding: 35px 0;
+    }
+
+    .principle {
+        padding: 35px 5%;
+        border-right: none;
+        border-bottom: 1px solid rgba(196,174,133,.14);
+    }
+
+    .principle:last-child {
+        border-bottom: none;
+    }
+
+    .principle-number {
+        margin-bottom: 15px;
+    }
+
+    .signature {
+        padding: 45px 10px 60px;
+    }
+
+    .signature span {
+        letter-spacing: 3px;
     }
 
     .director-link {
         font-size: 8px;
         letter-spacing: 2px;
     }
-
 }
 
 @media (max-width: 380px) {
@@ -478,10 +833,20 @@ html[lang="en"] .director-de {
 }
 
 @media (prefers-reduced-motion: reduce) {
+
     * {
         animation: none !important;
         transition: none !important;
         scroll-behavior: auto !important;
+    }
+
+    .reveal-ready {
+        opacity: 1;
+        transform: none;
+    }
+
+    .experience-image {
+        transform: none;
     }
 }
 
@@ -502,6 +867,8 @@ html[lang="en"] .director-de {
 </header>
 
 <main>
+
+    <!-- ORIGINAL HERO -->
 
     <section class="hero">
 
@@ -560,41 +927,277 @@ html[lang="en"] .director-de {
 
     </section>
 
-    <section class="philosophy" id="society">
+    <!-- THE NEW SOCIETY -->
 
-        <div class="eyebrow"
-             data-i18n="philosophy.eyebrow">
+    <section class="society" id="society">
 
-            Unsere Philosophie
+        <div class="section-index">
+
+            <span>01 / THE SOCIETY</span>
+
+            <span>EST. 2026</span>
 
         </div>
 
-        <h2>
+        <!-- AS MONOGRAM -->
 
-            <span data-i18n="philosophy.title1">
-                Zugang ist nicht käuflich.
-            </span>
+        <div class="emblem-stage" data-reveal>
 
-            <br>
+            <div class="emblem-ring"></div>
+            <div class="emblem-ring second"></div>
 
-            <span data-i18n="philosophy.title2">
-                Er ist ein Privileg.
-            </span>
+            <svg class="emblem"
+                 viewBox="0 0 400 320"
+                 role="img"
+                 aria-label="ALTITUDE SOCIETY Monogram">
 
-        </h2>
+                <defs>
 
-        <p data-i18n="philosophy.description">
+                    <linearGradient id="goldMetal"
+                        x1="0%" y1="0%"
+                        x2="100%" y2="100%">
 
-            ALTITUDE ist eine unabhängige private
-            Gesellschaft, geprägt von außergewöhnlicher
-            Luftfahrt, absoluter Diskretion und einem
-            gemeinsamen Sinn für das Besondere.
+                        <stop offset="0%" stop-color="#51432d"/>
+                        <stop offset="20%" stop-color="#a18b64"/>
+                        <stop offset="40%" stop-color="#f0dfb8"/>
+                        <stop offset="50%" stop-color="#9b8258"/>
+                        <stop offset="65%" stop-color="#d8c29a"/>
+                        <stop offset="85%" stop-color="#665438"/>
+                        <stop offset="100%" stop-color="#b39a70"/>
 
-        </p>
+                        <animateTransform
+                            attributeName="gradientTransform"
+                            type="rotate"
+                            values="0 .5 .5;45 .5 .5;0 .5 .5"
+                            dur="12s"
+                            repeatCount="indefinite"/>
+
+                    </linearGradient>
+
+                </defs>
+
+                <g font-family="Cormorant Garamond, Georgia, serif"
+                   font-weight="400"
+                   text-anchor="middle">
+
+                    <text x="171"
+                          y="237"
+                          font-size="265"
+                          fill="url(#goldMetal)">A</text>
+
+                    <text x="235"
+                          y="258"
+                          font-size="240"
+                          fill="url(#goldMetal)">S</text>
+
+                </g>
+
+                <path d="M165 290 H235"
+                      stroke="#a48c63"
+                      stroke-width=".8"/>
+
+            </svg>
+
+        </div>
+
+        <!-- MANIFESTO -->
+
+        <div class="manifesto" data-reveal>
+
+            <div class="manifesto-label">
+                An Independent Private Society
+            </div>
+
+            <h2 class="lang-de">
+                Jenseits dessen,
+                <em>was selbstverständlich ist.</em>
+            </h2>
+
+            <h2 class="lang-en" lang="en">
+                Beyond what
+                <em>is taken for granted.</em>
+            </h2>
+
+            <p class="lang-de">
+
+                Wir verstehen private Luftfahrt als
+                die Freiheit, über die eigene Zeit,
+                den eigenen Raum und das nächste
+                Ziel selbst zu bestimmen.
+
+                Eine Welt, in der jedes Detail
+                Ihrer Persönlichkeit entspricht.
+
+            </p>
+
+            <p class="lang-en" lang="en">
+
+                We understand private aviation as
+                the freedom to define your own time,
+                your own space and your next destination.
+
+                A world in which every detail
+                reflects your individuality.
+
+            </p>
+
+            <div class="vertical-line"></div>
+
+        </div>
+
+        <!-- CINEMATIC INTERIOR -->
+
+        <div class="experience" id="experience">
+
+            <img
+                class="experience-image"
+                id="experienceImage"
+                src="29D0B577-4B5E-4EDE-BA07-6E5F0B70641A.png"
+                alt="ALTITUDE SOCIETY Grand Lounge"
+                loading="lazy"
+            >
+
+            <div class="experience-content" data-reveal>
+
+                <div class="experience-number">
+                    02 / THE EXPERIENCE
+                </div>
+
+                <h3 class="lang-de">
+                    Ihre Welt.<br>
+                    Über den Wolken.
+                </h3>
+
+                <h3 class="lang-en" lang="en">
+                    Your world.<br>
+                    Above the clouds.
+                </h3>
+
+                <p class="lang-de">
+                    Ein persönlicher Rückzugsort,
+                    geschaffen für Momente,
+                    die ausschließlich Ihnen gehören.
+                </p>
+
+                <p class="lang-en" lang="en">
+                    A personal sanctuary,
+                    created for moments
+                    that belong exclusively to you.
+                </p>
+
+                <a class="discover" href="interior.html">
+
+                    <span class="lang-de">
+                        Einblicke entdecken
+                    </span>
+
+                    <span class="lang-en" lang="en">
+                        Explore the interior
+                    </span>
+
+                    <svg class="arrow"
+                         viewBox="0 0 20 20"
+                         aria-hidden="true">
+
+                        <path d="M4 16 L16 4 M6 4 H16 V14"/>
+
+                    </svg>
+
+                </a>
+
+            </div>
+
+        </div>
+
+        <!-- THREE PRINCIPLES -->
+
+        <div class="principles">
+
+            <article class="principle" data-reveal>
+
+                <span class="principle-number">
+                    01 / PRIVACY
+                </span>
+
+                <h3 class="lang-de">Diskretion.</h3>
+                <h3 class="lang-en" lang="en">Discretion.</h3>
+
+                <p class="lang-de">
+                    Privatsphäre ist kein zusätzliches
+                    Privileg. Sie ist die Grundlage
+                    unserer Gesellschaft.
+                </p>
+
+                <p class="lang-en" lang="en">
+                    Privacy is not an additional privilege.
+                    It is the foundation of our society.
+                </p>
+
+            </article>
+
+            <article class="principle" data-reveal>
+
+                <span class="principle-number">
+                    02 / INDIVIDUALITY
+                </span>
+
+                <h3 class="lang-de">Individualität.</h3>
+                <h3 class="lang-en" lang="en">Individuality.</h3>
+
+                <p class="lang-de">
+                    Keine Reise gleicht der anderen.
+                    Denn außergewöhnliche Menschen
+                    haben außergewöhnliche Ansprüche.
+                </p>
+
+                <p class="lang-en" lang="en">
+                    No two journeys are alike.
+                    Extraordinary individuals
+                    have extraordinary expectations.
+                </p>
+
+            </article>
+
+            <article class="principle" data-reveal>
+
+                <span class="principle-number">
+                    03 / EXCELLENCE
+                </span>
+
+                <h3 class="lang-de">Exzellenz.</h3>
+                <h3 class="lang-en" lang="en">Excellence.</h3>
+
+                <p class="lang-de">
+                    Die entscheidenden Unterschiede
+                    liegen in den Details,
+                    die andere übersehen.
+                </p>
+
+                <p class="lang-en" lang="en">
+                    The defining differences
+                    lie in the details
+                    that others overlook.
+                </p>
+
+            </article>
+
+        </div>
+
+        <!-- BRAND SIGNATURE -->
+
+        <div class="signature" data-reveal>
+
+            <span>ALTITUDE SOCIETY</span>
+
+            <p>Beyond expectations.</p>
+
+        </div>
 
     </section>
 
 </main>
+
+<!-- FOOTER -->
 
 <footer>
 
@@ -605,8 +1208,6 @@ html[lang="en"] .director-de {
     <span data-i18n="footer.aviation">
         Unabhängige Privataviation
     </span>
-
-    <!-- ADMIN-ZUGANG -->
 
     <div class="director-entrance">
 
@@ -627,11 +1228,11 @@ html[lang="en"] .director-de {
 
             </svg>
 
-            <span class="director-text director-de">
+            <span class="director-text lang-de">
                 Admin-Zugang
             </span>
 
-            <span class="director-text director-en">
+            <span class="director-text lang-en" lang="en">
                 Admin Access
             </span>
 
@@ -640,6 +1241,180 @@ html[lang="en"] .director-de {
     </div>
 
 </footer>
+
+<script>
+
+(function () {
+
+    const reducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    );
+
+    /* REVEAL ON SCROLL */
+
+    if (
+        "IntersectionObserver" in window &&
+        !reducedMotion.matches
+    ) {
+
+        const observer = new IntersectionObserver(
+            function (entries) {
+
+                entries.forEach(function (entry) {
+
+                    if (entry.isIntersecting) {
+
+                        entry.target.classList.add("visible");
+
+                        observer.unobserve(entry.target);
+
+                    }
+
+                });
+
+            },
+            {
+                threshold: 0.08
+            }
+        );
+
+        document.querySelectorAll("[data-reveal]")
+            .forEach(function (element) {
+
+                element.classList.add("reveal-ready");
+
+                observer.observe(element);
+
+            });
+
+    }
+
+    /* SUBTLE PARALLAX */
+
+    const experience = document.getElementById(
+        "experience"
+    );
+
+    const image = document.getElementById(
+        "experienceImage"
+    );
+
+    let ticking = false;
+
+    function updateParallax() {
+
+        ticking = false;
+
+        if (reducedMotion.matches) {
+
+            image.style.setProperty("--parallax", "0px");
+
+            return;
+
+        }
+
+        const rect = experience.getBoundingClientRect();
+
+        if (
+            rect.bottom < 0 ||
+            rect.top > window.innerHeight
+        ) {
+            return;
+        }
+
+        const center = rect.top + rect.height / 2;
+
+        const difference =
+            center - window.innerHeight / 2;
+
+        const limit = rect.height * 0.07;
+
+        const offset = Math.max(
+            -limit,
+            Math.min(limit, difference * -0.07)
+        );
+
+        image.style.setProperty(
+            "--parallax",
+            offset.toFixed(2) + "px"
+        );
+
+    }
+
+    function requestUpdate() {
+
+        if (!ticking) {
+
+            ticking = true;
+
+            requestAnimationFrame(updateParallax);
+
+        }
+
+    }
+
+    window.addEventListener(
+        "scroll",
+        requestUpdate,
+        { passive: true }
+    );
+
+    window.addEventListener(
+        "resize",
+        requestUpdate
+    );
+
+    /* IMAGE FALLBACK */
+
+    image.addEventListener("error", function () {
+
+        image.style.display = "none";
+
+    });
+
+    /* ACCESSIBILITY */
+
+    function updateMotion() {
+
+        const emblem = document.querySelector(".emblem");
+
+        if (reducedMotion.matches) {
+
+            if (emblem.pauseAnimations) {
+                emblem.pauseAnimations();
+            }
+
+            document.querySelectorAll(".reveal-ready")
+                .forEach(function (element) {
+                    element.classList.add("visible");
+                });
+
+        } else {
+
+            if (emblem.unpauseAnimations) {
+                emblem.unpauseAnimations();
+            }
+
+        }
+
+        requestUpdate();
+
+    }
+
+    if (reducedMotion.addEventListener) {
+
+        reducedMotion.addEventListener(
+            "change",
+            updateMotion
+        );
+
+    }
+
+    updateMotion();
+
+})();
+
+</script>
 
 </body>
 </html>
