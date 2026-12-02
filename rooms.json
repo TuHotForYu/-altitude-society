@@ -74,7 +74,7 @@
     },
     {
         "id": "lavatory",
-        "image": null,
+        "image": "IMG_0753.png",
         "name": {
             "de": "Badezimmer",
             "en": "Lavatory"
@@ -92,8 +92,8 @@
             "en": "Elegance without exception."
         },
         "detailDescription": {
-            "de": "Naturstein, sorgfältig ausgewählte Oberflächen und sanftes Licht schaffen einen privaten Raum von außergewöhnlicher Raffinesse.",
-            "en": "Natural stone, carefully selected finishes and soft lighting create an intimate space of exceptional refinement."
+            "de": "Dunkler Marmor, edles Walnussholz, feinste Armaturen in Champagnergold und individuell bestickte Handtücher. Sanftes Licht und der Blick über die Wolken vollenden einen Raum von außergewöhnlicher Eleganz.",
+            "en": "Dark marble, refined walnut, exquisite champagne gold fixtures and individually embroidered towels. Soft lighting and views above the clouds complete a space of exceptional elegance."
         }
     }
 ]
