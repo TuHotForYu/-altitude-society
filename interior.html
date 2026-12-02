@@ -1,11 +1,11 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="de">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Inside ALTITUDE | G700</title>
+<title>ALTITUDE SOCIETY | Gulfstream G700 Interior</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -110,6 +110,7 @@ nav a:hover {
     align-items: flex-end;
     overflow: hidden;
     isolation: isolate;
+    background: var(--dark);
 }
 
 .cabin-image {
@@ -119,8 +120,8 @@ nav a:hover {
     height: 100%;
     object-fit: cover;
     z-index: -3;
-    transition: opacity .65s ease;
-    animation: reveal 1.8s ease both;
+    opacity: 1;
+    transition: opacity .55s ease;
 }
 
 .cabin-image.changing {
@@ -163,7 +164,7 @@ h1 {
 }
 
 .description {
-    max-width: 470px;
+    max-width: 500px;
     font-size: 13px;
     line-height: 1.9;
     color: #d3ccc1;
@@ -177,7 +178,7 @@ h1 {
     opacity: 0;
 }
 
-/* ROOM CONTROLS */
+/* CONTROLS */
 
 .controls {
     display: flex;
@@ -193,8 +194,14 @@ h1 {
     gap: 14px;
     font-size: 9px;
     letter-spacing: 2px;
+    text-transform: uppercase;
     padding: 12px 0;
     border-bottom: 1px solid var(--gold);
+    transition: color .3s;
+}
+
+.return-link:hover {
+    color: var(--gold);
 }
 
 .arrow {
@@ -205,12 +212,18 @@ h1 {
     stroke-width: 1.2;
     stroke-linecap: round;
     stroke-linejoin: round;
+    flex-shrink: 0;
 }
 
 .counter {
     font-family: 'Cormorant Garamond', serif;
     font-size: 32px;
     color: var(--gold);
+    white-space: nowrap;
+}
+
+.counter strong {
+    font-weight: 400;
 }
 
 .counter span {
@@ -237,6 +250,7 @@ h1 {
     text-align: left;
     font-size: 11px;
     letter-spacing: 2px;
+    text-transform: uppercase;
     cursor: pointer;
     transition: color .3s, border-color .3s;
 }
@@ -290,7 +304,8 @@ h2 {
     font-size: clamp(42px, 6vw, 80px);
     font-weight: 400;
     line-height: 1.05;
-    margin: 30px 0;
+    margin: 30px auto;
+    max-width: 1000px;
 }
 
 .details p {
@@ -299,6 +314,19 @@ h2 {
     font-size: 14px;
     line-height: 2;
     color: #66695f;
+}
+
+/* STATUS MESSAGE */
+
+.status-message {
+    margin-top: 15px;
+    font-size: 11px;
+    color: var(--gold);
+    line-height: 1.6;
+}
+
+.status-message:empty {
+    display: none;
 }
 
 /* FOOTER */
@@ -312,26 +340,17 @@ footer {
     justify-content: space-between;
     flex-wrap: wrap;
     gap: 20px;
+    text-transform: uppercase;
 }
 
-/* ANIMATIONS */
-
-@keyframes reveal {
-    from {
-        opacity: 0;
-        transform: scale(1.04);
-    }
-    to {
-        opacity: 1;
-        transform: scale(1);
-    }
-}
+/* ANIMATION */
 
 @keyframes rise {
     from {
         opacity: 0;
         transform: translateY(20px);
     }
+
     to {
         opacity: 1;
         transform: translateY(0);
@@ -359,7 +378,6 @@ footer {
     .room-navigation {
         grid-template-columns: repeat(2, 1fr);
     }
-
 }
 
 /* SMARTPHONE */
@@ -369,6 +387,7 @@ footer {
     header {
         padding: 25px 6%;
         align-items: flex-start;
+        gap: 12px;
     }
 
     .logo {
@@ -405,6 +424,7 @@ footer {
     }
 
     .room-navigation {
+        grid-template-columns: repeat(2, 1fr);
         gap: 15px;
         margin-top: 25px;
     }
@@ -420,10 +440,10 @@ footer {
     .details {
         padding: 80px 7%;
     }
-
 }
 
 @media (prefers-reduced-motion: reduce) {
+
     * {
         animation: none !important;
         transition: none !important;
@@ -462,19 +482,25 @@ footer {
     <div class="content">
 
         <div class="eyebrow">
-            Inside ALTITUDE / Gulfstream G700
+
+            <span data-i18n="interior.eyebrow">
+                Einblicke in ALTITUDE
+            </span>
+
+            / Gulfstream G700
+
         </div>
 
         <div class="room-heading" id="room-heading">
 
             <h1 id="room-title">
-                The Grand Lounge.
+                Die Grand Lounge.
             </h1>
 
             <p class="description" id="room-description">
-                A private world above the clouds.
-                Defined by exceptional materials,
-                timeless elegance and absolute discretion.
+                Eine private Welt über den Wolken.
+                Geprägt von erlesenen Materialien,
+                zeitloser Eleganz und absoluter Diskretion.
             </p>
 
         </div>
@@ -483,26 +509,39 @@ footer {
 
             <a class="return-link" href="fleet.html">
 
-                <svg class="arrow" viewBox="0 0 24 24"
+                <svg class="arrow"
+                     viewBox="0 0 24 24"
                      aria-hidden="true">
+
                     <path d="M20 12 H4 M11 5 L4 12 L11 19"/>
+
                 </svg>
 
-                RETURN TO AIRCRAFT
+                <span data-i18n="interior.return">
+                    Zurück zum Flugzeug
+                </span>
 
             </a>
 
             <div class="counter">
+
                 <strong id="current-number">02</strong>
+
                 <span id="total-number">/ 04</span>
+
             </div>
 
         </div>
 
         <div class="room-navigation"
              id="room-navigation"
-             aria-label="Cabin rooms">
+             aria-label="Innenräume">
         </div>
+
+        <p class="status-message"
+           id="status-message"
+           role="status">
+        </p>
 
     </div>
 
@@ -510,20 +549,24 @@ footer {
 
 <section class="details">
 
-    <div class="eyebrow">
-        The Interior Collection
+    <div class="eyebrow"
+         data-i18n="interior.collection">
+
+        Die Innenraumkollektion
+
     </div>
 
     <h2 id="detail-title">
-        Above the clouds.<br>
-        Beyond the expected.
+        Über den Wolken.
+        Jenseits des Erwarteten.
     </h2>
 
     <p id="detail-description">
-        Hand-selected materials, refined walnut finishes,
-        soft ivory leather and warm champagne accents.
-        An atmosphere created for those who value
-        privacy as much as extraordinary comfort.
+
+        Handverlesene Materialien, edles Walnussholz,
+        weiches elfenbeinfarbenes Leder und warme
+        Champagnerakzente.
+
     </p>
 
 </section>
@@ -531,73 +574,25 @@ footer {
 </main>
 
 <footer>
-    <span>ALTITUDE SOCIETY © 2026</span>
-    <span>INTERIOR CONCEPT</span>
+
+    <span data-i18n="footer.brand">
+        ALTITUDE SOCIETY © 2026
+    </span>
+
+    <span data-i18n="footer.interior">
+        Innenraumkonzept
+    </span>
+
 </footer>
 
 <script>
 
-/* EXTENDABLE INTERIOR COLLECTION */
+/* CENTRAL INTERIOR SYSTEM */
 
-const defaultRooms = [
-
-    {
-        id: "cockpit",
-        name: "Flight Deck",
-        title: "The Flight Deck.",
-        image: null,
-        description:
-            "Precision, innovation and exceptional visibility.",
-        detailTitle:
-            "The art of precision.",
-        detailDescription:
-            "An advanced flight deck designed around clarity, control and operational excellence."
-    },
-
-    {
-        id: "lounge",
-        name: "Grand Lounge",
-        title: "The Grand Lounge.",
-        image: "29D0B577-4B5E-4EDE-BA07-6E5F0B70641A.png",
-        description:
-            "A private world above the clouds. Defined by exceptional materials, timeless elegance and absolute discretion.",
-        detailTitle:
-            "Above the clouds. Beyond the expected.",
-        detailDescription:
-            "Hand-selected materials, refined walnut finishes, soft ivory leather and warm champagne accents. An atmosphere created for those who value privacy as much as extraordinary comfort."
-    },
-
-    {
-        id: "suite",
-        name: "Private Suite",
-        title: "The Private Suite.",
-        image: null,
-        description:
-            "A secluded sanctuary, reserved entirely for you.",
-        detailTitle:
-            "The luxury of solitude.",
-        detailDescription:
-            "A private retreat with refined fabrics, ambient lighting and an atmosphere of uninterrupted tranquility."
-    },
-
-    {
-        id: "lavatory",
-        name: "Lavatory",
-        title: "The Lavatory.",
-        image: null,
-        description:
-            "Quiet sophistication in every detail.",
-        detailTitle:
-            "Elegance without exception.",
-        detailDescription:
-            "Natural stone, carefully selected finishes and soft lighting create an intimate space of exceptional refinement."
-    }
-
-];
-
-let rooms = defaultRooms;
-let activeRoom = 1;
+let rooms = [];
+let activeRoom = -1;
 let changing = false;
+let errorState = "";
 
 const cabinImage =
     document.getElementById("cabin-image");
@@ -608,49 +603,162 @@ const roomHeading =
 const roomNavigation =
     document.getElementById("room-navigation");
 
+const statusMessage =
+    document.getElementById("status-message");
+
 const reducedMotion =
     window.matchMedia(
         "(prefers-reduced-motion: reduce)"
     ).matches;
 
+/* LANGUAGE HELPERS */
+
+function language() {
+
+    if (window.AltitudeLanguage) {
+        return window.AltitudeLanguage.getLanguage();
+    }
+
+    try {
+
+        const saved =
+            localStorage.getItem("altitude-language");
+
+        if (saved === "en" || saved === "de") {
+            return saved;
+        }
+
+    } catch (error) {}
+
+    return "de";
+
+}
+
+function localized(value) {
+
+    if (typeof value === "string") {
+        return value;
+    }
+
+    return value?.[language()]
+        ?? value?.en
+        ?? value?.de
+        ?? "";
+
+}
+
+function translate(key, german, english) {
+
+    const fallback =
+        language() === "en" ? english : german;
+
+    return window.AltitudeLanguage
+        ? window.AltitudeLanguage.translate(
+            key,
+            fallback
+        )
+        : fallback;
+
+}
+
+/* STATUS MESSAGES */
+
+function renderStatus() {
+
+    const messages = {
+
+        database: {
+            de: "Die Innenraumkollektion konnte nicht geladen werden. Bitte laden Sie die Seite erneut.",
+            en: "The interior collection could not be loaded. Please reload the page."
+        },
+
+        image: {
+            de: "Dieser Innenraum konnte nicht geladen werden. Bitte versuchen Sie es erneut.",
+            en: "This interior could not be loaded. Please try again."
+        }
+
+    };
+
+    statusMessage.textContent =
+        errorState
+            ? localized(messages[errorState])
+            : "";
+
+}
+
+/* ROOM NAVIGATION */
+
 function renderNavigation() {
 
     roomNavigation.innerHTML = "";
 
+    roomNavigation.setAttribute(
+        "aria-label",
+        language() === "en"
+            ? "Cabin rooms"
+            : "Innenräume"
+    );
+
     rooms.forEach((room, index) => {
 
-        const button = document.createElement("button");
+        const button =
+            document.createElement("button");
 
+        button.type = "button";
         button.className = "room";
         button.disabled = !room.image;
 
-        if (index === activeRoom) {
+        const isActive = index === activeRoom;
+
+        if (isActive) {
             button.classList.add("active");
         }
 
         button.setAttribute(
             "aria-pressed",
-            index === activeRoom ? "true" : "false"
+            String(isActive)
         );
 
-        const number = document.createElement("span");
+        const number =
+            document.createElement("span");
+
+        let status;
+
+        if (isActive) {
+
+            status = translate(
+                "interior.current",
+                "Aktuelle Ansicht",
+                "Current View"
+            );
+
+        } else if (room.image) {
+
+            status = translate(
+                "interior.discover",
+                "Entdecken",
+                "Discover"
+            );
+
+        } else {
+
+            status = translate(
+                "interior.soon",
+                "Demnächst",
+                "Coming Soon"
+            );
+
+        }
 
         number.textContent =
-            String(index + 1).padStart(2, "0") +
-            " / " +
-            (
-                index === activeRoom
-                    ? "CURRENT VIEW"
-                    : room.image
-                        ? "DISCOVER"
-                        : "COMING SOON"
-            );
+            String(index + 1).padStart(2, "0")
+            + " / " + status;
 
         button.appendChild(number);
 
         button.appendChild(
             document.createTextNode(
-                room.name.toUpperCase()
+                localized(room.name)
             )
         );
 
@@ -664,44 +772,75 @@ function renderNavigation() {
 
 }
 
-function updateRoom(index) {
+/* UPDATE ROOM TEXTS */
 
-    const room = rooms[index];
+function renderRoomText() {
 
-    cabinImage.src = room.image;
-    cabinImage.alt = "ALTITUDE SOCIETY " + room.name;
+    if (activeRoom < 0 || !rooms[activeRoom]) {
+        renderStatus();
+        return;
+    }
+
+    const room = rooms[activeRoom];
 
     document.getElementById("room-title")
-        .textContent = room.title;
+        .textContent = localized(room.title);
 
     document.getElementById("room-description")
-        .textContent = room.description;
+        .textContent = localized(room.description);
 
     document.getElementById("detail-title")
-        .textContent = room.detailTitle;
+        .textContent = localized(room.detailTitle);
 
     document.getElementById("detail-description")
-        .textContent = room.detailDescription;
+        .textContent = localized(
+            room.detailDescription
+        );
+
+    cabinImage.alt =
+        "ALTITUDE SOCIETY / " +
+        localized(room.name);
 
     document.getElementById("current-number")
-        .textContent = String(index + 1).padStart(2, "0");
+        .textContent =
+            String(activeRoom + 1).padStart(2, "0");
 
     document.getElementById("total-number")
-        .textContent = "/ " +
+        .textContent =
+            "/ " +
             String(rooms.length).padStart(2, "0");
+
+    renderNavigation();
+    renderStatus();
+
+}
+
+/* DISPLAY ROOM */
+
+function updateRoom(index) {
+
+    if (!rooms[index]?.image) {
+        return;
+    }
 
     activeRoom = index;
 
-    renderNavigation();
+    cabinImage.src = rooms[index].image;
+
+    errorState = "";
+
+    renderRoomText();
 
 }
+
+/* SMOOTH ROOM TRANSITION */
 
 function changeRoom(index) {
 
     if (
         changing ||
         index === activeRoom ||
-        !rooms[index].image
+        !rooms[index]?.image
     ) {
         return;
     }
@@ -730,65 +869,131 @@ function changeRoom(index) {
 
             changing = false;
 
-        }, reducedMotion ? 0 : 650);
+        }, reducedMotion ? 0 : 550);
 
     };
 
     nextImage.onerror = () => {
+
         changing = false;
-        console.warn("Cabin image could not be loaded.");
+        errorState = "image";
+        renderStatus();
+
     };
 
     nextImage.src = rooms[index].image;
 
 }
 
-/* FUTURE CENTRAL ROOM DATABASE */
+/* DIRECT ROOM LINKS */
+
+function requestedRoomIndex() {
+
+    const requestedRoom = location.hash.slice(1);
+
+    let index = rooms.findIndex(
+        room =>
+            room.id === requestedRoom &&
+            room.image
+    );
+
+    if (index === -1) {
+
+        index = rooms.findIndex(
+            room =>
+                room.id === "lounge" &&
+                room.image
+        );
+
+    }
+
+    if (index === -1) {
+
+        index = rooms.findIndex(
+            room => room.image
+        );
+
+    }
+
+    return index;
+
+}
+
+/* LANGUAGE SYNCHRONIZATION */
+
+document.addEventListener(
+    "altitude:languagechange",
+    renderRoomText
+);
+
+/* HANDLE DIRECT ROOM NAVIGATION */
+
+window.addEventListener("hashchange", () => {
+
+    const index = requestedRoomIndex();
+
+    if (index >= 0) {
+        changeRoom(index);
+    }
+
+});
+
+/* LOAD CENTRAL ROOM DATABASE */
 
 async function initializeInterior() {
 
     try {
 
-        const response = await fetch("rooms.json");
+        const response = await fetch(
+            "rooms.json",
+            { cache: "no-cache" }
+        );
 
-        if (response.ok) {
+        if (!response.ok) {
+            throw new Error("Database unavailable");
+        }
 
-            const collection = await response.json();
+        const collection = await response.json();
 
-            if (
-                Array.isArray(collection) &&
-                collection.some(room => room.image)
-            ) {
-                rooms = collection;
-            }
+        if (
+            !Array.isArray(collection) ||
+            !collection.some(room => room.image)
+        ) {
+            throw new Error("Invalid room collection");
+        }
+
+        rooms = collection;
+
+        const index = requestedRoomIndex();
+
+        if (index >= 0) {
+
+            updateRoom(index);
 
         }
 
     } catch (error) {
-        rooms = defaultRooms;
-    }
 
-    const requestedRoom = location.hash.slice(1);
-
-    let index = rooms.findIndex(
-        room => room.id === requestedRoom && room.image
-    );
-
-    if (index === -1) {
-        index = rooms.findIndex(
-            room => room.id === "lounge" && room.image
+        console.warn(
+            "ALTITUDE: Interior database unavailable.",
+            error
         );
-    }
 
-    if (index === -1) {
-        index = rooms.findIndex(room => room.image);
-    }
+        errorState = "database";
 
-    updateRoom(index);
+        renderStatus();
+
+    }
 
 }
 
-renderNavigation();
+cabinImage.addEventListener("error", () => {
+
+    errorState = "image";
+    renderStatus();
+
+});
+
 initializeInterior();
 
 </script>
