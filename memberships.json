@@ -1,0 +1,185 @@
+
+[
+    {
+        "id": "noir",
+        "name": "NOIR",
+        "level": 1,
+        "price": 12500,
+        "currency": "EUR",
+        "discount": 5,
+        "limit": 1000,
+        "invitationOnly": false,
+        "front": "IMG_0754.png",
+        "back": "IMG_0755.png",
+        "color": "#b9c1c9",
+        "background": "#11151a",
+        "material": "Black Titanium",
+        "subtitle": {
+            "de": "Der Schlüssel zum Außergewöhnlichen.",
+            "en": "The key to the extraordinary."
+        },
+        "description": {
+            "de": "Der erste Schritt in eine Welt, die nur wenigen offensteht.",
+            "en": "The first step into a world reserved for the few."
+        },
+        "benefits": {
+            "de": [
+                "5 % Rabatt auf Charterflüge",
+                "Persönlicher Concierge rund um die Uhr",
+                "Zugang zu privaten Abfluglounges",
+                "Individuelles Reiseprofil",
+                "Persönliche Willkommensgeschenke",
+                "Exklusive spontane Flugangebote"
+            ],
+            "en": [
+                "5% discount on charter flights",
+                "Personal 24-hour concierge",
+                "Access to private departure lounges",
+                "Personal travel profile",
+                "Personalized welcome gifts",
+                "Exclusive last-minute flight offers"
+            ]
+        }
+    },
+    {
+        "id": "aurel",
+        "name": "AUREL",
+        "level": 2,
+        "price": 30000,
+        "currency": "EUR",
+        "discount": 10,
+        "limit": 350,
+        "invitationOnly": false,
+        "front": "IMG_0757.png",
+        "back": "IMG_0756.png",
+        "color": "#d9ba7b",
+        "background": "#211a10",
+        "material": "Champagne Gold",
+        "subtitle": {
+            "de": "Jenseits der ersten Klasse.",
+            "en": "Beyond first class."
+        },
+        "description": {
+            "de": "Eine außergewöhnliche Verbindung aus persönlichem Service und grenzenloser Eleganz.",
+            "en": "An exceptional combination of personal service and timeless elegance."
+        },
+        "benefits": {
+            "de": [
+                "10 % Rabatt auf Charterflüge",
+                "Alle Privilegien von NOIR",
+                "Privater Chauffeurservice",
+                "Individuell zusammengestellte Gourmetmenüs",
+                "Persönliche Lieblingsprodukte an Bord",
+                "Kostenlose Mitnahme von Haustieren",
+                "Exklusives Geburtstagsgeschenk",
+                "Bevorzugte Flugreservierungen"
+            ],
+            "en": [
+                "10% discount on charter flights",
+                "All NOIR privileges",
+                "Private chauffeur service",
+                "Individually curated gourmet menus",
+                "Personal favorite products on board",
+                "Complimentary pet transportation",
+                "Exclusive birthday gift",
+                "Priority flight reservations"
+            ]
+        }
+    },
+    {
+        "id": "eclipse",
+        "name": "ECLIPSE",
+        "level": 3,
+        "price": 65000,
+        "currency": "EUR",
+        "discount": 15,
+        "limit": 100,
+        "invitationOnly": false,
+        "front": "IMG_0758.png",
+        "back": "IMG_0759.png",
+        "color": "#bca4d9",
+        "background": "#190f24",
+        "material": "Amethyst Platinum",
+        "subtitle": {
+            "de": "Eine Welt jenseits des Sichtbaren.",
+            "en": "A world beyond the visible."
+        },
+        "description": {
+            "de": "Entdecken Sie außergewöhnliche Orte, private Erlebnisse und eine neue Dimension persönlicher Freiheit.",
+            "en": "Discover extraordinary destinations, private experiences and a new dimension of personal freedom."
+        },
+        "benefits": {
+            "de": [
+                "15 % Rabatt auf Charterflüge",
+                "Alle Privilegien von AUREL",
+                "Zugang zu exklusiven Privatinseln und Villen",
+                "Cabin Atelier: individuelle Kabinengestaltung",
+                "Persönliche Reiseplanung",
+                "Jährliche Einladung zu einem geheimen Reiseziel",
+                "Zugang zu ausgewählten privaten Veranstaltungen",
+                "Personalisiertes ALTITUDE-Gepäckset"
+            ],
+            "en": [
+                "15% discount on charter flights",
+                "All AUREL privileges",
+                "Access to exclusive private islands and villas",
+                "Cabin Atelier: personalized cabin design",
+                "Personal travel planning",
+                "Annual invitation to a secret destination",
+                "Access to selected private events",
+                "Personalized ALTITUDE luggage collection"
+            ]
+        }
+    },
+    {
+        "id": "obsidian",
+        "name": "OBSIDIAN",
+        "level": 4,
+        "price": 150000,
+        "currency": "EUR",
+        "discount": 20,
+        "limit": 25,
+        "invitationOnly": true,
+        "front": "IMG_0760.png",
+        "back": "IMG_0762.png",
+        "color": "#dfbf85",
+        "background": "#100d08",
+        "material": "Obsidian & Black Titanium",
+        "subtitle": {
+            "de": "Nicht für jeden bestimmt.",
+            "en": "Not intended for everyone."
+        },
+        "description": {
+            "de": "Eine Mitgliedschaft, die nicht erworben werden kann, sondern ausschließlich durch persönliche Einladung der Gesellschaft zugänglich ist.",
+            "en": "A membership that cannot be purchased, accessible exclusively through a personal invitation from the Society."
+        },
+        "benefits": {
+            "de": [
+                "20 % Rabatt auf Charterflüge",
+                "Alle Privilegien von ECLIPSE",
+                "Persönlicher Lifestyle-Manager",
+                "Zugang zu privaten Superyachten",
+                "Organisation privater Helikoptertransfers",
+                "Höchste öffentliche Buchungspriorität",
+                "Individuelle Auswahl bevorzugter Crewmitglieder",
+                "Einladungen zu geheimen Gesellschaftsveranstaltungen",
+                "Maßgefertigte Mitgliedskarte",
+                "Recht zur Nominierung eines neuen Mitglieds",
+                "Persönlich kuratierte Reiseerlebnisse"
+            ],
+            "en": [
+                "20% discount on charter flights",
+                "All ECLIPSE privileges",
+                "Personal lifestyle manager",
+                "Access to private superyachts",
+                "Private helicopter transfer arrangements",
+                "Highest public booking priority",
+                "Selection of preferred crew members",
+                "Invitations to confidential Society events",
+                "Bespoke membership card",
+                "Right to nominate a new member",
+                "Personally curated travel experiences"
+            ]
+        }
+    }
+]
