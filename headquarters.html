@@ -1,0 +1,3261 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+
+<title>The Directorate | ALTITUDE SOCIETY</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<script src="director-auth.js?v=20261203"></script>
+
+<script>
+if (!window.AltitudeDirector ||
+    !AltitudeDirector.isLoggedIn()) {
+    location.replace("director-access.html");
+}
+</script>
+
+<style>
+
+:root {
+    --gold: #c4ae85;
+    --ivory: #e7e1d7;
+    --muted: #a49e91;
+    --green: #83bca3;
+    --red: #c78d85;
+    --dark: #10110f;
+    --line: rgba(196,174,133,.18);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: var(--dark);
+    color: var(--ivory);
+    font-family: Manrope, sans-serif;
+    visibility: hidden;
+}
+
+body.authorized {
+    visibility: visible;
+}
+
+button, input, select {
+    font: inherit;
+}
+
+button, a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+button {
+    cursor: pointer;
+}
+
+button:disabled {
+    opacity: .35;
+    cursor: not-allowed;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+h1,h2,h3,p {
+    margin: 0;
+}
+
+h1,h2,h3 {
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-weight: 400;
+}
+
+.office-background {
+    position: fixed;
+    inset: 0;
+    z-index: -3;
+    background:
+        linear-gradient(
+            90deg,
+            rgba(8,9,8,.76),
+            rgba(8,9,8,.14)
+        ),
+        linear-gradient(
+            0deg,
+            #10110f 0%,
+            transparent 70%
+        ),
+        url("IMG_0770.png") center center / cover no-repeat;
+}
+
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 28px 5%;
+    border-bottom: 1px solid var(--line);
+    background: rgba(10,11,10,.45);
+    backdrop-filter: blur(18px);
+    gap: 20px;
+}
+
+.logo {
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 30px;
+    letter-spacing: 8px;
+    line-height: 1;
+}
+
+.logo span {
+    display: block;
+    font-family: Manrope, sans-serif;
+    font-size: 8px;
+    letter-spacing: 7px;
+    margin-top: 7px;
+    text-align: center;
+}
+
+.header-center {
+    text-align: center;
+    color: var(--gold);
+    font-size: 9px;
+    letter-spacing: 4px;
+    line-height: 2;
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.sovereign {
+    font-size: 9px;
+    color: var(--gold);
+    letter-spacing: 2px;
+}
+
+.logout {
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.hero {
+    min-height: 65svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 75px 7%;
+    animation: entrance 1.4s ease both;
+}
+
+.eyebrow {
+    color: var(--gold);
+    font-size: 10px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+}
+
+.hero h1 {
+    font-size: clamp(58px,8vw,125px);
+    line-height: .9;
+    letter-spacing: -2px;
+    margin: 28px 0;
+}
+
+.hero h1 em {
+    font-weight: 300;
+    color: var(--gold);
+}
+
+.hero p {
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 25px;
+    color: #d3ccc1;
+    max-width: 500px;
+}
+
+.gold-line {
+    width: 45px;
+    height: 1px;
+    background: var(--gold);
+    margin: 30px 0;
+}
+
+.system-status {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: var(--muted);
+}
+
+.status-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--green);
+    box-shadow: 0 0 12px var(--green);
+    animation: pulse 3s infinite;
+}
+
+.overview {
+    padding: 0 5%;
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 1px;
+    background: var(--line);
+}
+
+.stat {
+    padding: 30px 24px;
+    background: rgba(16,17,15,.94);
+}
+
+.stat-label {
+    color: var(--muted);
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.stat-value {
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: clamp(30px,3.6vw,52px);
+    color: var(--gold);
+    margin-top: 12px;
+    overflow-wrap: anywhere;
+}
+
+.stat-note {
+    font-size: 10px;
+    color: var(--muted);
+    margin-top: 8px;
+}
+
+.workspace {
+    display: grid;
+    grid-template-columns: 235px minmax(0,1fr);
+    min-height: 75vh;
+    background: rgba(12,14,12,.97);
+}
+
+.sidebar {
+    padding: 40px 20px;
+    border-right: 1px solid var(--line);
+}
+
+.sidebar-label {
+    font-size: 9px;
+    letter-spacing: 3px;
+    color: var(--muted);
+    padding: 0 12px 20px;
+}
+
+.nav-button {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    width: 100%;
+    padding: 17px 12px;
+    background: transparent;
+    border: 0;
+    border-left: 1px solid transparent;
+    color: var(--muted);
+    text-align: left;
+    font-size: 11px;
+    transition: .3s;
+}
+
+.nav-button:hover,
+.nav-button.active {
+    color: var(--gold);
+    border-left-color: var(--gold);
+    background: rgba(196,174,133,.06);
+}
+
+.nav-count {
+    color: var(--gold);
+    font-size: 10px;
+}
+
+.content {
+    padding: 45px 5%;
+    min-width: 0;
+}
+
+.section-title {
+    font-size: clamp(38px,5vw,65px);
+    line-height: 1;
+    margin: 12px 0;
+}
+
+.section-description {
+    font-size: 12px;
+    line-height: 1.9;
+    color: var(--muted);
+    margin-bottom: 30px;
+}
+
+.panel {
+    display: none;
+}
+
+.panel.active {
+    display: block;
+    animation: entrance .45s ease both;
+}
+
+.card {
+    border: 1px solid var(--line);
+    background: rgba(196,174,133,.025);
+    padding: 24px;
+    margin-bottom: 18px;
+}
+
+.card h3 {
+    font-size: 29px;
+    margin: 10px 0;
+}
+
+.card p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.tag {
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: var(--gold);
+    text-transform: uppercase;
+}
+
+.route {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    margin: 25px 0;
+}
+
+.route-code {
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 38px;
+}
+
+.route-city {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.route-line {
+    flex: 1;
+    height: 1px;
+    background: var(--line);
+    position: relative;
+}
+
+.route-line:after {
+    content: "";
+    position: absolute;
+    right: 0;
+    top: -3px;
+    width: 7px;
+    height: 7px;
+    border-top: 1px solid var(--gold);
+    border-right: 1px solid var(--gold);
+    transform: rotate(45deg);
+}
+
+.details {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 18px;
+    margin: 22px 0;
+}
+
+.detail-label {
+    font-size: 9px;
+    letter-spacing: 1px;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-bottom: 7px;
+}
+
+.detail-value {
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.price {
+    color: var(--gold);
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 35px;
+    margin: 15px 0;
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.action {
+    background: transparent;
+    color: var(--gold);
+    border: 1px solid var(--line);
+    padding: 13px 18px;
+    font-size: 10px;
+    letter-spacing: 1px;
+    transition: .25s;
+}
+
+.action:hover {
+    background: rgba(196,174,133,.12);
+    border-color: var(--gold);
+}
+
+.action.primary {
+    background: var(--gold);
+    color: #10110f;
+    border-color: var(--gold);
+}
+
+.action.danger {
+    color: var(--red);
+}
+
+.action.selected {
+    background: var(--gold);
+    color: var(--dark);
+}
+
+select,input {
+    width: 100%;
+    padding: 13px;
+    background: #171a16;
+    color: var(--ivory);
+    border: 1px solid var(--line);
+    border-radius: 0;
+    font-size: 12px;
+    outline: none;
+}
+
+input:focus,select:focus {
+    border-color: var(--gold);
+}
+
+.field {
+    margin-top: 18px;
+}
+
+.field label {
+    display: block;
+    font-size: 10px;
+    color: var(--muted);
+    margin-bottom: 8px;
+}
+
+.empty {
+    padding: 45px 20px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+    border: 1px dashed var(--line);
+    line-height: 1.8;
+}
+
+.progress-track {
+    height: 3px;
+    background: rgba(255,255,255,.07);
+    margin: 18px 0;
+}
+
+.progress-fill {
+    height: 100%;
+    background: var(--gold);
+    transition: width .5s;
+}
+
+.clock-date {
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: clamp(35px,5vw,60px);
+    color: var(--gold);
+}
+
+.clock-time {
+    font-size: 13px;
+    letter-spacing: 3px;
+    color: var(--muted);
+    margin-top: 8px;
+}
+
+.protection {
+    color: var(--green);
+    font-size: 11px;
+    line-height: 1.8;
+    border-left: 1px solid var(--green);
+    padding-left: 15px;
+    margin-top: 24px;
+}
+
+.activity-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.activity-date {
+    color: var(--muted);
+    font-size: 9px;
+    white-space: nowrap;
+}
+
+.fleet-image {
+    width: 100%;
+    max-height: 290px;
+    object-fit: cover;
+    margin-bottom: 20px;
+}
+
+.membership-grid {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 15px;
+}
+
+.membership-grid .card {
+    margin: 0;
+}
+
+.member-number {
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 40px;
+    margin-top: 15px;
+}
+
+.finance-grid {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.finance-grid .card {
+    margin: 0;
+}
+
+.finance-value {
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: clamp(25px,3vw,42px);
+    margin-top: 12px;
+    color: var(--gold);
+    overflow-wrap: anywhere;
+}
+
+.notice {
+    border: 1px solid var(--line);
+    padding: 15px;
+    margin-bottom: 20px;
+    color: var(--gold);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.notice[hidden] {
+    display: none;
+}
+
+.toast-container {
+    position: fixed;
+    right: 22px;
+    bottom: 22px;
+    width: min(360px,calc(100% - 44px));
+    z-index: 100;
+}
+
+.toast {
+    background: rgba(17,20,17,.98);
+    border: 1px solid var(--gold);
+    padding: 22px;
+    margin-top: 10px;
+    box-shadow: 0 15px 60px #0008;
+    animation: entrance .4s ease both;
+}
+
+.toast-title {
+    color: var(--gold);
+    font-size: 9px;
+    letter-spacing: 3px;
+    margin-bottom: 12px;
+}
+
+.toast-message {
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.toast button {
+    margin-top: 15px;
+}
+
+footer {
+    background: #090b09;
+    border-top: 1px solid var(--line);
+    padding: 45px 5%;
+    text-align: center;
+}
+
+.footer-signature {
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 28px;
+    color: var(--gold);
+    font-style: italic;
+}
+
+.footer-small {
+    color: var(--muted);
+    font-size: 8px;
+    letter-spacing: 3px;
+    line-height: 2;
+    margin-top: 20px;
+}
+
+@keyframes entrance {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes pulse {
+    50% { opacity: .45; }
+}
+
+@media(max-width: 850px) {
+
+    .workspace {
+        grid-template-columns: 190px minmax(0,1fr);
+    }
+
+    .overview {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .header-center {
+        display: none;
+    }
+
+    .membership-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+@media(max-width: 600px) {
+
+    header {
+        padding: 24px 5%;
+    }
+
+    .logo {
+        font-size: 23px;
+        letter-spacing: 5px;
+    }
+
+    .logo span {
+        font-size: 7px;
+        letter-spacing: 4px;
+    }
+
+    .header-right {
+        gap: 10px;
+    }
+
+    .sovereign {
+        font-size: 8px;
+    }
+
+    .hero {
+        min-height: 65svh;
+        padding: 60px 6%;
+    }
+
+    .hero h1 {
+        font-size: 62px;
+    }
+
+    .hero p {
+        font-size: 22px;
+    }
+
+    .office-background {
+        background-position: 65% center;
+    }
+
+    .stat {
+        padding: 22px 15px;
+    }
+
+    .workspace {
+        display: block;
+    }
+
+    .sidebar {
+        display: flex;
+        overflow-x: auto;
+        padding: 12px;
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+    }
+
+    .sidebar-label {
+        display: none;
+    }
+
+    .nav-button {
+        width: auto;
+        flex-shrink: 0;
+        border-left: 0;
+        border-bottom: 1px solid transparent;
+        padding: 15px;
+    }
+
+    .nav-button.active {
+        border-bottom-color: var(--gold);
+    }
+
+    .content {
+        padding: 35px 5%;
+    }
+
+    .card {
+        padding: 20px;
+    }
+
+    .finance-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+@media(prefers-reduced-motion: reduce) {
+
+    *,*::before,*::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="office-background"></div>
+
+<header>
+
+    <a class="logo" href="index.html">
+        ALTITUDE
+        <span>SOCIETY</span>
+    </a>
+
+    <div class="header-center">
+        THE DIRECTORATE<br>
+        PRIVATE EXECUTIVE OFFICE
+    </div>
+
+    <div class="header-right">
+        <span class="sovereign">SOVEREIGN VI</span>
+        <button class="logout" id="logout">
+            Abmelden
+        </button>
+    </div>
+
+</header>
+
+<section class="hero">
+
+    <div class="eyebrow">
+        Private Executive Office
+    </div>
+
+    <h1>
+        Ihre Vision.<br>
+        <em>Ihre Gesellschaft.</em>
+    </h1>
+
+    <p>
+        Willkommen in Ihrem persönlichen
+        Executive Office.
+    </p>
+
+    <div class="gold-line"></div>
+
+    <div class="system-status">
+        <span class="status-dot"></span>
+        <span id="systemStatus">
+            Unternehmenssystem wird geladen
+        </span>
+    </div>
+
+</section>
+
+<section class="overview">
+
+    <div class="stat">
+        <div class="stat-label">Verfügbares Kapital</div>
+        <div class="stat-value" id="capital">...</div>
+        <div class="stat-note">Corporate Treasury</div>
+    </div>
+
+    <div class="stat">
+        <div class="stat-label">Offene Anfragen</div>
+        <div class="stat-value" id="requestCount">...</div>
+        <div class="stat-note">Private Reservations</div>
+    </div>
+
+    <div class="stat">
+        <div class="stat-label">Aktive Flugzeuge</div>
+        <div class="stat-value" id="fleetCount">...</div>
+        <div class="stat-note">Fleet Operations</div>
+    </div>
+
+    <div class="stat">
+        <div class="stat-label">Mitglieder</div>
+        <div class="stat-value" id="memberCount">...</div>
+        <div class="stat-note">The Private Circle</div>
+    </div>
+
+</section>
+
+<div class="workspace" id="workspace">
+
+    <aside class="sidebar">
+
+        <div class="sidebar-label">
+            EXECUTIVE DEPARTMENTS
+        </div>
+
+        <button class="nav-button active"
+                data-panel="dashboard">
+            Executive Overview
+        </button>
+
+        <button class="nav-button"
+                data-panel="reservations">
+            Reservations
+            <span class="nav-count"
+                  id="navRequests"></span>
+        </button>
+
+        <button class="nav-button"
+                data-panel="fleet">
+            Fleet Management
+        </button>
+
+        <button class="nav-button"
+                data-panel="members">
+            The Private Circle
+        </button>
+
+        <button class="nav-button"
+                data-panel="finance">
+            Financial Affairs
+        </button>
+
+        <button class="nav-button"
+                data-panel="executive">
+            Executive Affairs
+            <span class="nav-count"
+                  id="navDecisions"></span>
+        </button>
+
+        <button class="nav-button"
+                data-panel="market">
+            Market Control
+        </button>
+
+        <button class="nav-button"
+                data-panel="classified">
+            Classified Operations
+        </button>
+
+    </aside>
+
+    <main class="content">
+
+        <div class="notice" id="notice" hidden></div>
+
+        <!-- DASHBOARD -->
+
+        <section class="panel active" id="dashboard">
+
+            <div class="eyebrow">01 / Executive Overview</div>
+
+            <h2 class="section-title">
+                The Executive Desk.
+            </h2>
+
+            <p class="section-description">
+                Ihre Gesellschaft. Jederzeit unter Ihrer Kontrolle.
+            </p>
+
+            <div class="card">
+
+                <div class="tag">Corporate Time</div>
+
+                <div class="clock-date" id="clockDate">
+                    ...
+                </div>
+
+                <div class="clock-time" id="clockTime">
+                    ...
+                </div>
+
+                <div class="actions">
+
+                    <button class="action"
+                            data-speed="paused">
+                        Pause
+                    </button>
+
+                    <button class="action"
+                            data-speed="normal">
+                        Normal
+                    </button>
+
+                    <button class="action"
+                            data-speed="fast">
+                        Schnell
+                    </button>
+
+                    <button class="action"
+                            data-speed="express">
+                        Express
+                    </button>
+
+                </div>
+
+                <div class="field">
+                    <div class="detail-label">
+                        Zeitsprung
+                    </div>
+                </div>
+
+                <div class="actions">
+
+                    <button class="action" data-jump="1">
+                        +1 Tag
+                    </button>
+
+                    <button class="action" data-jump="7">
+                        +7 Tage
+                    </button>
+
+                    <button class="action" data-jump="30">
+                        +30 Tage
+                    </button>
+
+                    <button class="action" data-jump="365">
+                        +1 Jahr
+                    </button>
+
+                </div>
+
+                <div class="protection">
+                    Offline Protection<br>
+                    Dauerhaft aktiviert
+                </div>
+
+            </div>
+
+            <div class="card">
+
+                <div class="tag">Corporate Performance</div>
+
+                <div id="performance"></div>
+
+            </div>
+
+            <div class="card">
+
+                <div class="tag">Recent Activity</div>
+
+                <div id="activity"></div>
+
+            </div>
+
+        </section>
+
+        <!-- RESERVATIONS -->
+
+        <section class="panel" id="reservations">
+
+            <div class="eyebrow">02 / Private Reservations</div>
+
+            <h2 class="section-title">
+                The Reservation Office.
+            </h2>
+
+            <p class="section-description">
+                Prüfen Sie Reiseanfragen und weisen Sie
+                verfügbare Flugzeuge zu.
+            </p>
+
+            <div class="actions">
+
+                <button class="action selected"
+                        data-filter="pending">
+                    Offene Anfragen
+                </button>
+
+                <button class="action"
+                        data-filter="confirmed">
+                    Bestätigt
+                </button>
+
+                <button class="action"
+                        data-filter="in-progress">
+                    Laufende Reisen
+                </button>
+
+                <button class="action"
+                        data-filter="completed">
+                    Abgeschlossen
+                </button>
+
+                <button class="action"
+                        data-filter="rejected">
+                    Abgelehnt
+                </button>
+
+            </div>
+
+            <div id="reservationList"
+                 style="margin-top:25px"></div>
+
+        </section>
+
+        <!-- FLEET -->
+
+        <section class="panel" id="fleet">
+
+            <div class="eyebrow">03 / Fleet Management</div>
+
+            <h2 class="section-title">
+                Fleet Command.
+            </h2>
+
+            <p class="section-description">
+                Verwalten Sie Ihre Flugzeuge,
+                Reisepläne und Flottenerweiterungen.
+            </p>
+
+            <div id="fleetList"></div>
+
+            <div class="card">
+
+                <div class="tag">Aircraft Acquisition</div>
+
+                <h3>Erweitern Sie Ihre Flotte.</h3>
+
+                <div class="field">
+
+                    <label>Flugzeugmodell</label>
+
+                    <select id="purchaseModel"></select>
+
+                </div>
+
+                <div class="field">
+
+                    <label>Anzahl</label>
+
+                    <input type="number"
+                           id="purchaseQuantity"
+                           min="1"
+                           max="20"
+                           value="1">
+
+                </div>
+
+                <div class="price"
+                     id="purchasePrice">...</div>
+
+                <button class="action primary"
+                        id="purchaseAircraft">
+                    Flugzeuge bestellen
+                </button>
+
+            </div>
+
+        </section>
+
+        <!-- MEMBERS -->
+
+        <section class="panel" id="members">
+
+            <div class="eyebrow">04 / Membership Affairs</div>
+
+            <h2 class="section-title">
+                The Private Circle.
+            </h2>
+
+            <p class="section-description">
+                Mitgliedschaften, Kapazitäten und
+                persönliche Einladungen.
+            </p>
+
+            <div class="membership-grid"
+                 id="membershipGrid"></div>
+
+            <h2 class="section-title"
+                style="margin-top:45px">
+                The Invitation Office.
+            </h2>
+
+            <div id="candidateList"></div>
+
+        </section>
+
+        <!-- FINANCE -->
+
+        <section class="panel" id="finance">
+
+            <div class="eyebrow">05 / Financial Affairs</div>
+
+            <h2 class="section-title">
+                Corporate Treasury.
+            </h2>
+
+            <p class="section-description">
+                Unternehmensvermögen, Einnahmen,
+                Ausgaben und Investitionen.
+            </p>
+
+            <div class="finance-grid"
+                 id="financeGrid"></div>
+
+            <div class="card">
+
+                <div class="tag">Transaction History</div>
+
+                <div id="transactions"></div>
+
+            </div>
+
+        </section>
+
+        <!-- EXECUTIVE -->
+
+        <section class="panel" id="executive">
+
+            <div class="eyebrow">06 / Executive Affairs</div>
+
+            <h2 class="section-title">
+                Strategic Decisions.
+            </h2>
+
+            <p class="section-description">
+                Investitionen, Partnerschaften
+                und vertrauliche Geschäftsentscheidungen.
+            </p>
+
+            <div id="decisionList"></div>
+
+            <h2 class="section-title"
+                style="margin-top:45px">
+                Corporate Portfolio.
+            </h2>
+
+            <div id="investmentList"></div>
+
+        </section>
+
+        <!-- MARKET -->
+
+        <section class="panel" id="market">
+
+            <div class="eyebrow">07 / Market Control</div>
+
+            <h2 class="section-title">
+                Market Intelligence.
+            </h2>
+
+            <p class="section-description">
+                Steuern Sie die simulierte Nachfrage
+                und automatische Kundenanfragen.
+            </p>
+
+            <div class="card">
+
+                <div class="tag">Reservation Generator</div>
+
+                <div class="clock-date"
+                     id="nextRequest">...</div>
+
+                <p>Nächste automatische Anfrage</p>
+
+                <div class="actions">
+
+                    <button class="action"
+                            id="toggleSimulation">
+                        Simulation umschalten
+                    </button>
+
+                    <button class="action"
+                            id="generateRequest">
+                        Testanfrage erzeugen
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div class="card">
+
+                <div class="tag">Market Demand</div>
+
+                <div class="price"
+                     id="demandValue">100 %</div>
+
+                <input type="range"
+                       id="demand"
+                       min="0.5"
+                       max="2"
+                       step="0.1"
+                       value="1">
+
+                <div class="actions">
+
+                    <button class="action primary"
+                            id="saveDemand">
+                        Nachfrage übernehmen
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- CLASSIFIED -->
+
+        <section class="panel" id="classified">
+
+            <div class="eyebrow"
+                 style="color:#83bca3">
+                08 / Restricted Access
+            </div>
+
+            <h2 class="section-title">
+                The Inner Sanctum.
+            </h2>
+
+            <p class="section-description">
+                Ausschließlich für die Geschäftsleitung.
+                Vertrauliche AETHER-Angelegenheiten.
+            </p>
+
+            <div class="card"
+                 style="border-color:#83bca344">
+
+                <div class="tag"
+                     style="color:#83bca3">
+                    AETHER · LEVEL V
+                </div>
+
+                <h3>Non omnibus patet.</h3>
+
+                <div id="aetherOverview"></div>
+
+            </div>
+
+            <h2 class="section-title">
+                Classified Candidates.
+            </h2>
+
+            <div id="aetherCandidates"></div>
+
+            <h2 class="section-title">
+                Private Requests.
+            </h2>
+
+            <div id="aetherRequests"></div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<footer>
+
+    <div class="footer-signature">
+        The future bears your signature.
+    </div>
+
+    <div class="footer-small">
+        ALTITUDE SOCIETY © 2026<br>
+        THE DIRECTORATE · CONFIDENTIAL<br>
+        PRIVATE AVIATION SIMULATION
+    </div>
+
+</footer>
+
+<div class="toast-container"
+     id="toastContainer"
+     aria-live="polite"></div>
+
+<script>
+
+(function () {
+
+    "use strict";
+
+    if (
+        !window.AltitudeDirector ||
+        !AltitudeDirector.isLoggedIn()
+    ) {
+        return;
+    }
+
+    document.body.classList.add("authorized");
+
+    AltitudeDirector.protectPage();
+
+    const $ = id => document.getElementById(id);
+
+    let activePanel = "dashboard";
+    let reservationFilter = "pending";
+    let busy = false;
+    let lastRender = 0;
+    let dirty = true;
+
+    const tierColors = {
+        1: "#b9c1c9",
+        2: "#d9ba7b",
+        3: "#bca4d9",
+        4: "#dfbf85",
+        5: "#83bca3"
+    };
+
+    const statusNames = {
+        available: "Verfügbar",
+        preparing: "Vorbereitung",
+        "in-flight": "Im Flug",
+        "at-destination": "Am Zielort",
+        maintenance: "Wartung",
+        ordered: "Bestellt",
+        confirmed: "Bestätigt",
+        "in-progress": "Laufende Reise",
+        completed: "Abgeschlossen",
+        rejected: "Abgelehnt",
+        pending: "Offen",
+        "pending-local": "Offen",
+        invited: "Eingeladen",
+        watchlist: "Beobachtung",
+        accepted: "Aufgenommen",
+        declined: "Einladung abgelehnt"
+    };
+
+    function escapeHTML(value) {
+
+        return String(value ?? "")
+            .replace(/&/g,"&amp;")
+            .replace(/</g,"&lt;")
+            .replace(/>/g,"&gt;")
+            .replace(/"/g,"&quot;")
+            .replace(/'/g,"&#39;");
+
+    }
+
+    const e = escapeHTML;
+
+    function money(value) {
+
+        return new Intl.NumberFormat("de-DE", {
+            style: "currency",
+            currency: "EUR",
+            maximumFractionDigits: 0
+        }).format(Number(value) || 0);
+
+    }
+
+    function number(value) {
+
+        return new Intl.NumberFormat("de-DE")
+            .format(Number(value) || 0);
+
+    }
+
+    function date(value) {
+
+        if (!value) return "Nicht festgelegt";
+
+        const d = new Date(value);
+
+        if (!Number.isFinite(d.getTime())) {
+            return "Nicht festgelegt";
+        }
+
+        return d.toLocaleDateString("de-DE", {
+            day: "2-digit",
+            month: "2-digit",
+            year: "numeric",
+            timeZone: "UTC"
+        });
+
+    }
+
+    function dateTime(value) {
+
+        if (!value) return "Nicht festgelegt";
+
+        const d = new Date(value);
+
+        if (!Number.isFinite(d.getTime())) {
+            return "Nicht festgelegt";
+        }
+
+        return d.toLocaleString("de-DE", {
+            dateStyle: "medium",
+            timeStyle: "short",
+            timeZone: "UTC"
+        }) + " UTC";
+
+    }
+
+    function detail(label,value) {
+
+        return `
+            <div>
+                <div class="detail-label">
+                    ${e(label)}
+                </div>
+                <div class="detail-value">
+                    ${e(value)}
+                </div>
+            </div>
+        `;
+
+    }
+
+    function empty(message) {
+
+        return `<div class="empty">${e(message)}</div>`;
+
+    }
+
+    function action(label, command, reference, extra = "") {
+
+        return `
+            <button class="action ${e(extra)}"
+                    data-command="${e(command)}"
+                    data-reference="${e(reference)}">
+                ${e(label)}
+            </button>
+        `;
+
+    }
+
+    function showNotice(message) {
+
+        $("notice").textContent = message;
+        $("notice").hidden = false;
+
+    }
+
+    function toast(title,message,panel) {
+
+        const item = document.createElement("div");
+
+        item.className = "toast";
+
+        item.innerHTML = `
+            <div class="toast-title">${e(title)}</div>
+            <div class="toast-message">${e(message)}</div>
+            <div class="actions">
+                ${panel ? `
+                    <button class="action open-toast">
+                        Öffnen
+                    </button>
+                ` : ""}
+                <button class="action close-toast">
+                    Schließen
+                </button>
+            </div>
+        `;
+
+        item.querySelector(".close-toast")
+            .addEventListener("click", () => item.remove());
+
+        const open = item.querySelector(".open-toast");
+
+        if (open) {
+
+            open.addEventListener("click", () => {
+
+                showPanel(panel);
+
+                $("workspace").scrollIntoView({
+                    behavior: "smooth"
+                });
+
+                item.remove();
+
+            });
+
+        }
+
+        $("toastContainer").appendChild(item);
+
+        while ($("toastContainer").children.length > 3) {
+
+            $("toastContainer").firstElementChild.remove();
+
+        }
+
+        setTimeout(() => item.remove(), 15000);
+
+    }
+
+    function showPanel(panel) {
+
+        activePanel = panel;
+
+        document.querySelectorAll(".panel")
+            .forEach(element => {
+
+                element.classList.toggle(
+                    "active",
+                    element.id === panel
+                );
+
+            });
+
+        document.querySelectorAll("[data-panel]")
+            .forEach(button => {
+
+                button.classList.toggle(
+                    "active",
+                    button.dataset.panel === panel
+                );
+
+            });
+
+        dirty = true;
+
+        render(true);
+
+    }
+
+    /* EXECUTIVE OVERVIEW */
+
+    function renderDashboard(data) {
+
+        $("performance").innerHTML = [
+
+            ["Kundenzufriedenheit", data.company.satisfaction],
+
+            ["Reputation", data.company.reputation],
+
+            ["Exklusivität", data.company.exclusivity]
+
+        ].map(([label,value]) => `
+
+            <div style="margin-top:25px">
+
+                <div class="card-top">
+                    <span class="detail-label">
+                        ${e(label)}
+                    </span>
+                    <span>${number(value)} %</span>
+                </div>
+
+                <div class="progress-track">
+                    <div class="progress-fill"
+                         style="width:${Math.max(0,Math.min(100,Number(value)||0))}%">
+                    </div>
+                </div>
+
+            </div>
+
+        `).join("");
+
+        $("activity").innerHTML = data.activity.length
+
+            ? data.activity.map(item => `
+
+                <div class="activity-row">
+                    <span>${e(item.message)}</span>
+                    <span class="activity-date">
+                        ${date(item.createdAt)}
+                    </span>
+                </div>
+
+            `).join("")
+
+            : empty("Noch keine Unternehmensaktivitäten.");
+
+    }
+
+    /* RESERVATIONS */
+
+    function reservationCard(request) {
+
+        const pending = [
+            "pending",
+            "pending-local"
+        ].includes(request.status);
+
+        const isFlight =
+            request.type === "flight-reservation" ||
+            Boolean(
+                request.departureAirport &&
+                request.destinationAirport
+            );
+
+        let aircraft = [];
+        let availabilityError = "";
+
+        if (pending && isFlight) {
+
+            try {
+
+                aircraft =
+                    AltitudeOperations.getAvailableAircraft(
+                        request.reference
+                    );
+
+            } catch (error) {
+
+                availabilityError = error.message;
+
+            }
+
+        }
+
+        return `
+
+            <article class="card">
+
+                <div class="card-top">
+
+                    <span class="tag"
+                          style="color:${tierColors[request.level] || "#c4ae85"}">
+                        ${e(request.membership)}
+                    </span>
+
+                    <span class="tag">
+                        ${e(statusNames[request.status] || request.status)}
+                    </span>
+
+                </div>
+
+                <h3>
+                    ${e(request.customerName || "Private Member")}
+                </h3>
+
+                <p>${e(request.reference)}</p>
+
+                ${isFlight ? `
+
+                    <div class="route">
+
+                        <div>
+                            <div class="route-code">
+                                ${e(request.departureAirport || "---")}
+                            </div>
+                            <div class="route-city">
+                                ${e(request.departure)}
+                            </div>
+                        </div>
+
+                        <div class="route-line"></div>
+
+                        <div>
+                            <div class="route-code">
+                                ${e(request.destinationAirport || "---")}
+                            </div>
+                            <div class="route-city">
+                                ${e(request.destination)}
+                            </div>
+                        </div>
+
+                    </div>
+
+                ` : `
+                    <h3>${e(request.service)}</h3>
+                `}
+
+                <div class="details">
+
+                    ${detail(
+                        "Hinflug",
+                        request.departureAt
+                            ? dateTime(request.departureAt)
+                            : request.date || "Nicht festgelegt"
+                    )}
+
+                    ${detail(
+                        "Rückflug",
+                        request.returnDepartureAt
+                            ? dateTime(request.returnDepartureAt)
+                            : request.returnDate || "Kein Rückflug"
+                    )}
+
+                    ${detail(
+                        "Passagiere",
+                        request.passengers || "Nicht festgelegt"
+                    )}
+
+                    ${detail(
+                        "Flugzeug",
+                        request.assignedAircraftName ||
+                        request.aircraft ||
+                        "Nicht zugewiesen"
+                    )}
+
+                    ${detail(
+                        "Rabatt",
+                        (request.discount || 0) + " %"
+                    )}
+
+                    ${detail(
+                        "Reisezeitraum",
+                        request.durationDays
+                            ? request.durationDays + " Tage"
+                            : "Nicht festgelegt"
+                    )}
+
+                </div>
+
+                <p>
+                    ${e(request.wishes || "Keine Sonderwünsche")}
+                </p>
+
+                <div class="price">
+                    ${request.finalPrice
+                        ? money(request.finalPrice)
+                        : "Individuelles Angebot"}
+                </div>
+
+                ${request.estimatedOperatingCost ? `
+
+                    <div class="details">
+
+                        ${detail(
+                            "Geschätzte Betriebskosten",
+                            money(request.estimatedOperatingCost)
+                        )}
+
+                        ${detail(
+                            "Geschätzter Überschuss",
+                            money(
+                                request.finalPrice -
+                                request.estimatedOperatingCost
+                            )
+                        )}
+
+                    </div>
+
+                ` : ""}
+
+                ${pending && isFlight ? `
+
+                    <div class="field">
+
+                        <label>
+                            Verfügbare Flugzeuge
+                        </label>
+
+                        <select data-aircraft-select="${e(request.reference)}">
+
+                            ${aircraft.length
+
+                                ? aircraft.map(plane => `
+
+                                    <option value="${e(plane.id)}">
+                                        ${e(plane.id)} ·
+                                        ${e(plane.name)} ·
+                                        Überführung ${money(
+                                            plane.availability.positioningCost
+                                        )}
+                                    </option>
+
+                                `).join("")
+
+                                : `<option value="">
+                                    Kein Flugzeug verfügbar
+                                   </option>`}
+
+                        </select>
+
+                    </div>
+
+                    ${availabilityError ? `
+                        <p style="margin-top:12px">
+                            ${e(availabilityError)}
+                        </p>
+                    ` : ""}
+
+                ` : ""}
+
+                ${pending ? `
+
+                    <div class="actions">
+
+                        ${isFlight && aircraft.length
+
+                            ? action(
+                                "Reise bestätigen",
+                                "confirm",
+                                request.reference,
+                                "primary"
+                            )
+
+                            : ""}
+
+                        ${!isFlight
+
+                            ? action(
+                                "Anfrage bearbeitet",
+                                "service-complete",
+                                request.reference,
+                                "primary"
+                            )
+
+                            : ""}
+
+                        ${action(
+                            "Ablehnen",
+                            "reject-request",
+                            request.reference,
+                            "danger"
+                        )}
+
+                    </div>
+
+                ` : ""}
+
+            </article>
+
+        `;
+
+    }
+
+    function renderReservations() {
+
+        const requests = AltitudeDatabase.getRequests()
+            .filter(request => request.level !== 5)
+            .filter(request =>
+
+                reservationFilter === "pending"
+
+                    ? ["pending","pending-local"]
+                        .includes(request.status)
+
+                    : request.status === reservationFilter
+
+            )
+            .sort((a,b) =>
+
+                (b.level || 0) - (a.level || 0) ||
+
+                Date.parse(b.createdAt) -
+                Date.parse(a.createdAt)
+
+            );
+
+        $("reservationList").innerHTML =
+
+            requests.length
+
+                ? requests.map(reservationCard).join("")
+
+                : empty(
+                    "In diesem Bereich liegen derzeit keine Anfragen vor."
+                );
+
+    }
+
+    /* FLEET MANAGEMENT */
+
+    function renderFleet() {
+
+        const fleet = AltitudeDatabase.getFleet();
+
+        $("fleetList").innerHTML = fleet.map(plane => {
+
+            const model = AltitudeDatabase.getModel(
+                plane.modelId
+            );
+
+            const calendar =
+                AltitudeOperations.getCalendar(plane.id)
+                    .filter(item => item.status !== "completed");
+
+            return `
+
+                <article class="card">
+
+                    ${model?.image ? `
+
+                        <img class="fleet-image"
+                             src="${e(model.image)}"
+                             alt="${e(plane.model)}"
+                             loading="lazy">
+
+                    ` : ""}
+
+                    <div class="card-top">
+
+                        <span class="tag">
+                            ${e(plane.id)}
+                        </span>
+
+                        <span class="tag"
+                              style="color:${plane.status === "available" ? "#83bca3" : "#c4ae85"}">
+                            ${e(statusNames[plane.status] || plane.status)}
+                        </span>
+
+                    </div>
+
+                    <h3>${e(plane.name)}</h3>
+
+                    <p>${e(plane.model)}</p>
+
+                    <div class="details">
+
+                        ${detail(
+                            "Standort",
+                            plane.location ||
+                            (
+                                plane.status === "ordered"
+                                    ? "Noch nicht ausgeliefert"
+                                    : "Unterwegs"
+                            )
+                        )}
+
+                        ${detail(
+                            "Flugstunden",
+                            number(
+                                Math.round(plane.flightHours || 0)
+                            ) + " h"
+                        )}
+
+                        ${detail(
+                            "Gesamtstrecke",
+                            number(plane.totalDistance) + " km"
+                        )}
+
+                        ${detail(
+                            "Anschaffungswert",
+                            money(plane.purchasePrice)
+                        )}
+
+                        ${plane.deliveryAt
+
+                            ? detail(
+                                "Auslieferung",
+                                date(plane.deliveryAt)
+                            )
+
+                            : ""}
+
+                    </div>
+
+                    <div class="tag">Flight Schedule</div>
+
+                    ${calendar.length
+
+                        ? calendar.map(item => `
+
+                            <div class="activity-row">
+
+                                <span>
+                                    ${e(item.departureAirport)}
+                                    →
+                                    ${e(item.destinationAirport)}
+                                </span>
+
+                                <span class="activity-date">
+                                    ${date(item.travelStart)}
+                                    –
+                                    ${date(item.travelEnd)}
+                                </span>
+
+                            </div>
+
+                        `).join("")
+
+                        : `<p style="margin-top:15px">
+                            Keine bevorstehenden Reisen.
+                           </p>`}
+
+                    ${plane.status !== "ordered" ? `
+
+                        <div class="actions">
+
+                            ${action(
+                                "Wartung planen",
+                                "maintenance",
+                                plane.id
+                            )}
+
+                        </div>
+
+                    ` : ""}
+
+                </article>
+
+            `;
+
+        }).join("");
+
+        const select = $("purchaseModel");
+
+        if (!select.options.length) {
+
+            select.innerHTML = AltitudeDatabase
+                .getPurchasableModels()
+                .map(model => `
+
+                    <option value="${e(model.id)}">
+                        ${e(model.name)}
+                    </option>
+
+                `).join("");
+
+        }
+
+        renderPurchasePrice();
+
+    }
+
+    function renderPurchasePrice() {
+
+        const model = AltitudeDatabase.getModel(
+            $("purchaseModel").value
+        );
+
+        const quantity = Number(
+            $("purchaseQuantity").value
+        );
+
+        $("purchasePrice").textContent = model
+
+            ? money(model.purchasePrice * quantity)
+
+            : "Kein Modell verfügbar";
+
+    }
+
+    /* MEMBERSHIP MANAGEMENT */
+
+    function candidateCard(candidate) {
+
+        return `
+
+            <article class="card">
+
+                <div class="card-top">
+
+                    <span class="tag"
+                          style="color:${tierColors[candidate.level]}">
+                        ${e(candidate.membership)}
+                    </span>
+
+                    <span class="tag">
+                        ${e(statusNames[candidate.status] || candidate.status)}
+                    </span>
+
+                </div>
+
+                <h3>${e(candidate.name)}</h3>
+
+                <p>${e(candidate.recommendation)}</p>
+
+                <div class="details">
+
+                    ${detail("Herkunft",candidate.country)}
+
+                    ${detail("Branche",candidate.industry)}
+
+                    ${detail(
+                        "Geschätztes Vermögen",
+                        money(candidate.estimatedWealth)
+                    )}
+
+                    ${detail(
+                        "Interne Bewertung",
+                        candidate.suitability + " %"
+                    )}
+
+                    ${detail(
+                        "Aktuelle Mitgliedschaft",
+                        candidate.currentMembership ||
+                        "Extern"
+                    )}
+
+                    ${detail(
+                        "Jahresbeitrag",
+                        money(candidate.annualFee)
+                    )}
+
+                </div>
+
+                ${candidate.responseAt ? `
+
+                    <p>
+                        Erwartete Antwort:
+                        ${date(candidate.responseAt)}
+                    </p>
+
+                ` : ""}
+
+                ${["pending","watchlist"]
+                    .includes(candidate.status) ? `
+
+                    <div class="actions">
+
+                        ${action(
+                            "Persönlich einladen",
+                            "invite",
+                            candidate.reference,
+                            "primary"
+                        )}
+
+                        ${action(
+                            "Beobachten",
+                            "watch",
+                            candidate.reference
+                        )}
+
+                        ${action(
+                            "Ablehnen",
+                            "reject-candidate",
+                            candidate.reference,
+                            "danger"
+                        )}
+
+                    </div>
+
+                ` : ""}
+
+            </article>
+
+        `;
+
+    }
+
+    function renderMembers(data) {
+
+        $("membershipGrid").innerHTML =
+            data.membership.tiers
+                .filter(tier => tier.level !== 5)
+                .map(tier => `
+
+                    <div class="card">
+
+                        <div class="tag"
+                             style="color:${tierColors[tier.level]}">
+                            ${e(tier.name)}
+                        </div>
+
+                        <div class="member-number">
+                            ${number(tier.members)}
+                            /
+                            ${number(tier.limit)}
+                        </div>
+
+                        <div class="progress-track">
+                            <div class="progress-fill"
+                                 style="width:${Math.min(100,tier.members/tier.limit*100)}%;background:${tierColors[tier.level]}">
+                            </div>
+                        </div>
+
+                        <p>
+                            ${money(tier.annualRevenue)}
+                            Jahresbeiträge
+                        </p>
+
+                        <p>
+                            ${number(tier.available)}
+                            freie Plätze
+                        </p>
+
+                    </div>
+
+                `).join("");
+
+        const candidates = AltitudeMembers
+            .getCandidates()
+            .filter(candidate =>
+
+                candidate.level !== 5 &&
+
+                ["pending","invited","watchlist"]
+                    .includes(candidate.status)
+
+            );
+
+        $("candidateList").innerHTML = candidates.length
+
+            ? candidates.map(candidateCard).join("")
+
+            : empty("Derzeit keine neuen Kandidaten.");
+
+    }
+
+    /* FINANCIAL AFFAIRS */
+
+    function renderFinance(data) {
+
+        const f = data.finances;
+
+        const values = [
+
+            ["Verfügbares Kapital",f.balance],
+
+            ["Gesamtvermögen",f.totalAssets],
+
+            ["Flottenwert",f.fleetValue],
+
+            ["Investitionswert",f.investmentValue],
+
+            ["Gesamteinnahmen",f.income],
+
+            ["Gesamtausgaben",f.expenses],
+
+            ["Jährliche Mitgliedsbeiträge",f.annualMembershipRevenue],
+
+            ["Flugeinnahmen",f.flightIncome],
+
+            ["Cashflow",f.cashFlow],
+
+            ["Verbindlichkeiten",f.liabilities]
+
+        ];
+
+        $("financeGrid").innerHTML = values.map(
+            ([label,value]) => `
+
+                <div class="card">
+
+                    <div class="stat-label">
+                        ${e(label)}
+                    </div>
+
+                    <div class="finance-value">
+                        ${money(value)}
+                    </div>
+
+                </div>
+
+            `
+        ).join("");
+
+        const transactions = AltitudeDatabase
+            .getTransactions()
+            .slice()
+            .sort((a,b) =>
+
+                Date.parse(b.createdAt) -
+                Date.parse(a.createdAt)
+
+            )
+            .slice(0,60);
+
+        $("transactions").innerHTML = transactions.length
+
+            ? transactions.map(item => `
+
+                <div class="activity-row">
+
+                    <div>
+                        ${e(item.description)}
+                        <div class="activity-date">
+                            ${date(item.createdAt)}
+                        </div>
+                    </div>
+
+                    <span style="color:${item.type === "income" ? "#83bca3" : "#c78d85"};white-space:nowrap">
+
+                        ${item.type === "income" ? "+" : "−"}
+
+                        ${money(item.amount)}
+
+                    </span>
+
+                </div>
+
+            `).join("")
+
+            : empty("Noch keine Transaktionen.");
+
+    }
+
+    /* EXECUTIVE AFFAIRS */
+
+    function renderExecutive(data) {
+
+        $("decisionList").innerHTML =
+            data.pendingDecisions.length
+
+                ? data.pendingDecisions.map(decision => `
+
+                    <article class="card">
+
+                        <div class="card-top">
+
+                            <span class="tag">
+                                ${e(decision.category)}
+                            </span>
+
+                            <span class="tag">
+                                ${decision.important
+                                    ? "CEO-Entscheidung"
+                                    : "Geschäftsangebot"}
+                            </span>
+
+                        </div>
+
+                        <h3>${e(decision.title)}</h3>
+
+                        <p>${e(decision.description)}</p>
+
+                        <div class="price">
+                            ${money(decision.cost)}
+                        </div>
+
+                        <div class="details">
+
+                            ${detail(
+                                "Jährliche Einnahmen",
+                                money(decision.annualRevenue)
+                            )}
+
+                            ${detail(
+                                "Jährliche Kosten",
+                                money(decision.annualCost)
+                            )}
+
+                            ${detail(
+                                "Reputation",
+                                "+" + decision.reputation
+                            )}
+
+                            ${detail(
+                                "Exklusivität",
+                                "+" + decision.exclusivity
+                            )}
+
+                        </div>
+
+                        <div class="actions">
+
+                            ${action(
+                                "Genehmigen",
+                                "approve-decision",
+                                decision.reference,
+                                "primary"
+                            )}
+
+                            ${!decision.negotiated &&
+                                ["investment","partnership"]
+                                    .includes(decision.category)
+
+                                ? action(
+                                    "Verhandeln",
+                                    "negotiate",
+                                    decision.reference
+                                )
+
+                                : ""}
+
+                            ${action(
+                                "Zurückstellen",
+                                "defer",
+                                decision.reference
+                            )}
+
+                            ${action(
+                                "Ablehnen",
+                                "reject-decision",
+                                decision.reference,
+                                "danger"
+                            )}
+
+                        </div>
+
+                    </article>
+
+                `).join("")
+
+                : empty("Keine ausstehenden Geschäftsentscheidungen.");
+
+        const investments = [
+
+            ...data.executive.investments,
+
+            ...data.executive.partnerships
+
+        ];
+
+        $("investmentList").innerHTML = investments.length
+
+            ? investments.map(asset => `
+
+                <div class="card">
+
+                    <div class="tag">
+                        ${e(asset.location)}
+                    </div>
+
+                    <h3>${e(asset.name)}</h3>
+
+                    <div class="details">
+
+                        ${detail(
+                            "Investiertes Kapital",
+                            money(asset.acquisitionCost)
+                        )}
+
+                        ${detail(
+                            "Jahresüberschuss",
+                            money(
+                                asset.annualRevenue -
+                                asset.annualCost
+                            )
+                        )}
+
+                    </div>
+
+                </div>
+
+            `).join("")
+
+            : empty("Noch keine strategischen Beteiligungen.");
+
+    }
+
+    /* MARKET CONTROL */
+
+    function renderMarket(data) {
+
+        const s = data.simulation;
+
+        $("toggleSimulation").textContent =
+            s.enabled
+                ? "Auftragsgenerator pausieren"
+                : "Auftragsgenerator aktivieren";
+
+        $("nextRequest").textContent =
+
+            !s.enabled || data.clock.paused
+
+                ? "Pausiert"
+
+                : s.secondsUntilNextRequest + " Sek.";
+
+    }
+
+    /* CLASSIFIED OPERATIONS */
+
+    function renderClassified(data) {
+
+        const tier = data.membership.tiers
+            .find(item => item.level === 5);
+
+        if (tier) {
+
+            $("aetherOverview").innerHTML = `
+
+                <div class="member-number"
+                     style="color:#83bca3">
+
+                    ${tier.members} / ${tier.limit}
+
+                </div>
+
+                <div class="progress-track">
+                    <div class="progress-fill"
+                         style="background:#83bca3;width:${tier.members/tier.limit*100}%">
+                    </div>
+                </div>
+
+                <div class="details">
+
+                    ${detail(
+                        "Jahresbeitrag",
+                        money(tier.fee)
+                    )}
+
+                    ${detail(
+                        "Verfügbare Plätze",
+                        AltitudeMembers.getCapacity(5).available
+                    )}
+
+                </div>
+
+            `;
+
+        }
+
+        const candidates = AltitudeMembers
+            .getCandidates()
+            .filter(candidate =>
+
+                candidate.level === 5 &&
+
+                ["pending","invited","watchlist"]
+                    .includes(candidate.status)
+
+            );
+
+        $("aetherCandidates").innerHTML =
+
+            candidates.length
+
+                ? candidates.map(candidateCard).join("")
+
+                : empty("Keine vertraulichen Kandidaten.");
+
+        const requests = AltitudeDatabase
+            .getPendingRequests()
+            .filter(request => request.level === 5);
+
+        $("aetherRequests").innerHTML = requests.length
+
+            ? requests.map(reservationCard).join("")
+
+            : empty("Keine vertraulichen Reiseanfragen.");
+
+    }
+
+    /* CENTRAL RENDERING */
+
+    function render(force = false) {
+
+        if (!window.AltitudeEngine) return;
+
+        const data = AltitudeEngine.getOverview();
+
+        if (!data.initialized) return;
+
+        $("systemStatus").textContent = data.error
+
+            ? "Systemprüfung erforderlich"
+
+            : "Corporate Systems Online";
+
+        $("capital").textContent =
+            money(data.finances.balance);
+
+        $("requestCount").textContent =
+            number(data.pendingRequests.length);
+
+        $("fleetCount").textContent =
+            number(data.fleet.totalAircraft);
+
+        $("memberCount").textContent =
+            number(data.membership.totalMembers);
+
+        $("navRequests").textContent =
+            data.pendingRequests.length || "";
+
+        $("navDecisions").textContent =
+            data.pendingDecisions.length || "";
+
+        $("clockDate").textContent =
+            AltitudeClock.formatDate("de");
+
+        $("clockTime").textContent =
+            AltitudeClock.formatTime("de") + " UTC";
+
+        document.querySelectorAll("[data-speed]")
+            .forEach(button => {
+
+                button.classList.toggle(
+                    "selected",
+                    button.dataset.speed === data.clock.speed
+                );
+
+            });
+
+        if (data.clock.pendingDecision) {
+
+            showNotice(
+                "Eine wichtige CEO-Entscheidung steht aus. " +
+                "Die Unternehmenszeit wurde angehalten."
+            );
+
+        } else if (data.error) {
+
+            showNotice(
+                "Systemmeldung: " + data.error
+            );
+
+        } else {
+
+            $("notice").hidden = true;
+
+        }
+
+        if (activePanel === "market") {
+
+            renderMarket(data);
+
+        }
+
+        if (busy && !force) return;
+
+        const focused = document.activeElement;
+
+        if (
+            !force &&
+            focused &&
+            ["INPUT","SELECT","TEXTAREA"]
+                .includes(focused.tagName)
+        ) {
+            return;
+        }
+
+        if (
+            !force &&
+            (!dirty || Date.now() - lastRender < 3000)
+        ) {
+            return;
+        }
+
+        lastRender = Date.now();
+        dirty = false;
+
+        switch (activePanel) {
+
+            case "dashboard":
+                renderDashboard(data);
+                break;
+
+            case "reservations":
+                renderReservations();
+                break;
+
+            case "fleet":
+                renderFleet();
+                break;
+
+            case "members":
+                renderMembers(data);
+                break;
+
+            case "finance":
+                renderFinance(data);
+                break;
+
+            case "executive":
+                renderExecutive(data);
+                break;
+
+            case "classified":
+                renderClassified(data);
+                break;
+
+        }
+
+    }
+
+    /* EXECUTIVE ACTIONS */
+
+    async function perform(callback) {
+
+        if (busy) return;
+
+        busy = true;
+
+        try {
+
+            if (!AltitudeDirector.isLoggedIn()) {
+
+                location.replace("director-access.html");
+
+                return;
+
+            }
+
+            await callback();
+
+            dirty = true;
+
+            render(true);
+
+        } catch (error) {
+
+            toast(
+                "EXECUTIVE NOTICE",
+                error.message
+            );
+
+        } finally {
+
+            busy = false;
+
+        }
+
+    }
+
+    document.addEventListener("click", event => {
+
+        const button = event.target.closest("button");
+
+        if (!button) return;
+
+        if (button.dataset.panel) {
+
+            showPanel(button.dataset.panel);
+
+            return;
+
+        }
+
+        if (button.dataset.filter) {
+
+            reservationFilter = button.dataset.filter;
+
+            document.querySelectorAll("[data-filter]")
+                .forEach(item => {
+
+                    item.classList.toggle(
+                        "selected",
+                        item === button
+                    );
+
+                });
+
+            render(true);
+
+            return;
+
+        }
+
+        if (button.dataset.speed) {
+
+            perform(() =>
+
+                AltitudeEngine.setSpeed(
+                    button.dataset.speed
+                )
+
+            );
+
+            return;
+
+        }
+
+        if (button.dataset.jump) {
+
+            const days = Number(button.dataset.jump);
+
+            if (
+                days >= 30 &&
+                !confirm(
+                    days + " Unternehmenstage überspringen?"
+                )
+            ) {
+                return;
+            }
+
+            perform(() =>
+                AltitudeEngine.jumpDays(days)
+            );
+
+            return;
+
+        }
+
+        const command = button.dataset.command;
+        const reference = button.dataset.reference;
+
+        if (!command) return;
+
+        perform(async () => {
+
+            switch (command) {
+
+                case "confirm": {
+
+                    const select = Array.from(
+                        document.querySelectorAll(
+                            "[data-aircraft-select]"
+                        )
+                    ).find(item =>
+                        item.dataset.aircraftSelect === reference
+                    );
+
+                    if (!select?.value) {
+
+                        throw new Error(
+                            "Bitte ein Flugzeug auswählen."
+                        );
+
+                    }
+
+                    AltitudeOperations.confirmRequest(
+                        reference,
+                        select.value
+                    );
+
+                    toast(
+                        "RESERVATION CONFIRMED",
+                        "Die Reise wurde bestätigt."
+                    );
+
+                    break;
+
+                }
+
+                case "reject-request":
+
+                    if (confirm("Anfrage ablehnen?")) {
+
+                        AltitudeOperations.rejectRequest(
+                            reference,
+                            "Executive decision"
+                        );
+
+                    }
+
+                    break;
+
+                case "service-complete":
+
+                    AltitudeDatabase.updateRequest(
+                        reference,
+                        {
+                            status: "completed",
+                            completedAt:
+                                AltitudeDatabase.iso()
+                        }
+                    );
+
+                    break;
+
+                case "maintenance": {
+
+                    const start = prompt(
+                        "Wartungsbeginn (JJJJ-MM-TT)",
+                        new Date(
+                            AltitudeClock.now() + 86400000
+                        ).toISOString().slice(0,10)
+                    );
+
+                    if (!start) break;
+
+                    const duration = prompt(
+                        "Wartungsdauer in Tagen",
+                        "2"
+                    );
+
+                    if (!duration) break;
+
+                    AltitudeOperations.scheduleMaintenance(
+                        reference,
+                        start + "T08:00:00Z",
+                        Number(duration)
+                    );
+
+                    break;
+
+                }
+
+                case "invite":
+
+                    AltitudeMembers.invite(reference);
+
+                    toast(
+                        "PRIVATE INVITATION",
+                        "Die persönliche Einladung wurde simuliert."
+                    );
+
+                    break;
+
+                case "watch":
+
+                    AltitudeMembers.watch(reference);
+
+                    break;
+
+                case "reject-candidate":
+
+                    if (confirm("Kandidaten ablehnen?")) {
+
+                        AltitudeMembers.reject(reference);
+
+                    }
+
+                    break;
+
+                case "approve-decision":
+
+                    if (confirm("Geschäftsangebot genehmigen?")) {
+
+                        AltitudeExecutive.approve(reference);
+
+                    }
+
+                    break;
+
+                case "reject-decision":
+
+                    if (confirm("Geschäftsangebot ablehnen?")) {
+
+                        AltitudeExecutive.reject(reference);
+
+                    }
+
+                    break;
+
+                case "defer":
+
+                    AltitudeExecutive.defer(reference);
+
+                    break;
+
+                case "negotiate": {
+
+                    const decision = AltitudeDatabase
+                        .getDecisions()
+                        .find(item =>
+                            item.reference === reference
+                        );
+
+                    const offer = prompt(
+                        "Ihr Gegenangebot in Euro",
+                        String(
+                            Math.round(decision.cost * 0.85)
+                        )
+                    );
+
+                    if (!offer) break;
+
+                    const result =
+                        AltitudeExecutive.negotiate(
+                            reference,
+                            Number(offer)
+                        );
+
+                    toast(
+                        "NEGOTIATION",
+                        result.accepted
+
+                            ? "Ihr Gegenangebot wurde akzeptiert."
+
+                            : "Ihr Gegenangebot wurde abgelehnt."
+                    );
+
+                    break;
+
+                }
+
+            }
+
+        });
+
+    });
+
+    $("purchaseModel").addEventListener(
+        "change",
+        renderPurchasePrice
+    );
+
+    $("purchaseQuantity").addEventListener(
+        "input",
+        renderPurchasePrice
+    );
+
+    $("purchaseAircraft").addEventListener(
+        "click",
+        () => perform(() => {
+
+            const model = $("purchaseModel").value;
+
+            const quantity = Number(
+                $("purchaseQuantity").value
+            );
+
+            if (!confirm("Flugzeugbestellung bestätigen?")) {
+                return;
+            }
+
+            AltitudeDatabase.purchaseAircraft(
+                model,
+                quantity
+            );
+
+            toast(
+                "AIRCRAFT ACQUISITION",
+                "Die Flugzeugbestellung wurde erfasst."
+            );
+
+        })
+    );
+
+    $("toggleSimulation").addEventListener(
+        "click",
+        () => perform(() => {
+
+            const settings =
+                AltitudeDatabase.getSimulation();
+
+            AltitudeSimulation.setEnabled(
+                !settings.enabled
+            );
+
+        })
+    );
+
+    $("generateRequest").addEventListener(
+        "click",
+        () => perform(() => {
+
+            AltitudeSimulation.generateRequest();
+
+        })
+    );
+
+    $("demand").addEventListener("input", () => {
+
+        $("demandValue").textContent =
+
+            Math.round(
+                Number($("demand").value) * 100
+            ) + " %";
+
+    });
+
+    $("saveDemand").addEventListener(
+        "click",
+        () => perform(() => {
+
+            AltitudeSimulation.setDemand(
+                Number($("demand").value)
+            );
+
+        })
+    );
+
+    $("logout").addEventListener("click", () => {
+
+        window.AltitudeEngine?.stop();
+
+        AltitudeDirector.logout();
+
+        location.replace("director-access.html");
+
+    });
+
+    /* LIVE NOTIFICATIONS */
+
+    document.addEventListener(
+        "altitude:newrequest",
+        event => {
+
+            if (!AltitudeDirector.isLoggedIn()) return;
+
+            const request = event.detail;
+
+            dirty = true;
+
+            toast(
+
+                request.level === 5
+                    ? "AETHER · CLASSIFIED"
+                    : "PRIVATE RESERVATION",
+
+                request.membership + " · " +
+                request.departure + " → " +
+                request.destination,
+
+                request.level === 5
+                    ? "classified"
+                    : "reservations"
+
+            );
+
+        }
+    );
+
+    document.addEventListener(
+        "altitude:newcandidate",
+        event => {
+
+            if (!AltitudeDirector.isLoggedIn()) return;
+
+            const candidate = event.detail;
+
+            dirty = true;
+
+            toast(
+
+                "THE INVITATION OFFICE",
+
+                "Neuer " +
+                candidate.membership +
+                " Kandidat.",
+
+                candidate.level === 5
+                    ? "classified"
+                    : "members"
+
+            );
+
+        }
+    );
+
+    document.addEventListener(
+        "altitude:executivedecision",
+        event => {
+
+            if (!AltitudeDirector.isLoggedIn()) return;
+
+            dirty = true;
+
+            toast(
+                "EXECUTIVE AFFAIRS",
+                event.detail.title,
+                "executive"
+            );
+
+        }
+    );
+
+    document.addEventListener(
+        "altitude:databasechange",
+        () => {
+            dirty = true;
+        }
+    );
+
+    document.addEventListener(
+        "altitude:membershipchange",
+        () => {
+            dirty = true;
+        }
+    );
+
+    document.addEventListener(
+        "altitude:executivechange",
+        () => {
+            dirty = true;
+        }
+    );
+
+    document.addEventListener(
+        "altitude:engine",
+        event => {
+
+            const type = event.detail.type;
+
+            if (type === "ready") {
+
+                const settings =
+                    AltitudeDatabase.getSimulation();
+
+                $("demand").value = settings.demand;
+
+                $("demandValue").textContent =
+
+                    Math.round(settings.demand * 100) +
+                    " %";
+
+                render(true);
+
+            } else if (type === "error") {
+
+                $("systemStatus").textContent =
+                    "Systemfehler";
+
+                showNotice(
+                    event.detail.message
+                );
+
+            } else if (type === "offline-recovery") {
+
+                toast(
+                    "OFFLINE PROTECTION",
+                    "Geschützte Unternehmenszeit verarbeitet."
+                );
+
+            } else {
+
+                render();
+
+            }
+
+        }
+    );
+
+    setInterval(() => {
+
+        if (!AltitudeDirector.isLoggedIn()) {
+
+            location.replace("director-access.html");
+
+            return;
+
+        }
+
+        render();
+
+    }, 1000);
+
+})();
+
+</script>
+
+<script src="engine.js?v=20261203"></script>
+
+</body>
+</html>
