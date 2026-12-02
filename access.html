@@ -1,0 +1,1058 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+
+<title>Private Access | ALTITUDE SOCIETY</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<script src="auth.js"></script>
+
+<style>
+
+:root {
+    --gold: #c4ae85;
+    --ivory: #e7e1d7;
+    --muted: #8d8c83;
+    --background: #10110f;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--background);
+    color: var(--ivory);
+    font-family: Manrope, sans-serif;
+    min-height: 100svh;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button, input {
+    font: inherit;
+    -webkit-tap-highlight-color: transparent;
+}
+
+button {
+    cursor: pointer;
+}
+
+/* NAVIGATION */
+
+header {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 35px 5%;
+}
+
+.logo {
+    font-family: "Cormorant Garamond", serif;
+    font-size: 32px;
+    letter-spacing: 8px;
+    text-align: center;
+}
+
+.logo span {
+    display: block;
+    font-family: Manrope, sans-serif;
+    font-size: 8px;
+    letter-spacing: 7px;
+    margin-top: 5px;
+}
+
+.languages {
+    display: flex;
+    gap: 15px;
+}
+
+.languages button {
+    background: none;
+    border: none;
+    color: var(--muted);
+    font-size: 10px;
+    padding: 6px 0;
+}
+
+.languages button.active {
+    color: var(--gold);
+    border-bottom: 1px solid var(--gold);
+}
+
+/* ZWEIGETEILTER EINGANG */
+
+.entrance {
+    min-height: 100svh;
+    display: grid;
+    grid-template-columns: 1.15fr .85fr;
+}
+
+.visual {
+    position: relative;
+    min-height: 100%;
+    overflow: hidden;
+    display: flex;
+    align-items: flex-end;
+    padding: 70px 9%;
+    background: #171a16;
+}
+
+.visual img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 70% center;
+}
+
+.visual::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        0deg,
+        #080907ee,
+        #08090722 65%,
+        #08090766
+    );
+}
+
+.visual-content {
+    position: relative;
+    z-index: 2;
+}
+
+.eyebrow {
+    color: var(--gold);
+    font-size: 10px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+}
+
+.visual h1 {
+    font-family: "Cormorant Garamond", serif;
+    font-size: clamp(55px, 6vw, 100px);
+    font-weight: 300;
+    line-height: .95;
+    margin: 25px 0;
+}
+
+.visual p {
+    color: #b4ada1;
+    font-size: 12px;
+    line-height: 2;
+    max-width: 380px;
+}
+
+/* ANMELDUNG */
+
+.access {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 150px 12% 90px;
+    background: radial-gradient(
+        ellipse at 50% 30%,
+        #22231d,
+        #10110f 70%
+    );
+}
+
+.panel {
+    width: 100%;
+    max-width: 420px;
+    animation: entrance 1.5s both;
+}
+
+@keyframes entrance {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.emblem {
+    font-family: "Cormorant Garamond", serif;
+    color: var(--gold);
+    font-size: 52px;
+    letter-spacing: -10px;
+    margin-bottom: 35px;
+    padding-right: 10px;
+}
+
+.panel h2 {
+    font-family: "Cormorant Garamond", serif;
+    font-size: clamp(42px, 4vw, 65px);
+    font-weight: 300;
+    line-height: 1;
+    margin: 20px 0;
+}
+
+.description {
+    font-size: 12px;
+    color: #aaa99f;
+    line-height: 1.9;
+    margin-bottom: 45px;
+}
+
+.field {
+    margin-bottom: 30px;
+}
+
+.field label {
+    display: block;
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: var(--gold);
+    margin-bottom: 14px;
+}
+
+.field input {
+    width: 100%;
+    border: none;
+    border-bottom: 1px solid #ffffff30;
+    border-radius: 0;
+    background: transparent;
+    color: var(--ivory);
+    font-size: 16px;
+    padding: 12px 0 16px;
+    outline: none;
+    transition: border-color .3s;
+}
+
+.field input:focus {
+    border-color: var(--gold);
+}
+
+.field input::placeholder {
+    color: #65665e;
+}
+
+#cardNumber {
+    letter-spacing: 5px;
+}
+
+.password-wrapper {
+    position: relative;
+}
+
+.password-wrapper input {
+    padding-right: 40px;
+}
+
+.password-toggle {
+    position: absolute;
+    right: 0;
+    top: 8px;
+    background: none;
+    border: none;
+    color: var(--muted);
+    padding: 8px;
+}
+
+.password-toggle svg {
+    width: 19px;
+    height: 19px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.2;
+}
+
+.submit {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    width: 100%;
+    background: transparent;
+    color: var(--gold);
+    border: 1px solid #c4ae8566;
+    padding: 20px;
+    margin-top: 40px;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-align: left;
+    transition: background .4s, color .4s;
+}
+
+.submit:hover {
+    background: var(--gold);
+    color: #10110f;
+}
+
+.submit:disabled {
+    opacity: .4;
+    cursor: not-allowed;
+}
+
+.submit svg {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.2;
+}
+
+.error {
+    color: #d3a29a;
+    font-size: 11px;
+    line-height: 1.8;
+    margin-top: 20px;
+}
+
+.private-notice {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    color: #74766c;
+    font-size: 8px;
+    letter-spacing: 2px;
+    margin-top: 35px;
+}
+
+.private-notice svg {
+    width: 13px;
+    height: 13px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 1.2;
+}
+
+.footer {
+    position: absolute;
+    bottom: 30px;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    color: #65665e;
+    font-size: 8px;
+    letter-spacing: 2px;
+}
+
+/* INDIVIDUELLE ENTHÜLLUNG */
+
+.reveal {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: #000;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 8%;
+    text-align: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .8s, visibility .8s;
+    --member-color: #c4ae85;
+    --member-bg: #10110f;
+    overflow: hidden;
+}
+
+.reveal.visible {
+    opacity: 1;
+    visibility: visible;
+}
+
+.reveal::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+        ellipse at center,
+        var(--member-bg),
+        #000 75%
+    );
+    opacity: 0;
+}
+
+.reveal.visible::before {
+    animation: atmosphere 4s forwards;
+}
+
+@keyframes atmosphere {
+    to {
+        opacity: 1;
+    }
+}
+
+.reveal-content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 850px;
+}
+
+.reveal-symbol {
+    font-family: "Cormorant Garamond", serif;
+    font-size: 70px;
+    letter-spacing: -13px;
+    padding-right: 13px;
+    color: var(--member-color);
+    opacity: 0;
+}
+
+.reveal.visible .reveal-symbol {
+    animation: appear 2s .3s both;
+}
+
+.reveal-label {
+    color: var(--member-color);
+    font-size: 9px;
+    letter-spacing: 5px;
+    margin-top: 40px;
+    opacity: 0;
+}
+
+.reveal.visible .reveal-label {
+    animation: appear 2s 1s both;
+}
+
+.reveal-name {
+    font-family: "Cormorant Garamond", serif;
+    font-size: clamp(45px, 10vw, 130px);
+    font-weight: 300;
+    letter-spacing: .12em;
+    color: var(--member-color);
+    margin: 20px 0;
+    opacity: 0;
+}
+
+.reveal.visible .reveal-name {
+    animation: appear 2.5s 1.5s both;
+}
+
+.reveal-line {
+    width: 0;
+    height: 1px;
+    background: var(--member-color);
+    margin: 30px auto;
+    opacity: .5;
+}
+
+.reveal.visible .reveal-line {
+    animation: expand 2s 2s both;
+}
+
+@keyframes expand {
+    to {
+        width: 100px;
+    }
+}
+
+.reveal-greeting {
+    font-family: "Cormorant Garamond", serif;
+    font-size: clamp(25px, 4vw, 48px);
+    font-weight: 300;
+    color: var(--ivory);
+    opacity: 0;
+}
+
+.reveal.visible .reveal-greeting {
+    animation: appear 2s 2.5s both;
+}
+
+.reveal-office {
+    margin-top: 25px;
+    color: var(--member-color);
+    font-size: 9px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    opacity: 0;
+}
+
+.reveal.visible .reveal-office {
+    animation: appear 2s 3s both;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        filter: blur(8px);
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        filter: blur(0);
+        transform: translateY(0);
+    }
+}
+
+.reveal-progress {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    height: 2px;
+    background: var(--member-color);
+    width: 0;
+}
+
+.reveal.visible .reveal-progress {
+    animation: progress 6s linear forwards;
+}
+
+@keyframes progress {
+    to {
+        width: 100%;
+    }
+}
+
+.continue {
+    position: absolute;
+    bottom: 35px;
+    right: 5%;
+    background: none;
+    border: none;
+    color: var(--member-color);
+    font-size: 9px;
+    letter-spacing: 2px;
+    padding: 15px;
+}
+
+/* IPAD UND SMARTPHONE */
+
+@media (orientation: portrait), (max-width: 800px) {
+
+    .entrance {
+        grid-template-columns: 1fr;
+    }
+
+    .visual {
+        min-height: 42svh;
+        padding: 130px 7% 35px;
+    }
+
+    .visual h1 {
+        font-size: clamp(45px, 9vw, 80px);
+    }
+
+    .access {
+        padding: 65px 9% 100px;
+    }
+
+    .panel {
+        max-width: 500px;
+    }
+}
+
+@media (max-width: 550px) {
+
+    header {
+        padding: 25px 6%;
+    }
+
+    .logo {
+        font-size: 23px;
+        letter-spacing: 5px;
+    }
+
+    .logo span {
+        font-size: 7px;
+        letter-spacing: 4px;
+    }
+
+    .eyebrow {
+        font-size: 9px;
+        letter-spacing: 3px;
+    }
+
+    .reveal-name {
+        letter-spacing: .06em;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    *, *::before, *::after {
+        animation-duration: .01s !important;
+        animation-delay: 0s !important;
+        transition-duration: .01s !important;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+    <a href="index.html" class="logo">
+        ALTITUDE
+        <span>SOCIETY</span>
+    </a>
+
+    <div class="languages">
+        <button data-lang="de">DE</button>
+        <button data-lang="en">EN</button>
+    </div>
+
+</header>
+
+<main class="entrance">
+
+    <section class="visual">
+
+        <img
+            src="660E175B-26EB-4614-BEFD-96A3A00F3847.png"
+            alt="ALTITUDE Private Aviation">
+
+        <div class="visual-content">
+
+            <div class="eyebrow">
+                RESERVED FOR MEMBERS
+            </div>
+
+            <h1 data-copy="visualTitle">
+                Eine Welt nur für Sie.
+            </h1>
+
+            <p data-copy="visualText">
+                Außergewöhnliche Reisen beginnen
+                dort, wo gewöhnliche Möglichkeiten enden.
+            </p>
+
+        </div>
+
+    </section>
+
+    <section class="access">
+
+        <div class="panel">
+
+            <div class="emblem">AS</div>
+
+            <div class="eyebrow">
+                PRIVATE ACCESS
+            </div>
+
+            <h2>Private Concierge.</h2>
+
+            <p class="description" data-copy="description">
+                Dieser Bereich ist ausschließlich
+                den Mitgliedern unserer Gesellschaft vorbehalten.
+                Bitte identifizieren Sie sich.
+            </p>
+
+            <form id="loginForm">
+
+                <div class="field">
+
+                    <label for="cardNumber" data-copy="number">
+                        MITGLIEDSKARTENNUMMER
+                    </label>
+
+                    <input
+                        id="cardNumber"
+                        type="text"
+                        inputmode="numeric"
+                        maxlength="10"
+                        pattern="[0-9]{10}"
+                        autocomplete="off"
+                        placeholder="0000000000"
+                        required>
+
+                </div>
+
+                <div class="field">
+
+                    <label for="password" data-copy="password">
+                        PERSÖNLICHES PASSWORT
+                    </label>
+
+                    <div class="password-wrapper">
+
+                        <input
+                            id="password"
+                            type="password"
+                            autocomplete="off"
+                            placeholder="••••••••"
+                            required>
+
+                        <button
+                            type="button"
+                            class="password-toggle"
+                            id="togglePassword"
+                            aria-label="Passwort anzeigen">
+
+                            <svg viewBox="0 0 24 24">
+                                <path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z"/>
+                                <circle cx="12" cy="12" r="3"/>
+                            </svg>
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <button class="submit" id="submit">
+
+                    <span data-copy="submit">
+                        ZUGANG ZUR GESELLSCHAFT
+                    </span>
+
+                    <svg viewBox="0 0 24 24">
+                        <path d="M4 12h15M12 5l7 7-7 7"/>
+                    </svg>
+
+                </button>
+
+                <p class="error"
+                   id="error"
+                   role="alert"
+                   hidden></p>
+
+            </form>
+
+            <div class="private-notice">
+
+                <svg viewBox="0 0 24 24">
+                    <rect x="5" y="10" width="14" height="11" rx="2"/>
+                    <path d="M8 10V6a4 4 0 0 1 8 0v4"/>
+                </svg>
+
+                STRICTLY PRIVATE
+
+            </div>
+
+        </div>
+
+        <div class="footer">
+            ALTITUDE SOCIETY © 2026
+        </div>
+
+    </section>
+
+</main>
+
+<!-- PERSÖNLICHE BEGRÜSSUNG -->
+
+<div class="reveal" id="reveal"
+     role="dialog"
+     aria-modal="true"
+     aria-label="Private Access"
+     aria-hidden="true">
+
+    <div class="reveal-content">
+
+        <div class="reveal-symbol" id="revealSymbol">
+            AS
+        </div>
+
+        <div class="reveal-label" id="revealLabel">
+            MEMBERSHIP RECOGNIZED
+        </div>
+
+        <div class="reveal-name" id="revealName"></div>
+
+        <div class="reveal-line"></div>
+
+        <div class="reveal-greeting" id="revealGreeting"></div>
+
+        <div class="reveal-office" id="revealOffice"></div>
+
+    </div>
+
+    <button class="continue"
+            id="continue"
+            data-copy="continue"
+            tabindex="-1">
+        WEITER
+    </button>
+
+    <div class="reveal-progress"></div>
+
+</div>
+
+<script>
+
+const copy = {
+
+    de: {
+        visualTitle: "Eine Welt nur für Sie.",
+        visualText: "Außergewöhnliche Reisen beginnen dort, wo gewöhnliche Möglichkeiten enden.",
+        description: "Dieser Bereich ist ausschließlich den Mitgliedern unserer Gesellschaft vorbehalten. Bitte identifizieren Sie sich.",
+        number: "MITGLIEDSKARTENNUMMER",
+        password: "PERSÖNLICHES PASSWORT",
+        submit: "ZUGANG ZUR GESELLSCHAFT",
+        continue: "WEITER",
+        recognized: "MITGLIEDSCHAFT ERKANNT",
+        confidential: "VERTRAULICHE IDENTITÄT BESTÄTIGT",
+        INVALID_NUMBER: "Bitte geben Sie Ihre zehnstellige Kartennummer ein.",
+        INVALID_LEVEL: "Diese Mitgliedskarte konnte nicht zugeordnet werden.",
+        PASSWORD_REQUIRED: "Bitte geben Sie Ihr persönliches Passwort ein.",
+        STORAGE_ERROR: "Die Sitzung konnte nicht erstellt werden.",
+        SYSTEM_ERROR: "Das Zugangssystem ist derzeit nicht verfügbar."
+    },
+
+    en: {
+        visualTitle: "A world reserved for you.",
+        visualText: "Extraordinary journeys begin where ordinary possibilities end.",
+        description: "This area is exclusively reserved for members of our Society. Please identify yourself.",
+        number: "MEMBERSHIP CARD NUMBER",
+        password: "PERSONAL PASSWORD",
+        submit: "ENTER THE SOCIETY",
+        continue: "CONTINUE",
+        recognized: "MEMBERSHIP RECOGNIZED",
+        confidential: "CONFIDENTIAL IDENTITY CONFIRMED",
+        INVALID_NUMBER: "Please enter your ten-digit membership card number.",
+        INVALID_LEVEL: "This membership card could not be recognized.",
+        PASSWORD_REQUIRED: "Please enter your personal password.",
+        STORAGE_ERROR: "Your session could not be created.",
+        SYSTEM_ERROR: "The access system is currently unavailable."
+    }
+
+};
+
+let language = "de";
+let errorCode = null;
+let timer = null;
+let destination = "concierge.html";
+
+try {
+    if (localStorage.getItem("altitude-language") === "en") {
+        language = "en";
+    }
+} catch (error) {}
+
+const numberInput = document.getElementById("cardNumber");
+const passwordInput = document.getElementById("password");
+const submit = document.getElementById("submit");
+const errorElement = document.getElementById("error");
+const reveal = document.getElementById("reveal");
+
+function renderLanguage() {
+
+    document.documentElement.lang = language;
+
+    document.querySelectorAll("[data-copy]").forEach(element => {
+
+        element.textContent =
+            copy[language][element.dataset.copy];
+
+    });
+
+    document.querySelectorAll("[data-lang]").forEach(button => {
+
+        const active = button.dataset.lang === language;
+
+        button.classList.toggle("active", active);
+
+        button.setAttribute("aria-pressed", active);
+
+    });
+
+    if (errorCode) {
+        errorElement.textContent = copy[language][errorCode];
+    }
+
+}
+
+document.querySelectorAll("[data-lang]").forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        language = button.dataset.lang;
+
+        try {
+            localStorage.setItem("altitude-language", language);
+        } catch (error) {}
+
+        renderLanguage();
+
+    });
+
+});
+
+function showError(code) {
+
+    errorCode = code;
+
+    errorElement.hidden = false;
+
+    errorElement.textContent =
+        copy[language][code] ||
+        copy[language].SYSTEM_ERROR;
+
+}
+
+function clearError() {
+
+    errorCode = null;
+
+    errorElement.hidden = true;
+
+}
+
+numberInput.addEventListener("input", () => {
+
+    numberInput.value =
+        numberInput.value.replace(/\D/g, "").slice(0, 10);
+
+    clearError();
+
+});
+
+passwordInput.addEventListener("input", clearError);
+
+document.getElementById("togglePassword")
+    .addEventListener("click", event => {
+
+        const visible = passwordInput.type === "text";
+
+        passwordInput.type = visible ? "password" : "text";
+
+        event.currentTarget.setAttribute(
+            "aria-pressed",
+            !visible
+        );
+
+        event.currentTarget.setAttribute(
+            "aria-label",
+            language === "de"
+                ? (visible ? "Passwort anzeigen" : "Passwort verbergen")
+                : (visible ? "Show password" : "Hide password")
+        );
+
+    });
+
+/* INDIVIDUELLE MITGLIEDSERKENNUNG */
+
+function welcome(member) {
+
+    reveal.style.setProperty(
+        "--member-color",
+        member.color
+    );
+
+    reveal.style.setProperty(
+        "--member-bg",
+        member.background
+    );
+
+    document.getElementById("revealSymbol").textContent =
+        member.level === 5 ? "∞" : "AS";
+
+    document.getElementById("revealLabel").textContent =
+        member.level === 5
+            ? copy[language].confidential
+            : copy[language].recognized;
+
+    document.getElementById("revealName").textContent =
+        member.name;
+
+    document.getElementById("revealGreeting").textContent =
+        member.greeting[language];
+
+    document.getElementById("revealOffice").textContent =
+        member.office;
+
+    document.body.style.overflow = "hidden";
+
+    reveal.setAttribute("aria-hidden", "false");
+
+    reveal.classList.add("visible");
+
+    document.querySelector("main").inert = true;
+    document.querySelector("header").inert = true;
+
+    const continueButton = document.getElementById("continue");
+
+    continueButton.tabIndex = 0;
+    continueButton.focus();
+
+    const reducedMotion = matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    timer = setTimeout(
+        enterConcierge,
+        reducedMotion ? 1000 : 6000
+    );
+
+}
+
+function enterConcierge() {
+
+    clearTimeout(timer);
+
+    window.location.href = destination;
+
+}
+
+document.getElementById("continue")
+    .addEventListener("click", enterConcierge);
+
+/* ANMELDUNG */
+
+document.getElementById("loginForm")
+    .addEventListener("submit", event => {
+
+        event.preventDefault();
+
+        clearError();
+
+        if (!window.AltitudeAuth) {
+
+            showError("SYSTEM_ERROR");
+
+            return;
+
+        }
+
+        const result = AltitudeAuth.login(
+            numberInput.value,
+            passwordInput.value
+        );
+
+        if (!result.success) {
+
+            showError(result.error);
+
+            return;
+
+        }
+
+        passwordInput.value = "";
+
+        submit.disabled = true;
+
+        welcome(result.member);
+
+    });
+
+renderLanguage();
+
+</script>
+
+</body>
+</html>
