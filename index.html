@@ -11,12 +11,15 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
 
+<script src="navigation.js" defer></script>
+
 <style>
 
 :root {
     --dark: #10110f;
     --ivory: #e7e1d7;
     --muted: #b4ada1;
+    --gold: #c4ae85;
 }
 
 * {
@@ -53,6 +56,7 @@ header {
     align-items: center;
     justify-content: space-between;
     padding: 32px 4%;
+    gap: 20px;
 }
 
 .logo {
@@ -75,19 +79,21 @@ header {
 nav {
     display: flex;
     align-items: center;
-    gap: 42px;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 30px;
 }
 
 nav a {
-    font-size: 11px;
-    letter-spacing: 3px;
+    font-size: 10px;
+    letter-spacing: 2px;
     text-transform: uppercase;
-    transition: opacity .3s ease;
+    transition: color .3s ease;
     white-space: nowrap;
 }
 
 nav a:hover {
-    opacity: .6;
+    color: var(--gold);
 }
 
 /* HERO */
@@ -204,6 +210,7 @@ h1 {
     stroke: currentColor;
     fill: none;
     stroke-width: 1.2;
+    flex-shrink: 0;
 }
 
 /* PHILOSOPHY */
@@ -294,10 +301,11 @@ footer {
 
 /* SMARTPHONE */
 
-@media (max-width: 600px) {
+@media (max-width: 650px) {
 
     header {
         padding: 25px 6%;
+        align-items: flex-start;
         gap: 12px;
     }
 
@@ -312,12 +320,13 @@ footer {
     }
 
     nav {
-        gap: 15px;
+        gap: 12px;
+        max-width: 55%;
     }
 
     nav a {
-        font-size: 9px;
-        letter-spacing: 1.5px;
+        font-size: 8px;
+        letter-spacing: 1px;
     }
 
     .hero-content {
@@ -345,6 +354,7 @@ footer {
 }
 
 @media (max-width: 380px) {
+
     nav {
         gap: 10px;
     }
@@ -363,6 +373,7 @@ footer {
 @media (prefers-reduced-motion: reduce) {
     * {
         animation: none !important;
+        transition: none !important;
         scroll-behavior: auto !important;
     }
 }
@@ -379,10 +390,7 @@ footer {
         <span>SOCIETY</span>
     </a>
 
-    <nav>
-        <a href="#society">The Society</a>
-        <a href="fleet.html">The Fleet</a>
-    </nav>
+    <nav data-navigation></nav>
 
 </header>
 
