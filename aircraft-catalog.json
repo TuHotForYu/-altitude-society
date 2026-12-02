@@ -1,0 +1,28 @@
+
+[
+    {
+        "id": "g700",
+        "manufacturer": "Gulfstream",
+        "model": "G700",
+        "name": "Gulfstream G700",
+        "collection": "The Flagship Collection",
+        "active": true,
+        "purchasable": true,
+        "bookable": true,
+        "purchasePrice": 75000000,
+        "currency": "EUR",
+        "passengers": 19,
+        "rangeKm": 14353,
+        "cruiseSpeed": 900,
+        "hourlyRate": 9500,
+        "operatingCostPerHour": 4200,
+        "annualMaintenanceCost": 1200000,
+        "annualCrewCost": 850000,
+        "preparationMinutes": 120,
+        "deliveryDays": 30,
+        "image": "7A33A4C0-B294-45D7-8DF8-BC9B632F621E.png",
+        "interiorPage": "interior.html",
+        "publicPage": "fleet.html",
+        "simulated": true
+    }
+]
