@@ -55,7 +55,7 @@ a {
     text-decoration: none;
 }
 
-/* GEHEIME ENTHÜLLUNG */
+/* ENTHÜLLUNG */
 
 .intro {
     position: fixed;
@@ -77,11 +77,11 @@ a {
 
 .intro-symbol {
     font-family: 'Cormorant Garamond', serif;
-    font-size: 85px;
+    font-size: 90px;
     color: var(--green);
     opacity: 0;
     animation: symbolReveal 5s forwards;
-    text-shadow: 0 0 45px #83bca355;
+    text-shadow: 0 0 65px #83bca366;
 }
 
 .intro-text {
@@ -118,18 +118,35 @@ a {
 }
 
 @keyframes symbolReveal {
-    0% { opacity: 0; filter: blur(20px); }
-    45% { opacity: 1; filter: blur(0); }
-    100% { opacity: .8; }
+    0% {
+        opacity: 0;
+        filter: blur(20px);
+    }
+
+    45% {
+        opacity: 1;
+        filter: blur(0);
+    }
+
+    100% {
+        opacity: .8;
+    }
 }
 
 @keyframes textReveal {
-    0% { opacity: 0; }
-    45%, 100% { opacity: 1; }
+    0% {
+        opacity: 0;
+    }
+
+    45%, 100% {
+        opacity: 1;
+    }
 }
 
 @keyframes lineReveal {
-    to { height: 90px; }
+    to {
+        height: 90px;
+    }
 }
 
 /* ATMOSPHÄRE */
@@ -142,7 +159,7 @@ a {
     background:
         radial-gradient(
             ellipse at 70% 40%,
-            #123c2a55,
+            #123c2a66,
             transparent 55%
         ),
         radial-gradient(
@@ -158,7 +175,7 @@ a {
     height: 75vw;
     max-width: 1000px;
     max-height: 1000px;
-    border: 1px solid #83bca30b;
+    border: 1px solid #83bca315;
     border-radius: 50%;
     top: 50%;
     left: 65%;
@@ -170,7 +187,7 @@ a {
 .orbit::after {
     content: "";
     position: absolute;
-    border: 1px solid #83bca30b;
+    border: 1px solid #83bca315;
     border-radius: 50%;
 }
 
@@ -263,7 +280,7 @@ header {
 
 h1 {
     font-family: 'Cormorant Garamond', serif;
-    font-size: clamp(70px, 10vw, 155px);
+    font-size: clamp(65px, 9vw, 145px);
     font-weight: 300;
     letter-spacing: .12em;
     line-height: 1;
@@ -300,7 +317,7 @@ h1 {
     color: var(--green);
 }
 
-/* INTERAKTIVE KARTE */
+/* KARTENGALERIE */
 
 .card-gallery {
     position: relative;
@@ -309,11 +326,24 @@ h1 {
     align-items: center;
 }
 
+.card-glow {
+    position: absolute;
+    width: 100%;
+    height: 85%;
+    background: radial-gradient(
+        ellipse,
+        #317d4c35,
+        transparent 70%
+    );
+    filter: blur(35px);
+    pointer-events: none;
+}
+
 .scene {
     position: relative;
-    width: min(100%, 340px);
-    aspect-ratio: 3 / 4;
-    perspective: 1300px;
+    width: min(100%, 370px);
+    aspect-ratio: 2 / 3;
+    perspective: 1500px;
     touch-action: none;
     cursor: grab;
 }
@@ -334,13 +364,14 @@ h1 {
     inset: 0;
     transform-style: preserve-3d;
     transform: rotateX(-5deg) rotateY(-12deg);
+    will-change: transform;
 }
 
 .face {
     position: absolute;
     inset: 0;
     overflow: hidden;
-    border-radius: 6%;
+    border-radius: 5%;
     backface-visibility: hidden;
     -webkit-backface-visibility: hidden;
 }
@@ -348,6 +379,7 @@ h1 {
 .face img {
     width: 100%;
     height: 100%;
+    display: block;
     object-fit: contain;
     pointer-events: none;
     user-select: none;
@@ -411,16 +443,25 @@ h1 {
     text-align: center;
 }
 
+.image-error {
+    color: #c4ae85;
+    font-size: 11px;
+    line-height: 1.8;
+    text-align: center;
+    margin-top: 20px;
+}
+
 @keyframes float {
     0%, 100% {
         transform: translateY(0);
     }
+
     50% {
         transform: translateY(-13px);
     }
 }
 
-/* VERTRAULICHE INFORMATIONEN */
+/* PRIVILEGIEN */
 
 .confidential {
     padding: 100px 9%;
@@ -544,6 +585,8 @@ footer {
     letter-spacing: 3px;
 }
 
+/* IPAD UND SMARTPHONE */
+
 @media (orientation: portrait), (max-width: 800px) {
 
     .hero {
@@ -566,7 +609,7 @@ footer {
     }
 
     .scene {
-        width: min(75%, 330px);
+        width: min(80%, 350px);
     }
 
     .orbit {
@@ -605,7 +648,7 @@ footer {
     }
 
     h1 {
-        font-size: 65px;
+        font-size: clamp(45px, 12vw, 65px);
         letter-spacing: .09em;
     }
 
@@ -627,6 +670,7 @@ footer {
 }
 
 @media (prefers-reduced-motion: reduce) {
+
     *, *::before, *::after {
         animation: none !important;
         transition: none !important;
@@ -655,7 +699,8 @@ footer {
 
     <div class="intro-line"></div>
 
-    <button class="skip" id="skip"
+    <button class="skip"
+            id="skip"
             data-copy="skip">
         ÜBERSPRINGEN
     </button>
@@ -711,17 +756,23 @@ footer {
         </p>
 
         <div class="seal">
+
             <span class="seal-symbol">∞</span>
+
             <span data-copy="seal">
                 AUSSCHLIESSLICH AUF EINLADUNG
             </span>
+
         </div>
 
     </div>
 
     <div class="card-gallery">
 
-        <div class="scene" id="scene"
+        <div class="card-glow"></div>
+
+        <div class="scene"
+             id="scene"
              tabindex="0"
              role="group"
              aria-label="AETHER Mitgliedskarte">
@@ -730,18 +781,32 @@ footer {
 
                 <div class="card" id="card">
 
+                    <!-- VORDERSEITE -->
+
                     <div class="face front">
-                        <img src="IMG_0764.png"
-                             alt="AETHER Vorderseite"
-                             draggable="false">
+
+                        <img
+                            id="frontImage"
+                            src="./IMG_0765.png"
+                            alt="AETHER Vorderseite"
+                            draggable="false">
+
                         <div class="reflection"></div>
+
                     </div>
 
+                    <!-- RÜCKSEITE -->
+
                     <div class="face back">
-                        <img src="IMG_0765.png"
-                             alt="AETHER Rückseite"
-                             draggable="false">
+
+                        <img
+                            id="backImage"
+                            src="./IMG_0764.png"
+                            alt="AETHER Rückseite"
+                            draggable="false">
+
                         <div class="reflection"></div>
+
                     </div>
 
                 </div>
@@ -753,6 +818,7 @@ footer {
         <div class="shadow"></div>
 
         <div class="card-controls">
+
             <button id="flip" data-copy="flip">
                 KARTE WENDEN
             </button>
@@ -760,11 +826,17 @@ footer {
             <button id="reset" data-copy="reset">
                 ZURÜCKSETZEN
             </button>
+
         </div>
 
         <p class="hint" data-copy="hint">
             BERÜHREN UND DREHEN
         </p>
+
+        <p class="image-error"
+           id="imageError"
+           role="status"
+           hidden></p>
 
     </div>
 
@@ -783,26 +855,35 @@ footer {
     <div class="stats">
 
         <div>
+
             <div class="stat-label" data-copy="members">
                 Mitgliederlimit weltweit
             </div>
+
             <div class="stat-value">05</div>
+
         </div>
 
         <div>
+
             <div class="stat-label" data-copy="discount">
                 Flugrabatt
             </div>
+
             <div class="stat-value">25 %</div>
+
         </div>
 
         <div>
+
             <div class="stat-label" data-copy="price">
                 Jahresmitgliedschaft
             </div>
+
             <div class="stat-value" data-copy="secret">
                 Vertraulich
             </div>
+
         </div>
 
     </div>
@@ -816,7 +897,7 @@ footer {
     <div class="final-symbol">∞</div>
 
     <h2 data-copy="finalTitle">
-        Sie wählen AETHER nicht.<br>
+        Sie wählen AETHER nicht.
         AETHER wählt Sie.
     </h2>
 
@@ -837,91 +918,154 @@ footer {
 </main>
 
 <footer>
+
     <span>ALTITUDE SOCIETY © 2026</span>
+
     <span>AETHER / CLASS V / CONFIDENTIAL</span>
+
 </footer>
 
 <script>
 
+/* SPRACHEN */
+
 const translations = {
 
     de: {
+
         skip: "ÜBERSPRINGEN",
-        description: "Es gibt eine Welt jenseits der Gesellschaft. Einen Kreis, dessen Existenz niemals öffentlich bestätigt wurde. Fünf Plätze. Keine Bewerbungen. Keine gewöhnlichen Grenzen.",
+
+        description:
+            "Es gibt eine Welt jenseits der Gesellschaft. Einen Kreis, dessen Existenz niemals öffentlich bestätigt wurde. Fünf Plätze. Keine Bewerbungen. Keine gewöhnlichen Grenzen.",
+
         seal: "AUSSCHLIESSLICH AUF EINLADUNG",
+
         flip: "KARTE WENDEN",
+
         reset: "ZURÜCKSETZEN",
+
         hint: "BERÜHREN UND DREHEN",
+
         title: "Jenseits aller Privilegien.",
+
         members: "Mitgliederlimit weltweit",
+
         discount: "Flugrabatt",
+
         price: "Jahresmitgliedschaft",
+
         secret: "Vertraulich",
-        finalTitle: "Sie wählen AETHER nicht. AETHER wählt Sie.",
-        finalText: "Es existiert kein Bewerbungsverfahren. Der Zugang erfolgt ausschließlich durch persönliche Einladung der Gesellschaft.",
-        return: "ZURÜCK ZUR GESELLSCHAFT"
+
+        finalTitle:
+            "Sie wählen AETHER nicht. AETHER wählt Sie.",
+
+        finalText:
+            "Es existiert kein Bewerbungsverfahren. Der Zugang erfolgt ausschließlich durch persönliche Einladung der Gesellschaft.",
+
+        return: "ZURÜCK ZUR GESELLSCHAFT",
+
+        imageError:
+            "Folgende Kartenbilder konnten nicht geladen werden:"
+
     },
 
     en: {
+
         skip: "SKIP",
-        description: "There is a world beyond the Society. A circle whose existence has never been publicly confirmed. Five places. No applications. No ordinary boundaries.",
+
+        description:
+            "There is a world beyond the Society. A circle whose existence has never been publicly confirmed. Five places. No applications. No ordinary boundaries.",
+
         seal: "BY INVITATION ONLY",
+
         flip: "TURN CARD",
+
         reset: "RESET VIEW",
+
         hint: "TOUCH AND ROTATE",
+
         title: "Beyond every privilege.",
+
         members: "Worldwide Membership Limit",
+
         discount: "Flight Discount",
+
         price: "Annual Membership",
+
         secret: "Confidential",
-        finalTitle: "You do not choose AETHER. AETHER chooses you.",
-        finalText: "There is no application process. Access is granted exclusively through a personal invitation from the Society.",
-        return: "RETURN TO THE SOCIETY"
+
+        finalTitle:
+            "You do not choose AETHER. AETHER chooses you.",
+
+        finalText:
+            "There is no application process. Access is granted exclusively through a personal invitation from the Society.",
+
+        return: "RETURN TO THE SOCIETY",
+
+        imageError:
+            "The following card images could not be loaded:"
+
     }
 
 };
+
+/* EXKLUSIVE PRIVILEGIEN */
 
 const privileges = [
 
     {
         name: "Mystery Journey",
+
         de: "Eine außergewöhnliche Reise, deren Ziel erst an Bord bekannt gegeben wird. Jedes Detail wird individuell vorbereitet.",
+
         en: "An extraordinary journey whose destination is revealed only after boarding. Every detail is individually prepared."
     },
 
     {
         name: "Signature Aircraft",
+
         de: "Eine individuell auf Ihre Wünsche abgestimmte Kabinengestaltung für ein unverwechselbares Reiseerlebnis.",
+
         en: "A personalized cabin design tailored to your preferences for a truly distinctive travel experience."
     },
 
     {
         name: "The Invisible Collection",
+
         de: "Zugang zu ausgewählten privaten Rückzugsorten und außergewöhnlichen Erlebnissen außerhalb des öffentlichen Angebots.",
+
         en: "Access to selected private retreats and extraordinary experiences beyond the public collection."
     },
 
     {
         name: "The Secret Gathering",
+
         de: "Eine jährliche Zusammenkunft des innersten Kreises an einem vertraulichen Ort.",
+
         en: "An annual gathering of the innermost circle at a confidential location."
     },
 
     {
         name: "Legacy Membership",
+
         de: "Die Möglichkeit, Ihre Mitgliedschaft mit Zustimmung der Gesellschaft innerhalb Ihrer Familie weiterzugeben.",
+
         en: "The opportunity to transfer your membership within your family, subject to approval by the Society."
     },
 
     {
         name: "Direct Access",
+
         de: "Ein persönlicher und direkter Kommunikationsweg zur Geschäftsführung von ALTITUDE SOCIETY.",
+
         en: "A personal and direct line of communication with the leadership of ALTITUDE SOCIETY."
     },
 
     {
         name: "Beyond OBSIDIAN",
+
         de: "Sämtliche weiteren Privilegien der OBSIDIAN-Mitgliedschaft. Der AETHER-Flugrabatt ersetzt den bisherigen Rabatt.",
+
         en: "All additional OBSIDIAN membership privileges. The AETHER flight discount replaces the previous discount."
     }
 
@@ -931,13 +1075,32 @@ const privileges = [
 
 let language = "de";
 
+const failedImages = new Set();
+
 try {
-    const saved = localStorage.getItem("altitude-language");
+
+    const saved =
+        localStorage.getItem("altitude-language");
 
     if (saved === "en" || saved === "de") {
         language = saved;
     }
+
 } catch (error) {}
+
+function renderImageErrors() {
+
+    const message =
+        document.getElementById("imageError");
+
+    message.hidden = failedImages.size === 0;
+
+    message.textContent =
+        translations[language].imageError
+        + " "
+        + Array.from(failedImages).join(", ");
+
+}
 
 function renderLanguage() {
 
@@ -960,9 +1123,23 @@ function renderLanguage() {
                 button.dataset.lang === language;
 
             button.classList.toggle("active", active);
-            button.setAttribute("aria-pressed", active);
+
+            button.setAttribute(
+                "aria-pressed",
+                active
+            );
 
         });
+
+    document.getElementById("frontImage").alt =
+        language === "de"
+            ? "AETHER Vorderseite"
+            : "AETHER Front";
+
+    document.getElementById("backImage").alt =
+        language === "de"
+            ? "AETHER Rückseite"
+            : "AETHER Back";
 
     const container =
         document.getElementById("privileges");
@@ -972,24 +1149,33 @@ function renderLanguage() {
     privileges.forEach((privilege, index) => {
 
         const row = document.createElement("article");
+
         row.className = "privilege";
 
         const number = document.createElement("span");
+
         number.className = "number";
+
         number.textContent =
             String(index + 1).padStart(2, "0");
 
         const title = document.createElement("h3");
+
         title.textContent = privilege.name;
 
-        const description = document.createElement("p");
-        description.textContent = privilege[language];
+        const description =
+            document.createElement("p");
+
+        description.textContent =
+            privilege[language];
 
         row.append(number, title, description);
 
         container.appendChild(row);
 
     });
+
+    renderImageErrors();
 
 }
 
@@ -1001,10 +1187,12 @@ document.querySelectorAll("[data-lang]")
             language = button.dataset.lang;
 
             try {
+
                 localStorage.setItem(
                     "altitude-language",
                     language
                 );
+
             } catch (error) {}
 
             renderLanguage();
@@ -1015,7 +1203,58 @@ document.querySelectorAll("[data-lang]")
 
 renderLanguage();
 
-/* ENTHÜLLUNG */
+/* BILDÜBERPRÜFUNG */
+
+const images = [
+
+    document.getElementById("frontImage"),
+
+    document.getElementById("backImage")
+
+];
+
+images.forEach(image => {
+
+    const filename =
+        image.getAttribute("src").split("/").pop();
+
+    function imageFailed() {
+
+        failedImages.add(filename);
+
+        renderImageErrors();
+
+    }
+
+    function imageLoaded() {
+
+        failedImages.delete(filename);
+
+        renderImageErrors();
+
+    }
+
+    image.addEventListener("error", imageFailed);
+
+    image.addEventListener("load", imageLoaded);
+
+    if (image.complete) {
+
+        if (image.naturalWidth === 0) {
+
+            imageFailed();
+
+        } else {
+
+            imageLoaded();
+
+        }
+
+    }
+
+});
+
+/* FILMISCHE ENTHÜLLUNG */
 
 const reducedMotion = window.matchMedia(
     "(prefers-reduced-motion: reduce)"
@@ -1039,6 +1278,7 @@ document.getElementById("skip")
     .addEventListener("click", () => {
 
         clearTimeout(introTimer);
+
         finishIntro();
 
     });
@@ -1046,7 +1286,9 @@ document.getElementById("skip")
 /* 3D-KARTENSTEUERUNG */
 
 const scene = document.getElementById("scene");
+
 const card = document.getElementById("card");
+
 const floating = document.getElementById("floating");
 
 let x = -5;
@@ -1055,8 +1297,12 @@ let y = -12;
 let dragging = false;
 let moved = false;
 let pointer = null;
+
 let lastX = 0;
 let lastY = 0;
+
+let startX = 0;
+let startY = 0;
 
 function render(animate = false) {
 
@@ -1081,14 +1327,20 @@ function render(animate = false) {
 }
 
 function flip() {
+
     y += 180;
+
     render(true);
+
 }
 
 function reset() {
+
     x = -5;
     y = -12;
+
     render(true);
+
 }
 
 scene.addEventListener("pointerdown", event => {
@@ -1100,8 +1352,9 @@ scene.addEventListener("pointerdown", event => {
 
     pointer = event.pointerId;
 
-    lastX = event.clientX;
-    lastY = event.clientY;
+    startX = lastX = event.clientX;
+
+    startY = lastY = event.clientY;
 
     scene.setPointerCapture(pointer);
 
@@ -1114,16 +1367,26 @@ scene.addEventListener("pointermove", event => {
     if (!dragging || event.pointerId !== pointer) return;
 
     const dx = event.clientX - lastX;
+
     const dy = event.clientY - lastY;
 
-    if (Math.abs(dx) + Math.abs(dy) > 2) {
+    const distance = Math.hypot(
+        event.clientX - startX,
+        event.clientY - startY
+    );
+
+    if (distance > 5) {
+
         moved = true;
+
     }
 
     y += dx * .7;
+
     x -= dy * .7;
 
     lastX = event.clientX;
+
     lastY = event.clientY;
 
     render();
@@ -1137,7 +1400,9 @@ function stop(event) {
     dragging = false;
 
     if (scene.hasPointerCapture(pointer)) {
+
         scene.releasePointerCapture(pointer);
+
     }
 
     pointer = null;
@@ -1145,13 +1410,17 @@ function stop(event) {
     floating.style.animationPlayState = "running";
 
     if (!moved && event.type === "pointerup") {
+
         flip();
+
     }
 
 }
 
 scene.addEventListener("pointerup", stop);
+
 scene.addEventListener("pointercancel", stop);
+
 scene.addEventListener("lostpointercapture", stop);
 
 scene.addEventListener("keydown", event => {
@@ -1159,33 +1428,46 @@ scene.addEventListener("keydown", event => {
     switch (event.key) {
 
         case "ArrowLeft":
+
             y -= 25;
+
             break;
 
         case "ArrowRight":
+
             y += 25;
+
             break;
 
         case "ArrowUp":
+
             x -= 25;
+
             break;
 
         case "ArrowDown":
+
             x += 25;
+
             break;
 
         case "Enter":
         case " ":
+
             event.preventDefault();
+
             flip();
+
             return;
 
         default:
+
             return;
 
     }
 
     event.preventDefault();
+
     render(true);
 
 });
