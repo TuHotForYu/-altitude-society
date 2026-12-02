@@ -175,8 +175,6 @@ h1 {
     letter-spacing: -3px;
 }
 
-/* German headlines need slightly more space */
-
 html[lang="de"] h1 {
     font-size: clamp(55px, 6.7vw, 125px);
 }
@@ -252,7 +250,7 @@ html[lang="de"] h1 {
 /* FOOTER */
 
 footer {
-    padding: 45px 6%;
+    padding: 45px 6% 25px;
     display: flex;
     justify-content: space-between;
     flex-wrap: wrap;
@@ -261,6 +259,97 @@ footer {
     font-size: 9px;
     letter-spacing: 2px;
     text-transform: uppercase;
+}
+
+/* DIRECTOR ACCESS */
+
+.director-entrance {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 15px;
+    padding-top: 25px;
+    border-top: 1px solid rgba(196,174,133,.10);
+}
+
+.director-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-height: 44px;
+    padding: 8px 15px;
+    color: #c4ae85;
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 3px;
+    transition: filter .5s ease;
+}
+
+.director-lock {
+    width: 12px;
+    height: 14px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.2;
+    flex-shrink: 0;
+}
+
+.director-text {
+    color: #c4ae85;
+}
+
+@supports (-webkit-background-clip: text) {
+
+    .director-text {
+        background: linear-gradient(
+            110deg,
+            #a68b59 0%,
+            #c4ae85 30%,
+            #fff0c9 48%,
+            #e3c88e 52%,
+            #a68b59 75%,
+            #c4ae85 100%
+        );
+
+        background-size: 300% 100%;
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+
+        animation: goldShimmer 7s ease-in-out infinite;
+    }
+
+}
+
+.director-link:hover {
+    filter: brightness(1.35);
+}
+
+.director-link:focus-visible {
+    outline: 1px solid var(--gold);
+    outline-offset: 4px;
+}
+
+html[lang="de"] .director-en {
+    display: none;
+}
+
+html[lang="en"] .director-de {
+    display: none;
+}
+
+@keyframes goldShimmer {
+
+    0%, 15% {
+        background-position: 100% center;
+    }
+
+    65%, 100% {
+        background-position: 0% center;
+    }
+
 }
 
 /* ANIMATION */
@@ -368,6 +457,12 @@ footer {
     .philosophy {
         padding: 90px 7%;
     }
+
+    .director-link {
+        font-size: 8px;
+        letter-spacing: 2px;
+    }
+
 }
 
 @media (max-width: 380px) {
@@ -510,6 +605,39 @@ footer {
     <span data-i18n="footer.aviation">
         Unabhängige Privataviation
     </span>
+
+    <!-- ADMIN-ZUGANG -->
+
+    <div class="director-entrance">
+
+        <a class="director-link"
+           href="director-access.html">
+
+            <svg class="director-lock"
+                 viewBox="0 0 16 18"
+                 aria-hidden="true">
+
+                <rect x="2.5" y="7.5"
+                      width="11" height="9"
+                      rx="1.5"/>
+
+                <path d="M5 7.5V4.5a3 3 0 0 1 6 0v3"/>
+
+                <path d="M8 11v2.5"/>
+
+            </svg>
+
+            <span class="director-text director-de">
+                Admin-Zugang
+            </span>
+
+            <span class="director-text director-en">
+                Admin Access
+            </span>
+
+        </a>
+
+    </div>
 
 </footer>
 
