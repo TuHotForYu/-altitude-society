@@ -1,5 +1,5 @@
 
-(function () {
+(() => {
 
     const navigation = [
         {
@@ -21,6 +21,11 @@
             key: "nav.membership",
             name: "Mitgliedschaft",
             url: "membership.html"
+        },
+        {
+            key: "nav.concierge",
+            name: "Privater Concierge",
+            url: "access.html"
         }
     ];
 
